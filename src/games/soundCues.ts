@@ -434,3 +434,58 @@ export function nonogramControlCue(action: NonogramControlAction): SoundCueId {
       return 'click';
   }
 }
+
+export type TowerDefenseTowerKind = 'pulse' | 'mortar' | 'frost';
+
+export interface TowerDefenseCueEvent {
+  type:
+    | 'build'
+    | 'upgrade'
+    | 'sell'
+    | 'denied'
+    | 'select'
+    | 'speed'
+    | 'wave'
+    | 'wave-cleared'
+    | 'victory'
+    | 'shot'
+    | 'impact'
+    | 'kill'
+    | 'leak';
+  tower?: TowerDefenseTowerKind;
+  /** A leak that emptied the last life closes the run with the lose sting. */
+  fatal?: boolean;
+}
+
+/**
+ * Tower defense stays restrained: building and upgrading select, selling and speed click,
+ * shots fire, mortar impacts bounce while other hits thud, kills score, waves announce,
+ * leaks buzz (the fatal leak loses), cleared waves chime and the final result is loud.
+ */
+export function towerDefenseEventCues(event: TowerDefenseCueEvent): SoundCueId[] {
+  switch (event.type) {
+    case 'build':
+    case 'upgrade':
+    case 'select':
+      return ['select'];
+    case 'sell':
+    case 'speed':
+      return ['click'];
+    case 'denied':
+      return ['error'];
+    case 'wave':
+      return ['wave'];
+    case 'wave-cleared':
+      return ['clear'];
+    case 'victory':
+      return ['win'];
+    case 'shot':
+      return ['shoot'];
+    case 'impact':
+      return [event.tower === 'mortar' ? 'bounce' : 'hit'];
+    case 'kill':
+      return ['score'];
+    case 'leak':
+      return [event.fatal ? 'lose' : 'error'];
+  }
+}

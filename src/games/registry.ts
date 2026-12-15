@@ -15,6 +15,7 @@ import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
+import { metadata as towerDefenseMetadata } from './tower-defense/metadata';
 import { metadata as whackAMoleMetadata } from './whack-a-mole/metadata';
 
 /**
@@ -89,5 +90,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: nonogramMetadata,
     load: () => import('./nonogram').then((module) => module.createGame),
+  },
+  {
+    metadata: towerDefenseMetadata,
+    load: () => import('./tower-defense').then((module) => module.createGame),
   },
 ]);

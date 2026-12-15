@@ -20,6 +20,7 @@ import {
   sudokuDigitCue,
   tableTennisEventCues,
   tetrisOutcomeCues,
+  towerDefenseEventCues,
   whackBombCue,
   whackControlCue,
   whackHitCue,
@@ -259,6 +260,23 @@ describe('game sound cue mapping', () => {
     expect(nonogramActionCues({ kind: 'hint', completedLines: 1 })).toEqual(['powerup']);
     expect(nonogramActionCues({ kind: 'fill', won: true })).toEqual(['win']);
     expect(nonogramActionCues({ kind: 'fill', mistake: true, won: true })).toEqual(['win']);
+  });
+
+  it('tower defense maps building, combat and wave feedback', () => {
+    expect(towerDefenseEventCues({ type: 'build' })).toEqual(['select']);
+    expect(towerDefenseEventCues({ type: 'upgrade' })).toEqual(['select']);
+    expect(towerDefenseEventCues({ type: 'sell' })).toEqual(['click']);
+    expect(towerDefenseEventCues({ type: 'speed' })).toEqual(['click']);
+    expect(towerDefenseEventCues({ type: 'denied' })).toEqual(['error']);
+    expect(towerDefenseEventCues({ type: 'wave' })).toEqual(['wave']);
+    expect(towerDefenseEventCues({ type: 'wave-cleared' })).toEqual(['clear']);
+    expect(towerDefenseEventCues({ type: 'victory' })).toEqual(['win']);
+    expect(towerDefenseEventCues({ type: 'shot', tower: 'pulse' })).toEqual(['shoot']);
+    expect(towerDefenseEventCues({ type: 'impact', tower: 'pulse' })).toEqual(['hit']);
+    expect(towerDefenseEventCues({ type: 'impact', tower: 'mortar' })).toEqual(['bounce']);
+    expect(towerDefenseEventCues({ type: 'kill' })).toEqual(['score']);
+    expect(towerDefenseEventCues({ type: 'leak', fatal: false })).toEqual(['error']);
+    expect(towerDefenseEventCues({ type: 'leak', fatal: true })).toEqual(['lose']);
   });
 
   it('nonogram controls click and level changes select', () => {

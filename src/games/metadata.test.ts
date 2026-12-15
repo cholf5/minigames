@@ -17,6 +17,7 @@ import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
+import { metadata as towerDefenseMetadata } from './tower-defense/metadata';
 import { metadata as whackAMoleMetadata } from './whack-a-mole/metadata';
 
 describe('built-in game metadata', () => {
@@ -41,6 +42,7 @@ describe('built-in game metadata', () => {
       'neon-dodge',
       'klondike',
       'nonogram',
+      'tower-defense',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -59,6 +61,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('neon-dodge')).toBe(true);
     expect(gameRegistry.has('klondike')).toBe(true);
     expect(gameRegistry.has('nonogram')).toBe(true);
+    expect(gameRegistry.has('tower-defense')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -79,6 +82,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('neon-dodge')).toBe(neonDodgeMetadata);
     expect(gameRegistry.get('klondike')).toBe(klondikeMetadata);
     expect(gameRegistry.get('nonogram')).toBe(nonogramMetadata);
+    expect(gameRegistry.get('tower-defense')).toBe(towerDefenseMetadata);
   });
 
   it('satisfies metadata rules', () => {

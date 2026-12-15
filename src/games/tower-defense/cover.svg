@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="晶核守卫">
+  <defs>
+    <radialGradient id="td-bg" cx="0.5" cy="0.05" r="1.1">
+      <stop offset="0" stop-color="#10203c"/>
+      <stop offset="0.55" stop-color="#081226"/>
+      <stop offset="1" stop-color="#040916"/>
+    </radialGradient>
+    <linearGradient id="td-title" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="0.5" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#fcd34d"/>
+    </linearGradient>
+    <linearGradient id="td-board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a3c"/>
+      <stop offset="1" stop-color="#081a29"/>
+    </linearGradient>
+    <linearGradient id="td-path" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="td-core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.45" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="td-frost" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="td-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="td-soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <pattern id="td-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <pattern id="td-stars" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="5" r="1" fill="#ffffff" fill-opacity="0.09"/>
+      <circle cx="28" cy="31" r="0.8" fill="#67e8f9" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#td-bg)"/>
+  <rect width="640" height="360" fill="url(#td-stars)"/>
+  <circle cx="66" cy="46" r="160" fill="#0e7490" opacity="0.12"/>
+  <circle cx="560" cy="330" r="170" fill="#7c3aed" opacity="0.1"/>
+
+  <!-- Title block -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="56" y="126" font-size="54" font-weight="900" letter-spacing="4" fill="url(#td-title)">晶核守卫</text>
+    <text x="58" y="160" font-size="17" font-weight="600" fill="#94a3b8" letter-spacing="2">CRYSTAL CORE DEFENSE</text>
+    <text x="58" y="200" font-size="14" fill="#7dd3fc" opacity="0.9">建造脉冲 · 震荡 · 霜缚三种防御塔</text>
+    <text x="58" y="224" font-size="14" fill="#94a3b8">守住通往晶核的每一个转角</text>
+  </g>
+
+  <!-- Mini tower badges -->
+  <g filter="url(#td-soft)">
+    <rect x="58" y="252" width="108" height="44" rx="12" fill="#0b1e30" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <rect x="178" y="252" width="108" height="44" rx="12" fill="#0b1e30" stroke="#fb923c" stroke-opacity="0.45"/>
+    <rect x="298" y="252" width="108" height="44" rx="12" fill="#0b1e30" stroke="#38bdf8" stroke-opacity="0.45"/>
+  </g>
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">
+    <text x="112" y="279" text-anchor="middle" fill="#67e8f9">脉冲塔</text>
+    <text x="232" y="279" text-anchor="middle" fill="#fdba74">震荡炮台</text>
+    <text x="352" y="279" text-anchor="middle" fill="#7dd3fc">霜缚塔</text>
+  </g>
+
+  <!-- Board illustration -->
+  <g transform="translate(398 34) rotate(3)" filter="url(#td-soft)">
+    <rect x="0" y="0" width="214" height="268" rx="22" fill="url(#td-board)" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="8" y="8" width="198" height="252" rx="16" fill="url(#td-grid)"/>
+
+    <!-- route -->
+    <path d="M18 44 H172 V86 H60 V126 H158 V168 H42 V206 H170 V248"
+          fill="none" stroke="#031018" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M18 44 H172 V86 H60 V126 H158 V168 H42 V206 H170 V248"
+          fill="none" stroke="url(#td-path)" stroke-opacity="0.55" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M18 44 H172 V86 H60 V126 H158 V168 H42 V206 H170 V248"
+          fill="none" stroke="#a5f3fc" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="5 8" stroke-linejoin="round"/>
+
+    <!-- portal -->
+    <circle cx="18" cy="44" r="12" fill="#4c1d95" opacity="0.75"/>
+    <circle cx="18" cy="44" r="7" fill="none" stroke="#c4b5fd" stroke-width="2" filter="url(#td-glow)"/>
+
+    <!-- build plots -->
+    <g fill="#22d3ee" opacity="0.16">
+      <rect x="74" y="16" width="22" height="22" rx="6"/>
+      <rect x="120" y="16" width="22" height="22" rx="6"/>
+      <rect x="24" y="102" width="22" height="22" rx="6"/>
+      <rect x="112" y="144" width="22" height="22" rx="6"/>
+      <rect x="64" y="184" width="22" height="22" rx="6"/>
+    </g>
+
+    <!-- pulse tower -->
+    <g transform="translate(85 27)">
+      <circle r="15" fill="#083344" stroke="#22d3ee" stroke-width="2"/>
+      <path d="M-9 0H9M0-9V9" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
+      <circle r="5" fill="#a5f3fc"/>
+    </g>
+    <!-- mortar tower -->
+    <g transform="translate(131 27)">
+      <circle r="15" fill="#2a1606" stroke="#fb923c" stroke-width="2"/>
+      <path d="M0 0L9 -8" stroke="#fdba74" stroke-width="6" stroke-linecap="round"/>
+      <circle r="4.5" fill="#fed7aa"/>
+    </g>
+    <!-- frost tower -->
+    <g transform="translate(35 113)">
+      <circle r="15" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M0 -10L8 0L0 10L-8 0Z" fill="url(#td-frost)"/>
+      <circle r="3" fill="#f0f9ff"/>
+    </g>
+
+    <!-- enemies -->
+    <g fill="#f472b6">
+      <path d="M100 44l8 10h-16Z"/>
+      <circle cx="130" cy="44" r="5"/>
+    </g>
+    <g fill="#fbbf24">
+      <path d="M116 126l7 9h-14Z"/>
+    </g>
+
+    <!-- core crystal -->
+    <g transform="translate(170 248)" filter="url(#td-glow)">
+      <circle r="24" fill="#f59e0b" opacity="0.16"/>
+      <path d="M0 -22L15 -6L10 18L-10 18L-15 -6Z" fill="url(#td-core)" stroke="#fef3c7" stroke-width="1.5"/>
+      <path d="M0 -22L0 18M-15 -6L10 18M15 -6L-10 18" stroke="#fff7ed" stroke-opacity="0.45" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
