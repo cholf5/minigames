@@ -3,6 +3,7 @@ import { CATEGORIES, getCategory, isCategoryId } from './categories';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
+import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { gameRegistry } from './registry';
 import { metadata as snakeMetadata } from './snake/metadata';
@@ -19,6 +20,7 @@ describe('built-in game metadata', () => {
       '2048',
       'brick-breaker',
       'gomoku',
+      'memory-match',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -26,6 +28,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('2048')).toBe(true);
     expect(gameRegistry.has('brick-breaker')).toBe(true);
     expect(gameRegistry.has('gomoku')).toBe(true);
+    expect(gameRegistry.has('memory-match')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -35,6 +38,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('2048')).toBe(game2048Metadata);
     expect(gameRegistry.get('brick-breaker')).toBe(brickBreakerMetadata);
     expect(gameRegistry.get('gomoku')).toBe(gomokuMetadata);
+    expect(gameRegistry.get('memory-match')).toBe(memoryMatchMetadata);
   });
 
   it('satisfies metadata rules', () => {
