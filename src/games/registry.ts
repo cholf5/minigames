@@ -6,6 +6,7 @@ import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
+import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
 
 /**
@@ -44,5 +45,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: sudokuMetadata,
     load: () => import('./sudoku').then((module) => module.createGame),
+  },
+  {
+    metadata: tableTennisMetadata,
+    load: () => import('./table-tennis').then((module) => module.createGame),
   },
 ]);
