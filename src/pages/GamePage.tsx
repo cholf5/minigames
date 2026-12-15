@@ -16,27 +16,13 @@ import { achievements } from '../core/Achievements';
 import { GameManager, type GameStatus } from '../core/GameManager';
 import { recentPlays } from '../core/RecentPlays';
 import { gameRegistry } from '../games/registry';
-
-type WebkitDocument = Document & {
-  webkitFullscreenElement?: Element | null;
-  webkitFullscreenEnabled?: boolean;
-  webkitExitFullscreen?: () => Promise<void> | void;
-};
-
-type WebkitElement = HTMLElement & {
-  webkitRequestFullscreen?: () => Promise<void> | void;
-};
-
-function getFullscreenElement(): Element | null {
-  const doc = document as WebkitDocument;
-  return document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
-}
-
-function fullscreenAvailable(): boolean {
-  if (typeof document === 'undefined') return false;
-  const doc = document as WebkitDocument;
-  return Boolean(document.fullscreenEnabled ?? doc.webkitFullscreenEnabled);
-}
+import {
+  enterFullscreen,
+  exitFullscreen,
+  exitFullscreenIfNeeded,
+  getFullscreenElement,
+  isFullscreenAvailable,
+} from './fullscreen';
 
 export function GamePage() {
   const { gameId = '' } = useParams();
@@ -48,7 +34,7 @@ export function GamePage() {
   const snapshot = useSyncExternalStore(manager.subscribe, manager.getSnapshot);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
-  const [canFullscreen] = useState(fullscreenAvailable);
+  const [canFullscreen] = useState(() => isFullscreenAvailable(document));
   const recordedRef = useRef<string | null>(null);
 
   // Mount the game on entry and release every resource when leaving or switching games.
@@ -97,7 +83,7 @@ export function GamePage() {
   }, [metadata]);
 
   useEffect(() => {
-    const update = () => setIsFullscreen(getFullscreenElement() !== null);
+    const update = () => setIsFullscreen(getFullscreenElement(document) !== null);
     document.addEventListener('fullscreenchange', update);
     document.addEventListener('webkitfullscreenchange', update);
     return () => {
@@ -110,27 +96,16 @@ export function GamePage() {
   useEffect(() => {
     const page = pageRef.current;
     return () => {
-      const doc = document as WebkitDocument;
-      if (page && getFullscreenElement() === page) {
-        if (document.exitFullscreen) void document.exitFullscreen().catch(() => undefined);
-        else doc.webkitExitFullscreen?.();
-      }
+      exitFullscreenIfNeeded(page, document);
     };
   }, []);
 
   const toggleFullscreen = useCallback(async () => {
-    const page = pageRef.current as WebkitElement | null;
+    const page = pageRef.current;
     if (!page) return;
-    const doc = document as WebkitDocument;
     try {
-      if (getFullscreenElement()) {
-        if (document.exitFullscreen) await document.exitFullscreen();
-        else await doc.webkitExitFullscreen?.();
-      } else if (page.requestFullscreen) {
-        await page.requestFullscreen();
-      } else {
-        await page.webkitRequestFullscreen?.();
-      }
+      if (getFullscreenElement(document)) await exitFullscreen(document);
+      else await enterFullscreen(page);
     } catch (error) {
       console.error('[GamePage] fullscreen request failed', error);
     }

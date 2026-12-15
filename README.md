@@ -83,7 +83,8 @@ public/
 scripts/
 └── generate-icons.mjs   # 纯 Node 图标生成脚本（pnpm icons）
 docs/
-└── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
+├── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
+└── QA.md         # 质量验证报告（回归/全屏/触屏/兼容性）与手工检查清单
 ```
 
 ## 新增游戏

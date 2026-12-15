@@ -64,6 +64,8 @@
 
 ### 持续质量项
 
-- 全屏模式人工验证。见 [#7](https://github.com/cholf5/minigames/issues/7)
-- 真机触屏验证。见 [#8](https://github.com/cholf5/minigames/issues/8)
-- Firefox / Safari 兼容性验证。见 [#9](https://github.com/cholf5/minigames/issues/9)
+质量报告与手工检查清单见 [docs/QA.md](./QA.md)。
+
+- **全屏模式验证**（已完成，[#7](https://github.com/cholf5/minigames/issues/7) 已关闭）：Chrome 158 / Edge 159 桌面真实手势与 390×844 触屏模拟下覆盖全部 11 款游戏的进入/退出全屏、图标/aria 切换、全屏内交互、Escape 退出、全屏下返回大厅自动退出，以及全屏内 Snake 虚拟方向键 / Tetris 触屏键布局。修复 Phaser 全局监听泄漏、全屏返回大厅时 Phaser WebGL framebuffer 0×0 异常，并补齐 webkit 全屏前缀回退与健壮性测试。真机全屏/安全区并入 #8 手工清单。
+- **触屏验证（自动化部分已完成，真机手工待确认，[#8](https://github.com/cholf5/minigames/issues/8) 保持 OPEN）**：CDP 触屏模拟（pointer: coarse 与真实 touch/pointer 事件）在 390×844、320×568、844×390 三个视口逐一验证 11 款游戏的点按/滑动/拖动/长按/虚拟按键、不滚屏、不溢出与退出清理，全部通过；4 轮切换回归确认 rAF/定时器/监听器/DOM 无残留增长。已在 #8 留言结论并附每款游戏一行的真机自查清单。
+- **Firefox / Safari 兼容性验证（Chrome/Edge 已完成、Safari 代码审查已完成，Firefox / Safari 真机手工待确认，[#9](https://github.com/cholf5/minigames/issues/9) 保持 OPEN）**：Chrome 158 与 Edge 159 关键路径 16 项检查全部通过（大厅/筛选/收藏/设置三态主题与系统主题跟随/音效/成就/Phaser+Canvas+React 代表游戏/全屏/存储损坏与不可用降级）；Safari 高风险 API 与 CSS 审查并修复全屏前缀与清理健壮性问题。剩余手工清单见 #9 与 docs/QA.md。

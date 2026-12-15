@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { GameModule } from '../../core/GameModule';
 import { storage } from '../../core/Storage';
 import { BrickBreakerScene } from './BrickBreakerScene';
+import { createPhaserGame, destroyPhaserGame } from '../phaserLifecycle';
 
 const store = storage.game('brick-breaker');
 
@@ -11,6 +12,7 @@ export class BrickBreakerGame implements GameModule {
   private game: Phaser.Game | null = null;
   private scene: BrickBreakerScene | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private phaserCleanup: (() => void) | null = null;
 
   mount(container: HTMLElement): void {
     const saved = store.get<unknown>('high-score', 0);
@@ -36,21 +38,28 @@ export class BrickBreakerGame implements GameModule {
     });
     this.scene = scene;
 
-    this.game = new Phaser.Game({
-      type: Phaser.AUTO,
-      parent: host,
-      backgroundColor: '#070b14',
-      banner: false,
-      disableContextMenu: true,
-      audio: { noAudio: true },
-      scale: {
-        mode: Phaser.Scale.RESIZE,
-        autoCenter: Phaser.Scale.NO_CENTER,
-        width,
-        height,
-      },
-      scene,
-    });
+    const created = createPhaserGame(
+      document,
+      window,
+      () =>
+        new Phaser.Game({
+          type: Phaser.AUTO,
+          parent: host,
+          backgroundColor: '#070b14',
+          banner: false,
+          disableContextMenu: true,
+          audio: { noAudio: true },
+          scale: {
+            mode: Phaser.Scale.RESIZE,
+            autoCenter: Phaser.Scale.NO_CENTER,
+            width,
+            height,
+          },
+          scene,
+        }),
+    );
+    this.game = created.game;
+    this.phaserCleanup = created.cleanup;
 
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver((entries) => {
@@ -79,9 +88,12 @@ export class BrickBreakerGame implements GameModule {
     this.resizeObserver = null;
     this.scene = null;
     if (this.game) {
-      this.game.destroy(true);
+      destroyPhaserGame(this.game, this.phaserCleanup);
       this.game = null;
+    } else {
+      this.phaserCleanup?.();
     }
+    this.phaserCleanup = null;
     this.root?.remove();
     this.root = null;
   }
