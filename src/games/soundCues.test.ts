@@ -8,6 +8,8 @@ import {
   minesweeperFlagCue,
   minesweeperRevealCues,
   snakeGameOverCue,
+  sokobanControlCue,
+  sokobanMoveCue,
   sudokuDigitCue,
   tableTennisEventCues,
   tetrisOutcomeCues,
@@ -144,5 +146,18 @@ describe('game sound cue mapping', () => {
     expect(linkMatchSelectCue({ kind: 'invalid' })).toBe('error');
     expect(linkMatchSelectCue({ kind: 'match', won: false })).toBe('match');
     expect(linkMatchSelectCue({ kind: 'match', won: true })).toBe('win');
+  });
+
+  it('sokoban maps walking, pushing, blocking, winning and controls', () => {
+    expect(sokobanMoveCue({ kind: 'move' })).toBe('move');
+    expect(sokobanMoveCue({ kind: 'push', placed: false, won: false })).toBe('hit');
+    expect(sokobanMoveCue({ kind: 'push', placed: true, won: false })).toBe('hit');
+    expect(sokobanMoveCue({ kind: 'push', placed: true, won: true })).toBe('win');
+    expect(sokobanMoveCue({ kind: 'blocked', reason: 'wall' })).toBe('error');
+    expect(sokobanMoveCue({ kind: 'blocked', reason: 'box' })).toBe('error');
+    expect(sokobanMoveCue({ kind: 'ignored' })).toBeNull();
+    for (const action of ['undo', 'reset', 'level-select', 'switch-level', 'next'] as const) {
+      expect(sokobanControlCue(action)).toBe('click');
+    }
   });
 });

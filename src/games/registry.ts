@@ -6,6 +6,7 @@ import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
+import { metadata as sokobanMetadata } from './sokoban/metadata';
 import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
@@ -59,5 +60,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: linkMatchMetadata,
     load: () => import('./link-match').then((module) => module.createGame),
+  },
+  {
+    metadata: sokobanMetadata,
+    load: () => import('./sokoban').then((module) => module.createGame),
   },
 ]);

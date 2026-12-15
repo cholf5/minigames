@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="推箱子">
+  <defs>
+    <linearGradient id="sk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1424"/>
+      <stop offset="0.55" stop-color="#141a2e"/>
+      <stop offset="1" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="sk-wood-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3bd6c"/>
+      <stop offset="1" stop-color="#c9833a"/>
+    </linearGradient>
+    <linearGradient id="sk-wood-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4702c"/>
+      <stop offset="1" stop-color="#7c4818"/>
+    </linearGradient>
+    <linearGradient id="sk-wood-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="sk-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#56688c"/>
+      <stop offset="0.42" stop-color="#44547a"/>
+      <stop offset="0.42" stop-color="#2c3a5a"/>
+      <stop offset="1" stop-color="#243050"/>
+    </linearGradient>
+    <linearGradient id="sk-floor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#243354"/>
+      <stop offset="1" stop-color="#18233d"/>
+    </linearGradient>
+    <linearGradient id="sk-hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <filter id="sk-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="sk-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sk-bg)"/>
+  <rect width="640" height="360" fill="url(#sk-dots)"/>
+  <circle cx="108" cy="64" r="150" fill="#8b5cf6" opacity="0.2"/>
+  <circle cx="566" cy="318" r="160" fill="#f59e0b" opacity="0.13"/>
+
+  <!-- warehouse board -->
+  <g transform="translate(342 44) rotate(-3 150 136)">
+    <rect x="0" y="0" width="272" height="272" rx="24" fill="#0b1324" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- floor tiles -->
+    <g>
+      <rect x="16" y="16" width="56" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="80" y="16" width="56" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="144" y="16" width="56" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="208" y="16" width="48" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="16" y="80" width="56" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="80" y="80" width="56" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="144" y="80" width="56" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="208" y="80" width="48" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="16" y="144" width="56" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="80" y="144" width="56" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="144" y="144" width="56" height="56" rx="10" fill="url(#sk-floor)"/>
+      <rect x="208" y="144" width="48" height="56" rx="10" fill="#1d2b49"/>
+      <rect x="16" y="208" width="56" height="48" rx="10" fill="#1d2b49"/>
+      <rect x="80" y="208" width="56" height="48" rx="10" fill="url(#sk-floor)"/>
+      <rect x="144" y="208" width="56" height="48" rx="10" fill="#1d2b49"/>
+      <rect x="208" y="208" width="48" height="48" rx="10" fill="url(#sk-floor)"/>
+    </g>
+    <!-- walls -->
+    <g>
+      <rect x="0" y="0" width="272" height="16" fill="url(#sk-wall)" rx="6"/>
+      <rect x="0" y="256" width="272" height="16" fill="url(#sk-wall)" rx="6"/>
+      <rect x="0" y="0" width="16" height="272" fill="url(#sk-wall)" rx="6"/>
+      <rect x="256" y="0" width="16" height="272" fill="url(#sk-wall)" rx="6"/>
+      <rect x="12" y="12" width="12" height="12" rx="3" fill="#6b7fa6" opacity="0.7"/>
+      <rect x="248" y="12" width="12" height="12" rx="3" fill="#6b7fa6" opacity="0.7"/>
+    </g>
+    <!-- goals -->
+    <g filter="url(#sk-glow)">
+      <circle cx="108" cy="164" r="13" fill="none" stroke="#fbbf24" stroke-width="4"/>
+      <circle cx="108" cy="164" r="4" fill="#fde68a"/>
+      <circle cx="236" cy="108" r="13" fill="none" stroke="#fbbf24" stroke-width="4"/>
+      <circle cx="236" cy="108" r="4" fill="#fde68a"/>
+    </g>
+    <!-- crate on goal -->
+    <g>
+      <rect x="204" y="132" width="56" height="56" rx="10" fill="url(#sk-wood-green)" stroke="#065f46" stroke-width="3"/>
+      <rect x="222" y="150" width="20" height="20" rx="4" fill="#ecfdf5" opacity="0.9"/>
+      <path d="M226 160 l5 5 l9 -11" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- wooden crate -->
+    <g>
+      <rect x="102" y="102" width="56" height="56" rx="10" fill="url(#sk-wood-top)" stroke="#8a5220" stroke-width="3"/>
+      <rect x="110" y="124" width="40" height="7" rx="3" fill="#8a5220" opacity="0.6"/>
+      <rect x="126" y="110" width="7" height="40" rx="3" fill="#8a5220" opacity="0.6"/>
+      <rect x="104" y="146" width="52" height="10" rx="4" fill="url(#sk-wood-side)" opacity="0.55"/>
+    </g>
+    <!-- player mascot -->
+    <g transform="translate(52 196)">
+      <ellipse cx="28" cy="52" rx="20" ry="5" fill="#020617" opacity="0.35"/>
+      <rect x="8" y="24" width="40" height="26" rx="12" fill="url(#sk-hero)" stroke="#083344" stroke-width="2.5"/>
+      <circle cx="28" cy="24" r="17" fill="#a5f3fc" stroke="#0e7490" stroke-width="2.5"/>
+      <rect x="17" y="19" width="22" height="12" rx="6" fill="#083344"/>
+      <circle cx="24" cy="25" r="2.6" fill="#67e8f9"/>
+      <circle cx="33" cy="25" r="2.6" fill="#67e8f9"/>
+      <rect x="14" y="36" width="28" height="6" rx="3" fill="#fbbf24"/>
+      <rect x="12" y="48" width="10" height="6" rx="3" fill="#0e7490"/>
+      <rect x="34" y="48" width="10" height="6" rx="3" fill="#0e7490"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="38" y="42" width="150" height="40" rx="20" fill="#0b1220" fill-opacity="0.72" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="56" y="68" fill="#fde68a" font-size="15" font-weight="700" letter-spacing="2">PUZZLE</text>
+    <text x="36" y="178" fill="#f8fafc" font-size="62" font-weight="900" letter-spacing="-2">推箱子</text>
+    <text x="40" y="210" fill="#94a3b8" font-size="15" font-weight="600" letter-spacing="1.5">SOKOBAN · PUSH &amp; PLAN</text>
+    <g transform="translate(40 238)">
+      <rect x="0" y="0" width="112" height="34" rx="12" fill="#111c33" stroke="#22d3ee" stroke-opacity="0.35"/>
+      <text x="14" y="22" fill="#67e8f9" font-size="12" font-weight="700" letter-spacing="1.5">LEVELS</text>
+      <text x="100" y="22" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="end">1–12</text>
+      <rect x="124" y="0" width="112" height="34" rx="12" fill="#111c33" stroke="#fbbf24" stroke-opacity="0.35"/>
+      <text x="138" y="22" fill="#fcd34d" font-size="12" font-weight="700" letter-spacing="1.5">UNDO</text>
+      <text x="224" y="22" fill="#f8fafc" font-size="14" font-weight="800" text-anchor="end">U</text>
+    </g>
+  </g>
+</svg>

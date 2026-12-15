@@ -168,3 +168,40 @@ export function linkMatchSelectCue(outcome: LinkMatchOutcome): SoundCueId | null
       return null;
   }
 }
+
+export type SokobanMoveOutcomeLike =
+  | { kind: 'move' }
+  | { kind: 'push'; placed: boolean; won: boolean }
+  | { kind: 'blocked'; reason: 'wall' | 'box' }
+  | { kind: 'ignored' };
+
+/**
+ * Walking is a soft `move`, pushing a crate a `hit`, completing the board `win` and a
+ * blocked attempt an `error`; ignored inputs (e.g. after winning) stay silent.
+ */
+export function sokobanMoveCue(outcome: SokobanMoveOutcomeLike): SoundCueId | null {
+  switch (outcome.kind) {
+    case 'move':
+      return 'move';
+    case 'push':
+      return outcome.won ? 'win' : 'hit';
+    case 'blocked':
+      return 'error';
+    case 'ignored':
+      return null;
+  }
+}
+
+export type SokobanControlAction = 'undo' | 'reset' | 'level-select' | 'switch-level' | 'next';
+
+/** Undo, reset and level switching share the restrained click cue. */
+export function sokobanControlCue(action: SokobanControlAction): SoundCueId {
+  switch (action) {
+    case 'undo':
+    case 'reset':
+    case 'level-select':
+    case 'switch-level':
+    case 'next':
+      return 'click';
+  }
+}
