@@ -1,6 +1,7 @@
 import { GameRegistry } from '../core/GameRegistry';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
+import { metadata as connectFourMetadata } from './connect-four/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
@@ -69,5 +70,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: whackAMoleMetadata,
     load: () => import('./whack-a-mole').then((module) => module.createGame),
+  },
+  {
+    metadata: connectFourMetadata,
+    load: () => import('./connect-four').then((module) => module.createGame),
   },
 ]);

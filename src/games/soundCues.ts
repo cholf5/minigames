@@ -249,3 +249,39 @@ export function whackControlCue(action: WhackControlAction): SoundCueId {
       return 'click';
   }
 }
+
+export interface ConnectFourDropOutcome {
+  status: 'playing' | 'won' | 'draw';
+  winner: 1 | 2 | null;
+}
+
+/**
+ * A legal drop is a soft `move`; filling the board is a neutral `click`; a four-in-a-row
+ * ends with `win`/`lose` from the human's point of view (local two-player always celebrates).
+ * A null outcome means the chosen column was full — an unmistakable `error`.
+ */
+export function connectFourDropCue(
+  outcome: ConnectFourDropOutcome | null,
+  mode: 'ai' | 'pvp',
+  humanColor: 1 | 2,
+): SoundCueId {
+  if (outcome === null) return 'error';
+  if (outcome.status === 'playing') return 'move';
+  if (outcome.status === 'draw') return 'click';
+  if (mode === 'pvp') return 'win';
+  return outcome.winner === humanColor ? 'win' : 'lose';
+}
+
+export type ConnectFourControlAction = 'undo' | 'restart' | 'mode' | 'difficulty' | 'side';
+
+/** Undo, restart and settings switches share the restrained click cue. */
+export function connectFourControlCue(action: ConnectFourControlAction): SoundCueId {
+  switch (action) {
+    case 'undo':
+    case 'restart':
+    case 'mode':
+    case 'difficulty':
+    case 'side':
+      return 'click';
+  }
+}

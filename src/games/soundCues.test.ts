@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   brickBreakerFrameCues,
+  connectFourControlCue,
+  connectFourDropCue,
   game2048MoveCue,
   gomokuPlaceCue,
   linkMatchSelectCue,
@@ -163,6 +165,19 @@ describe('game sound cue mapping', () => {
     expect(sokobanMoveCue({ kind: 'ignored' })).toBeNull();
     for (const action of ['undo', 'reset', 'level-select', 'switch-level', 'next'] as const) {
       expect(sokobanControlCue(action)).toBe('click');
+    }
+  });
+
+  it('connect four maps drops, wins, losses, draws, invalid columns and controls', () => {
+    expect(connectFourDropCue({ status: 'playing', winner: null }, 'ai', 1)).toBe('move');
+    expect(connectFourDropCue({ status: 'won', winner: 1 }, 'ai', 1)).toBe('win');
+    expect(connectFourDropCue({ status: 'won', winner: 2 }, 'ai', 1)).toBe('lose');
+    expect(connectFourDropCue({ status: 'won', winner: 2 }, 'ai', 2)).toBe('win');
+    expect(connectFourDropCue({ status: 'won', winner: 2 }, 'pvp', 1)).toBe('win');
+    expect(connectFourDropCue({ status: 'draw', winner: null }, 'ai', 1)).toBe('click');
+    expect(connectFourDropCue(null, 'ai', 1)).toBe('error');
+    for (const action of ['undo', 'restart', 'mode', 'difficulty', 'side'] as const) {
+      expect(connectFourControlCue(action)).toBe('click');
     }
   });
 

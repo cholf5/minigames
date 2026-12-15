@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CATEGORIES, getCategory, isCategoryId } from './categories';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
+import { metadata as connectFourMetadata } from './connect-four/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
@@ -33,6 +34,7 @@ describe('built-in game metadata', () => {
       'link-match',
       'sokoban',
       'whack-a-mole',
+      'connect-four',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -47,6 +49,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('link-match')).toBe(true);
     expect(gameRegistry.has('sokoban')).toBe(true);
     expect(gameRegistry.has('whack-a-mole')).toBe(true);
+    expect(gameRegistry.has('connect-four')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -63,6 +66,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('link-match')).toBe(linkMatchMetadata);
     expect(gameRegistry.get('sokoban')).toBe(sokobanMetadata);
     expect(gameRegistry.get('whack-a-mole')).toBe(whackAMoleMetadata);
+    expect(gameRegistry.get('connect-four')).toBe(connectFourMetadata);
   });
 
   it('satisfies metadata rules', () => {
