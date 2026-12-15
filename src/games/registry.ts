@@ -5,6 +5,7 @@ import { metadata as gomokuMetadata } from './gomoku/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
+import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
@@ -49,5 +50,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: tableTennisMetadata,
     load: () => import('./table-tennis').then((module) => module.createGame),
+  },
+  {
+    metadata: spaceShooterMetadata,
+    load: () => import('./space-shooter').then((module) => module.createGame),
   },
 ]);

@@ -7,6 +7,7 @@ import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { gameRegistry } from './registry';
 import { metadata as snakeMetadata } from './snake/metadata';
+import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
@@ -25,6 +26,7 @@ describe('built-in game metadata', () => {
       'memory-match',
       'sudoku',
       'table-tennis',
+      'space-shooter',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -35,6 +37,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('memory-match')).toBe(true);
     expect(gameRegistry.has('sudoku')).toBe(true);
     expect(gameRegistry.has('table-tennis')).toBe(true);
+    expect(gameRegistry.has('space-shooter')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -47,6 +50,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('memory-match')).toBe(memoryMatchMetadata);
     expect(gameRegistry.get('sudoku')).toBe(sudokuMetadata);
     expect(gameRegistry.get('table-tennis')).toBe(tableTennisMetadata);
+    expect(gameRegistry.get('space-shooter')).toBe(spaceShooterMetadata);
   });
 
   it('satisfies metadata rules', () => {

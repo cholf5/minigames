@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="星际防线">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050814"/>
+      <stop offset="0.5" stop-color="#0c1430"/>
+      <stop offset="1" stop-color="#1a1140"/>
+    </linearGradient>
+    <radialGradient id="nebula1" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebula2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0891b2" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0891b2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#312e81"/>
+      <stop offset="0.6" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </radialGradient>
+    <linearGradient id="shipBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.45" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="armored" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="gunner" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="weaver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="1" stop-color="#6b21a8"/>
+    </linearGradient>
+    <linearGradient id="drone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="470" cy="90" r="190" fill="url(#nebula1)"/>
+  <circle cx="590" cy="270" r="160" fill="url(#nebula2)"/>
+  <circle cx="110" cy="300" r="150" fill="url(#nebula1)" opacity="0.45"/>
+
+  <!-- distant planet -->
+  <circle cx="590" cy="360" r="130" fill="url(#planet)"/>
+  <ellipse cx="590" cy="360" rx="168" ry="26" fill="none" stroke="#818cf8" stroke-opacity="0.35" stroke-width="5" transform="rotate(-16 590 360)"/>
+
+  <!-- stars -->
+  <g fill="#e2e8f0">
+    <circle cx="34" cy="28" r="1.4"/><circle cx="78" cy="64" r="1"/><circle cx="132" cy="22" r="1.6"/>
+    <circle cx="196" cy="86" r="1"/><circle cx="248" cy="32" r="1.3"/><circle cx="304" cy="70" r="1"/>
+    <circle cx="358" cy="24" r="1.5"/><circle cx="412" cy="58" r="1"/><circle cx="468" cy="20" r="1.2"/>
+    <circle cx="524" cy="48" r="1.6"/><circle cx="584" cy="26" r="1"/><circle cx="620" cy="78" r="1.3"/>
+    <circle cx="44" cy="122" r="1"/><circle cx="96" cy="164" r="1.5"/><circle cx="160" cy="132" r="1"/>
+    <circle cx="226" cy="170" r="1.2"/><circle cx="292" cy="140" r="1"/><circle cx="352" cy="176" r="1.4"/>
+    <circle cx="420" cy="132" r="1"/><circle cx="496" cy="160" r="1.3"/><circle cx="556" cy="120" r="1"/>
+    <circle cx="612" cy="168" r="1.5"/><circle cx="30" cy="220" r="1.2"/><circle cx="86" cy="262" r="1"/>
+    <circle cx="150" cy="236" r="1.4"/><circle cx="214" cy="286" r="1"/><circle cx="286" cy="244" r="1.2"/>
+    <circle cx="348" cy="310" r="1"/><circle cx="404" cy="256" r="1.4"/><circle cx="462" cy="300" r="1"/>
+    <circle cx="520" cy="228" r="1.2"/><circle cx="600" cy="318" r="1"/><circle cx="58" cy="334" r="1.3"/>
+  </g>
+  <g fill="#a5f3fc" opacity="0.9">
+    <circle cx="264" cy="112" r="1.6"/><circle cx="456" cy="230" r="1.5"/><circle cx="184" cy="312" r="1.4"/>
+    <line x1="386" y1="96" x2="386" y2="112" stroke="#a5f3fc" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="566" y1="196" x2="566" y2="212" stroke="#fbcfe8" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- enemy formation -->
+  <g filter="url(#glow)">
+    <!-- armored cruiser -->
+    <g transform="translate(472 118)">
+      <path d="M0 34 L24 21 L33 1 L25 -18 L12 -25 L-12 -25 L-25 -18 L-33 1 L-24 21 Z" fill="url(#armored)"/>
+      <path d="M0 25 L16 14 L22 2 L16 -14 L8 -18 L-8 -18 L-16 -14 L-22 2 L-16 14 Z" fill="#9f1239"/>
+      <path d="M0 14 L9 7 L11 -1 L7 -9 L-7 -9 L-11 -1 L-9 7 Z" fill="#fb7185" opacity="0.85"/>
+      <circle cx="0" cy="-2" r="5.5" fill="#fff1f2"/>
+      <circle cx="0" cy="-2" r="10" fill="#fb7185" opacity="0.35"/>
+    </g>
+    <!-- gunner -->
+    <g transform="translate(378 124)">
+      <path d="M0 26 L18 13 L22 -4 L12 -16 L-12 -16 L-22 -4 L-18 13 Z" fill="url(#gunner)"/>
+      <path d="M0 17 L11 8 L13 -3 L6 -11 L-6 -11 L-13 -3 L-11 8 Z" fill="#f59e0b"/>
+      <rect x="-20" y="4" width="7" height="18" rx="2.5" fill="#b45309"/>
+      <rect x="13" y="4" width="7" height="18" rx="2.5" fill="#b45309"/>
+      <rect x="-20" y="16" width="7" height="5" fill="#fde68a"/>
+      <rect x="13" y="16" width="7" height="5" fill="#fde68a"/>
+      <circle cx="0" cy="-1" r="6" fill="#fef3c7"/>
+    </g>
+    <!-- weaver -->
+    <g transform="translate(310 92) rotate(-8)">
+      <path d="M-8 -2 L-27 7 L-18 16 L-6 9 Z" fill="#6b21a8"/>
+      <path d="M8 -2 L27 7 L18 16 L6 9 Z" fill="#6b21a8"/>
+      <path d="M0 23 L10 2 L5 -13 L0 -9 L-5 -13 L-10 2 Z" fill="url(#weaver)"/>
+      <path d="M0 16 L3 -1 L0 -9 L-3 -1 Z" fill="#581c87"/>
+      <circle cx="0" cy="3" r="4.4" fill="#f3e8ff"/>
+    </g>
+    <!-- drones -->
+    <g transform="translate(244 76)">
+      <path d="M0 22 L14 2 L11 -11 L0 -7 L-11 -11 L-14 2 Z" fill="url(#drone)"/>
+      <path d="M0 -17 L8 -6 L-8 -6 Z" fill="#0f766e"/>
+      <circle cx="0" cy="1" r="5.2" fill="#ccfbf1"/>
+    </g>
+    <g transform="translate(196 122)">
+      <path d="M0 22 L14 2 L11 -11 L0 -7 L-11 -11 L-14 2 Z" fill="url(#drone)"/>
+      <path d="M0 -17 L8 -6 L-8 -6 Z" fill="#0f766e"/>
+      <circle cx="0" cy="1" r="5.2" fill="#ccfbf1"/>
+    </g>
+  </g>
+
+  <!-- power-up -->
+  <g transform="translate(548 250) rotate(38)">
+    <rect x="-15" y="-15" width="30" height="30" rx="5" fill="#0b1220" stroke="#38bdf8" stroke-width="2.5"/>
+  </g>
+  <circle cx="548" cy="250" r="20" fill="#38bdf8" opacity="0.16"/>
+  <circle cx="548" cy="250" r="8" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+  <circle cx="548" cy="250" r="2.6" fill="#f8fafc"/>
+
+  <!-- laser bolts -->
+  <g filter="url(#glow)">
+    <rect x="392" y="176" width="5" height="26" rx="2.5" fill="#e0f2fe"/>
+    <rect x="398" y="228" width="5" height="26" rx="2.5" fill="#e0f2fe"/>
+    <rect x="386" y="290" width="5" height="26" rx="2.5" fill="#e0f2fe"/>
+  </g>
+
+  <!-- enemy bullets -->
+  <g filter="url(#glow)">
+    <circle cx="470" cy="180" r="6" fill="#fda4af"/>
+    <circle cx="500" cy="214" r="5" fill="#fda4af"/>
+    <circle cx="440" cy="250" r="5" fill="#fda4af"/>
+  </g>
+
+  <!-- player ship -->
+  <g>
+    <ellipse cx="396" cy="312" rx="70" ry="30" fill="#22d3ee" opacity="0.12" filter="url(#soft)"/>
+    <g transform="translate(396 286) scale(1.45)">
+      <path d="M-6 18 L0 44 L6 18 Z" fill="url(#flame)"/>
+      <path d="M-3 18 L0 34 L3 18 Z" fill="#fef3c7"/>
+      <path d="M-4 -3 L-23 12 L-27 21 L-14 18 L-6 12 Z" fill="#1d4ed8"/>
+      <path d="M4 -3 L23 12 L27 21 L14 18 L6 12 Z" fill="#1d4ed8"/>
+      <path d="M-16 12 L-25 18 L-13 16 Z" fill="#67e8f9"/>
+      <path d="M16 12 L25 18 L13 16 Z" fill="#67e8f9"/>
+      <path d="M0 -28 L6 -14 L9 4 L7 16 L4 21 L-4 21 L-7 16 L-9 4 L-6 -14 Z" fill="url(#shipBody)"/>
+      <path d="M0 -22 L3 -6 L4 12 L2 18 L-2 18 L-4 12 L-3 -6 Z" fill="#0ea5e9" opacity="0.9"/>
+      <ellipse cx="0" cy="-9" rx="3.8" ry="7" fill="#e0f2fe"/>
+      <ellipse cx="0" cy="-8" rx="1.8" ry="4" fill="#22d3ee"/>
+      <circle cx="-9" cy="17" r="3.4" fill="#0e7490"/>
+      <circle cx="9" cy="17" r="3.4" fill="#0e7490"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+    <rect x="34" y="34" width="128" height="34" rx="17" fill="#0b1220" fill-opacity="0.72" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="50" y="57" fill="#67e8f9" font-size="13" font-weight="700" letter-spacing="2">ARCADE</text>
+    <text x="32" y="152" fill="#f8fafc" font-size="58" font-weight="900" letter-spacing="2">星际防线</text>
+    <text x="36" y="184" fill="#93c5fd" font-size="14" font-weight="700" letter-spacing="3">SPACE DEFENSE</text>
+    <text x="36" y="214" fill="#94a3b8" font-size="12" font-weight="600">无尽波次 · 自动开火 · 连击加分</text>
+    <g transform="translate(36 238)">
+      <rect x="0" y="0" width="104" height="32" rx="11" fill="#0b1428" stroke="#22d3ee" stroke-opacity="0.32"/>
+      <text x="14" y="21" fill="#67e8f9" font-size="11" font-weight="700" letter-spacing="1.5">SCORE</text>
+      <text x="94" y="21" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="end">12800</text>
+      <rect x="116" y="0" width="104" height="32" rx="11" fill="#0b1428" stroke="#fbbf24" stroke-opacity="0.35"/>
+      <text x="130" y="21" fill="#fcd34d" font-size="11" font-weight="700" letter-spacing="1.5">WAVE</text>
+      <text x="210" y="21" fill="#f8fafc" font-size="13" font-weight="800" text-anchor="end">07</text>
+    </g>
+  </g>
+</svg>
