@@ -13,6 +13,11 @@ import {
   sudokuDigitCue,
   tableTennisEventCues,
   tetrisOutcomeCues,
+  whackBombCue,
+  whackControlCue,
+  whackHitCue,
+  whackResultCue,
+  whackRoundCue,
 } from './soundCues';
 
 describe('game sound cue mapping', () => {
@@ -159,5 +164,20 @@ describe('game sound cue mapping', () => {
     for (const action of ['undo', 'reset', 'level-select', 'switch-level', 'next'] as const) {
       expect(sokobanControlCue(action)).toBe('click');
     }
+  });
+
+  it('whack-a-mole maps hits, golden, bombs, round flow, results and controls', () => {
+    expect(whackHitCue('normal', false)).toBe('hit');
+    expect(whackHitCue('normal', true)).toBe('score');
+    expect(whackHitCue('golden', false)).toBe('powerup');
+    expect(whackHitCue('golden', true)).toBe('powerup');
+    expect(whackBombCue()).toBe('error');
+    expect(whackRoundCue('start')).toBe('select');
+    expect(whackRoundCue('tick')).toBe('tick');
+    expect(whackRoundCue('go')).toBe('tick');
+    expect(whackResultCue(0)).toBe('lose');
+    expect(whackResultCue(10)).toBe('win');
+    expect(whackControlCue('restart')).toBe('click');
+    expect(whackControlCue('difficulty')).toBe('click');
   });
 });

@@ -11,6 +11,7 @@ import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
+import { metadata as whackAMoleMetadata } from './whack-a-mole/metadata';
 
 /**
  * Built-in game catalogue.
@@ -64,5 +65,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: sokobanMetadata,
     load: () => import('./sokoban').then((module) => module.createGame),
+  },
+  {
+    metadata: whackAMoleMetadata,
+    load: () => import('./whack-a-mole').then((module) => module.createGame),
   },
 ]);

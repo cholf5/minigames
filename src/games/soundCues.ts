@@ -205,3 +205,47 @@ export function sokobanControlCue(action: SokobanControlAction): SoundCueId {
       return 'click';
   }
 }
+
+export type WhackHitKind = 'normal' | 'golden';
+
+/**
+ * Normal hits use the soft `hit` cue and only switch to `score` when the combo
+ * multiplier tier rises, so rapid tapping stays restrained. Golden moles always sparkle.
+ */
+export function whackHitCue(kind: WhackHitKind, multiplierUp: boolean): SoundCueId {
+  if (kind === 'golden') return 'powerup';
+  return multiplierUp ? 'score' : 'hit';
+}
+
+/** Hitting a bomb is an unmistakable error buzz; escaping moles stay silent. */
+export function whackBombCue(): SoundCueId {
+  return 'error';
+}
+
+export type WhackRoundPhase = 'start' | 'tick' | 'go';
+
+/** Round flow: start button selects, 3-2-1 ticks, and the go signal ticks forward. */
+export function whackRoundCue(phase: WhackRoundPhase): SoundCueId {
+  switch (phase) {
+    case 'start':
+      return 'select';
+    case 'tick':
+    case 'go':
+      return 'tick';
+  }
+}
+
+/** A positive score earns the win fanfare; a scoreless round closes with the lose sting. */
+export function whackResultCue(score: number): SoundCueId {
+  return score > 0 ? 'win' : 'lose';
+}
+
+export type WhackControlAction = 'restart' | 'difficulty';
+
+export function whackControlCue(action: WhackControlAction): SoundCueId {
+  switch (action) {
+    case 'restart':
+    case 'difficulty':
+      return 'click';
+  }
+}

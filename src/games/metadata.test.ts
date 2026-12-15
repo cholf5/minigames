@@ -13,6 +13,7 @@ import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
 import { metadata as sudokuMetadata } from './sudoku/metadata';
 import { metadata as tableTennisMetadata } from './table-tennis/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
+import { metadata as whackAMoleMetadata } from './whack-a-mole/metadata';
 
 describe('built-in game metadata', () => {
   const games = gameRegistry.getAll();
@@ -31,6 +32,7 @@ describe('built-in game metadata', () => {
       'space-shooter',
       'link-match',
       'sokoban',
+      'whack-a-mole',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -44,6 +46,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('space-shooter')).toBe(true);
     expect(gameRegistry.has('link-match')).toBe(true);
     expect(gameRegistry.has('sokoban')).toBe(true);
+    expect(gameRegistry.has('whack-a-mole')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -59,6 +62,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('space-shooter')).toBe(spaceShooterMetadata);
     expect(gameRegistry.get('link-match')).toBe(linkMatchMetadata);
     expect(gameRegistry.get('sokoban')).toBe(sokobanMetadata);
+    expect(gameRegistry.get('whack-a-mole')).toBe(whackAMoleMetadata);
   });
 
   it('satisfies metadata rules', () => {

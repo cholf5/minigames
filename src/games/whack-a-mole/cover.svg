@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="打地鼠">
+  <defs>
+    <linearGradient id="wm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d19"/>
+      <stop offset="0.55" stop-color="#143a2d"/>
+      <stop offset="1" stop-color="#0a1714"/>
+    </linearGradient>
+    <linearGradient id="wm-title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fef08a"/>
+      <stop offset="0.55" stop-color="#86efac"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="wm-grass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c9a50"/>
+      <stop offset="0.55" stop-color="#2f6c3a"/>
+      <stop offset="1" stop-color="#1f4a2b"/>
+    </linearGradient>
+    <radialGradient id="wm-fur" cx="42%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#c07a4d"/>
+      <stop offset="0.55" stop-color="#9a5d36"/>
+      <stop offset="1" stop-color="#6a3b1e"/>
+    </radialGradient>
+    <radialGradient id="wm-gold" cx="42%" cy="28%" r="82%">
+      <stop offset="0" stop-color="#fff7b0"/>
+      <stop offset="0.45" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </radialGradient>
+    <radialGradient id="wm-bomb" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#64748b"/>
+      <stop offset="0.45" stop-color="#273244"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </radialGradient>
+    <pattern id="wm-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="wm-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#wm-bg)"/>
+  <rect width="640" height="360" fill="url(#wm-dots)"/>
+  <circle cx="110" cy="60" r="150" fill="#34d399" opacity="0.13"/>
+  <circle cx="560" cy="310" r="170" fill="#f59e0b" opacity="0.12"/>
+  <circle cx="540" cy="30" r="90" fill="#fde047" opacity="0.1"/>
+
+  <!-- meadow board -->
+  <g transform="rotate(-2 468 176)">
+    <rect x="330" y="38" width="276" height="276" rx="26" fill="#183f2c" stroke="#86efac" stroke-opacity="0.32" stroke-width="1.6"/>
+    <rect x="337" y="45" width="262" height="262" rx="21" fill="url(#wm-grass)" stroke="#bef264" stroke-opacity="0.2"/>
+
+    <!-- empty holes -->
+    <g>
+      <ellipse cx="382" cy="109" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="382" cy="115" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+      <ellipse cx="554" cy="109" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="554" cy="115" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+      <ellipse cx="468" cy="195" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="468" cy="201" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+      <ellipse cx="382" cy="281" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="382" cy="287" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+      <ellipse cx="468" cy="281" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="468" cy="287" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+      <ellipse cx="554" cy="281" rx="30" ry="12" fill="#1c1008"/>
+      <ellipse cx="554" cy="287" rx="26" ry="8" fill="#3a2410" opacity="0.8"/>
+    </g>
+
+    <!-- normal mole (top middle) -->
+    <g transform="translate(430 63) scale(0.76)">
+      <circle cx="23" cy="27" r="11" fill="#7a4a2c" stroke="#4a2a16" stroke-width="2.5"/>
+      <circle cx="23" cy="27" r="5.5" fill="#e8a287"/>
+      <circle cx="77" cy="27" r="11" fill="#7a4a2c" stroke="#4a2a16" stroke-width="2.5"/>
+      <circle cx="77" cy="27" r="5.5" fill="#e8a287"/>
+      <path d="M50 12 C73 12 87 31 87 56 C87 79 71 93 50 93 C29 93 13 79 13 56 C13 31 27 12 50 12 Z" fill="url(#wm-fur)" stroke="#42240f" stroke-width="3"/>
+      <ellipse cx="50" cy="65" rx="24" ry="20" fill="#f3d2ae"/>
+      <circle cx="35" cy="45" r="6.2" fill="#23140b"/>
+      <circle cx="65" cy="45" r="6.2" fill="#23140b"/>
+      <circle cx="37" cy="42.8" r="2" fill="#ffffff"/>
+      <circle cx="67" cy="42.8" r="2" fill="#ffffff"/>
+      <ellipse cx="27" cy="59" rx="5.5" ry="3.6" fill="#f4a3a3" opacity="0.8"/>
+      <ellipse cx="73" cy="59" rx="5.5" ry="3.6" fill="#f4a3a3" opacity="0.8"/>
+      <ellipse cx="50" cy="54" rx="7.4" ry="5.2" fill="#f472a6" stroke="#9d3b66" stroke-width="2"/>
+      <rect x="45.5" y="63" width="9" height="7.5" rx="2.2" fill="#fffdf7" stroke="#4a2a16" stroke-width="1.6"/>
+      <ellipse cx="19" cy="85" rx="11" ry="8" fill="#8a5633" stroke="#42240f" stroke-width="2.5"/>
+      <ellipse cx="81" cy="85" rx="11" ry="8" fill="#8a5633" stroke="#42240f" stroke-width="2.5"/>
+    </g>
+    <ellipse cx="468" cy="130" rx="30" ry="11" fill="#1a0f06"/>
+    <ellipse cx="468" cy="126" rx="25" ry="8" fill="#3a2410"/>
+
+    <!-- golden mole (middle left) -->
+    <g transform="translate(344 148) scale(0.74)">
+      <path d="M33 14 L40 23 L50 8 L60 23 L67 14 L65 30 L35 30 Z" fill="#fef08a" stroke="#a16207" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="23" cy="28" r="11" fill="#e0a314" stroke="#8a4b06" stroke-width="2.5"/>
+      <circle cx="77" cy="28" r="11" fill="#e0a314" stroke="#8a4b06" stroke-width="2.5"/>
+      <path d="M50 13 C73 13 87 32 87 57 C87 80 71 93 50 93 C29 93 13 80 13 57 C13 32 27 13 50 13 Z" fill="url(#wm-gold)" stroke="#8a4b06" stroke-width="3"/>
+      <ellipse cx="50" cy="66" rx="24" ry="19" fill="#fff7cc"/>
+      <circle cx="35" cy="47" r="6" fill="#6b3a06"/>
+      <circle cx="65" cy="47" r="6" fill="#6b3a06"/>
+      <circle cx="37" cy="45" r="2.1" fill="#ffffff"/>
+      <circle cx="67" cy="45" r="2.1" fill="#ffffff"/>
+      <ellipse cx="50" cy="55" rx="7.2" ry="5" fill="#fb7185" stroke="#9f1239" stroke-width="2"/>
+      <ellipse cx="19" cy="85" rx="11" ry="8" fill="#f59e0b" stroke="#8a4b06" stroke-width="2.5"/>
+      <ellipse cx="81" cy="85" rx="11" ry="8" fill="#f59e0b" stroke="#8a4b06" stroke-width="2.5"/>
+    </g>
+    <g fill="#fef08a" filter="url(#wm-glow)">
+      <path d="M348 152 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z"/>
+      <path d="M432 166 l2.4 5.4 l5.4 2.4 l-5.4 2.4 l-2.4 5.4 l-2.4 -5.4 l-5.4 -2.4 l5.4 -2.4 z"/>
+    </g>
+    <ellipse cx="382" cy="218" rx="29" ry="11" fill="#1a0f06"/>
+    <ellipse cx="382" cy="214" rx="24" ry="8" fill="#3a2410"/>
+
+    <!-- bomb (middle right) -->
+    <g transform="translate(518 142) scale(0.76)">
+      <path d="M56 28 C63 15 74 15 79 21" fill="none" stroke="#b45309" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M80 8 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 z" fill="#fb923c" filter="url(#wm-glow)"/>
+      <rect x="41" y="23" width="18" height="11" rx="4.5" fill="#475569" stroke="#0b1120" stroke-width="2.5"/>
+      <circle cx="50" cy="61" r="32" fill="url(#wm-bomb)" stroke="#0b1120" stroke-width="3"/>
+      <ellipse cx="36" cy="46" rx="10" ry="5.5" fill="#ffffff" opacity="0.26" transform="rotate(-28 36 46)"/>
+      <path d="M50 46 L50 63" stroke="#fda4af" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="50" cy="74" r="4.4" fill="#fda4af"/>
+    </g>
+    <ellipse cx="554" cy="218" rx="29" ry="11" fill="#1a0f06"/>
+    <ellipse cx="554" cy="214" rx="24" ry="8" fill="#3a2410"/>
+
+    <!-- grass tufts -->
+    <g stroke="#86efac" stroke-opacity="0.55" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M352 232 q2 -8 6 -12 M358 232 q0 -7 3 -11"/>
+      <path d="M576 136 q2 -8 6 -12 M582 136 q0 -7 3 -11"/>
+      <path d="M430 292 q2 -7 5 -10 M436 292 q0 -6 3 -9"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="38" y="44" width="132" height="36" rx="18" fill="#0b1220" fill-opacity="0.72" stroke="#86efac" stroke-opacity="0.45"/>
+    <text x="56" y="68" fill="#bbf7d0" font-size="14" font-weight="700" letter-spacing="2">ARCADE</text>
+    <text x="36" y="170" fill="url(#wm-title)" font-size="64" font-weight="900" letter-spacing="-2">打地鼠</text>
+    <text x="40" y="202" fill="#9fb8ad" font-size="15" font-weight="600" letter-spacing="1.5">WHACK-A-MOLE · TAP FAST</text>
+    <g transform="translate(40 228)">
+      <rect x="0" y="0" width="110" height="36" rx="12" fill="#0f2b21" stroke="#86efac" stroke-opacity="0.35"/>
+      <text x="13" y="23" fill="#86efac" font-size="12" font-weight="700" letter-spacing="1.5">TIME</text>
+      <text x="98" y="23" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="end">45s</text>
+      <rect x="122" y="0" width="110" height="36" rx="12" fill="#0f2b21" stroke="#fde047" stroke-opacity="0.35"/>
+      <text x="135" y="23" fill="#fde047" font-size="12" font-weight="700" letter-spacing="1.5">COMBO</text>
+      <text x="220" y="23" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="end">x5</text>
+      <rect x="244" y="0" width="104" height="36" rx="12" fill="#0f2b21" stroke="#fb7185" stroke-opacity="0.35"/>
+      <text x="257" y="23" fill="#fda4af" font-size="12" font-weight="700" letter-spacing="1.5">BOMB</text>
+      <text x="336" y="23" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="end">-15</text>
+    </g>
+  </g>
+</svg>
