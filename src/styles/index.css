@@ -436,6 +436,344 @@
   touch-action: none;
 }
 
+/* ---------- Gomoku (五子棋) ---------- */
+.gomoku-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background: radial-gradient(120% 95% at 50% 0%, #141b2f 0%, #080c17 72%);
+}
+
+.gomoku-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  padding: 8px;
+}
+
+.gomoku-panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.gomoku-title {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 45%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (min-width: 640px) {
+  .gomoku-title {
+    font-size: 26px;
+  }
+}
+
+.gomoku-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  line-height: 1.4;
+}
+
+.gomoku-stat b {
+  font-variant-numeric: tabular-nums;
+}
+
+.gomoku-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(2, 6, 16, 0.45);
+}
+
+.gomoku-seg-btn {
+  padding: 4px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.gomoku-seg-btn:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gomoku-seg-btn-active,
+.gomoku-seg-btn-active:hover {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  color: #1c1300;
+  box-shadow: 0 1px 6px rgba(245, 158, 11, 0.35);
+}
+
+.gomoku-seg-btn:focus-visible,
+.gomoku-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 1px;
+}
+
+.gomoku-btn {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 0.12s,
+    transform 0.08s,
+    opacity 0.12s;
+}
+
+.gomoku-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gomoku-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.gomoku-btn:disabled {
+  opacity: 0.4;
+}
+
+.gomoku-btn-primary {
+  border-color: rgba(251, 191, 36, 0.45);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.95), rgba(217, 119, 6, 0.95));
+  color: #1c1300;
+}
+
+.gomoku-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fcd34d, #f59e0b);
+}
+
+.gomoku-turn-dot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.gomoku-turn-black {
+  background: radial-gradient(circle at 34% 30%, #7c8596, #1a1f29 62%, #04060a);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.gomoku-turn-white {
+  background: radial-gradient(circle at 34% 30%, #ffffff, #e2e8f0 58%, #9aa9bd);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.gomoku-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 1px;
+}
+
+.gomoku-thinking i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fbbf24;
+  animation: gomoku-dot 900ms infinite ease-in-out;
+}
+
+.gomoku-thinking i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.gomoku-thinking i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes gomoku-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.gomoku-board-wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gomoku-board-frame {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow:
+    0 18px 44px -18px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.gomoku-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.gomoku-canvas-idle {
+  cursor: default;
+}
+
+.gomoku-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(4, 9, 18, 0.5);
+  backdrop-filter: blur(1.5px);
+  animation: gomoku-fade 180ms ease-out;
+}
+
+.gomoku-result-card {
+  width: min(268px, 100%);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  background: rgba(15, 24, 43, 0.96);
+  text-align: center;
+  color: #f1f5f9;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.75);
+  animation: gomoku-pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.gomoku-result-stone {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.gomoku-result-stone-black {
+  background: radial-gradient(circle at 34% 30%, #7c8596, #1a1f29 62%, #04060a);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.gomoku-result-stone-white {
+  background: radial-gradient(circle at 34% 30%, #ffffff, #e2e8f0 58%, #9aa9bd);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.gomoku-result-stone-draw {
+  background: linear-gradient(135deg, #1a1f29 0 50%, #e2e8f0 50% 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes gomoku-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gomoku-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Short landscape viewports: side panel + board side by side. */
+@media (orientation: landscape) and (max-height: 620px) {
+  .gomoku-shell {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 8px;
+  }
+
+  .gomoku-panel {
+    width: min(232px, 36vw);
+    max-width: none;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  .gomoku-board-wrap {
+    flex: 1;
+    height: 100%;
+  }
+
+  .gomoku-title {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomoku-thinking i,
+  .gomoku-overlay,
+  .gomoku-result-card {
+    animation: none;
+  }
+}
+
 /* ---------- Scrollbars (subtle) ---------- */
 * {
   scrollbar-width: thin;
