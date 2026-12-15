@@ -1,13 +1,22 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { NavBar, type LobbySection } from '../app/layout/NavBar';
+import { useFavorites } from '../app/useFavorites';
 import { GameCard } from '../components/GameCard';
 import { GameCover } from '../components/GameCover';
-import { IconArrowRight, IconClock, IconGrid, IconSearch, IconSparkles } from '../components/icons';
+import {
+  IconArrowRight,
+  IconClock,
+  IconGrid,
+  IconHeart,
+  IconSearch,
+  IconSparkles,
+} from '../components/icons';
 import type { GameMetadata } from '../core/GameModule';
 import { recentPlays, type RecentPlay } from '../core/RecentPlays';
 import { formatRelativeTime } from '../core/time';
 import { CATEGORIES, type CategoryId } from '../games/categories';
+import { describeFilters, filterGames, normalizeQuery } from '../games/filterGames';
 import { gameRegistry } from '../games/registry';
 
 function SectionHeading({
@@ -58,8 +67,10 @@ function RecentCard({ game, play }: { game: GameMetadata; play: RecentPlay }) {
 export function LobbyPage() {
   const allGames = useMemo(() => gameRegistry.getAll(), []);
   const featuredGames = useMemo(() => allGames.filter((game) => game.featured), [allGames]);
+  const { favoriteSet, isFavorite, toggleFavorite } = useFavorites();
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<CategoryId | null>(null);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [recent, setRecent] = useState<RecentPlay[]>(() =>
     recentPlays.list().filter((play) => gameRegistry.has(play.gameId)),
   );
@@ -68,20 +79,28 @@ export function LobbyPage() {
     document.title = 'Mini Games Collection';
   }, []);
 
-  const normalizedQuery = query.trim().toLowerCase();
-  const hasFilters = normalizedQuery.length > 0 || activeCategory !== null;
+  const normalizedQuery = normalizeQuery(query);
+  const activeFilterLabels = useMemo(
+    () => describeFilters({ query, category: activeCategory, favoritesOnly }),
+    [query, activeCategory, favoritesOnly],
+  );
+  const hasFilters = activeFilterLabels.length > 0;
 
-  const filteredGames = useMemo(() => {
-    return allGames.filter((game) => {
-      if (activeCategory && !game.category.includes(activeCategory)) return false;
-      if (!normalizedQuery) return true;
-      return (
-        game.name.toLowerCase().includes(normalizedQuery) ||
-        game.description.toLowerCase().includes(normalizedQuery) ||
-        game.id.toLowerCase().includes(normalizedQuery)
-      );
-    });
-  }, [allGames, activeCategory, normalizedQuery]);
+  const favoriteCount = useMemo(
+    () => allGames.filter((game) => favoriteSet.has(game.id)).length,
+    [allGames, favoriteSet],
+  );
+
+  const filteredGames = useMemo(
+    () =>
+      filterGames(allGames, {
+        query: normalizedQuery,
+        category: activeCategory,
+        favoritesOnly,
+        favoriteIds: favoriteSet,
+      }),
+    [allGames, normalizedQuery, activeCategory, favoritesOnly, favoriteSet],
+  );
 
   const scrollToSection = useCallback((section: LobbySection) => {
     if (section === 'top') {
@@ -95,6 +114,7 @@ export function LobbyPage() {
   const resetFilters = () => {
     setQuery('');
     setActiveCategory(null);
+    setFavoritesOnly(false);
   };
 
   const clearRecent = () => {
@@ -102,9 +122,41 @@ export function LobbyPage() {
     setRecent([]);
   };
 
+  const handleLocalDataCleared = useCallback(() => {
+    setRecent(recentPlays.list().filter((play) => gameRegistry.has(play.gameId)));
+  }, []);
+
+  let emptyTitle: string;
+  let emptyHint: string;
+  if (favoritesOnly && favoriteCount === 0) {
+    emptyTitle = '还没有收藏任何游戏';
+    emptyHint = '点击游戏卡片或游戏页的「收藏」按钮，把喜欢的游戏加进来吧。';
+  } else if (normalizedQuery.length > 0) {
+    emptyTitle = `没有找到与 “${query.trim()}” 匹配的游戏`;
+    emptyHint =
+      activeCategory || favoritesOnly
+        ? '试试减少筛选条件，或换个关键词。'
+        : '换个关键词或分类试试吧';
+  } else if (favoritesOnly && activeCategory) {
+    emptyTitle = '收藏里没有这个分类的游戏';
+    emptyHint = '换个分类看看，或清空筛选浏览全部游戏。';
+  } else if (favoritesOnly) {
+    emptyTitle = '没有符合条件的收藏游戏';
+    emptyHint = '换个关键词或分类试试吧。';
+  } else {
+    emptyTitle = '这个分类下暂时还没有游戏';
+    emptyHint = '换个分类试试吧';
+  }
+  const EmptyIcon = favoritesOnly && favoriteCount === 0 ? IconHeart : IconSearch;
+
   return (
     <div className="min-h-dvh">
-      <NavBar query={query} onQueryChange={setQuery} onNavigateSection={scrollToSection} />
+      <NavBar
+        query={query}
+        onQueryChange={setQuery}
+        onNavigateSection={scrollToSection}
+        onLocalDataCleared={handleLocalDataCleared}
+      />
 
       <main>
         {/* Hero */}
@@ -149,7 +201,13 @@ export function LobbyPage() {
               className={`mt-4 grid gap-5 ${featuredGames.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}
             >
               {featuredGames.map((game) => (
-                <GameCard key={game.id} game={game} variant="featured" />
+                <GameCard
+                  key={game.id}
+                  game={game}
+                  variant="featured"
+                  favorite={isFavorite(game.id)}
+                  onToggleFavorite={toggleFavorite}
+                />
               ))}
             </div>
           </section>
@@ -176,7 +234,7 @@ export function LobbyPage() {
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="按分类与收藏筛选">
             <button
               type="button"
               aria-pressed={activeCategory === null}
@@ -210,11 +268,31 @@ export function LobbyPage() {
                 </button>
               );
             })}
+            <button
+              type="button"
+              aria-pressed={favoritesOnly}
+              onClick={() => setFavoritesOnly((current) => !current)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                favoritesOnly
+                  ? 'border-transparent bg-accent text-white shadow-md shadow-accent/25'
+                  : 'border-border bg-surface text-muted hover:border-accent/40 hover:text-fg'
+              }`}
+            >
+              <IconHeart filled={favoritesOnly} className="h-3.5 w-3.5" />
+              仅看收藏
+              <span
+                className={`rounded-full px-1.5 text-[11px] leading-4 ${
+                  favoritesOnly ? 'bg-white/20 text-white' : 'bg-surface-2 text-muted'
+                }`}
+              >
+                {favoriteCount}
+              </span>
+            </button>
           </div>
 
-          {normalizedQuery.length > 0 && (
+          {hasFilters && (
             <p className="mt-4 text-sm text-muted" role="status">
-              搜索 “<span className="font-medium text-fg">{query.trim()}</span>” 找到{' '}
+              {activeFilterLabels.join(' · ')}，找到{' '}
               <span className="font-semibold text-accent">{filteredGames.length}</span> 款游戏
             </p>
           )}
@@ -222,27 +300,30 @@ export function LobbyPage() {
           {filteredGames.length > 0 ? (
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {filteredGames.map((game) => (
-                <GameCard key={game.id} game={game} />
+                <GameCard
+                  key={game.id}
+                  game={game}
+                  favorite={isFavorite(game.id)}
+                  onToggleFavorite={toggleFavorite}
+                />
               ))}
             </div>
           ) : (
             <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-surface/50 px-6 py-14 text-center">
               <div className="grid h-12 w-12 place-items-center rounded-2xl bg-surface-2 text-muted">
-                <IconSearch className="h-5 w-5" />
+                <EmptyIcon className="h-5 w-5" />
               </div>
-              <p className="text-base font-semibold text-fg">
-                {normalizedQuery.length > 0
-                  ? `没有找到与 “${query.trim()}” 匹配的游戏`
-                  : '这个分类下暂时还没有游戏'}
-              </p>
-              <p className="text-sm text-muted">换个关键词或分类试试吧</p>
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-1 inline-flex h-9 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              >
-                清空筛选
-              </button>
+              <p className="text-base font-semibold text-fg">{emptyTitle}</p>
+              <p className="max-w-md text-sm text-muted">{emptyHint}</p>
+              {hasFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-1 inline-flex h-9 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                >
+                  清空筛选
+                </button>
+              )}
             </div>
           )}
         </section>

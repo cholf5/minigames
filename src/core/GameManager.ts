@@ -159,6 +159,9 @@ export class GameManager {
   }
 
   private async safeUnmount(module: GameModule): Promise<void> {
+    // Yield a microtask so modules that own a nested React root (Minesweeper) are never
+    // unmounted synchronously while the host React tree is still rendering/committing.
+    await Promise.resolve();
     try {
       await module.unmount();
     } catch (error) {

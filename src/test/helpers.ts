@@ -12,6 +12,12 @@ export class MemoryStorage implements StorageLike {
   removeItem(key: string): void {
     this.map.delete(key);
   }
+  get length(): number {
+    return this.map.size;
+  }
+  key(index: number): string | null {
+    return Array.from(this.map.keys())[index] ?? null;
+  }
 }
 
 export function makeMetadata(id: string, overrides: Partial<GameMetadata> = {}): GameMetadata {

@@ -1,12 +1,27 @@
 import type { GameMetadata } from '../core/GameModule';
 import { CategoryTags } from './CategoryTags';
+import { FavoriteButton } from './FavoriteButton';
 
-export function GameInfo({ metadata }: { metadata: GameMetadata }) {
+interface GameInfoProps {
+  metadata: GameMetadata;
+  favorite?: boolean;
+  onToggleFavorite?: () => void;
+}
+
+export function GameInfo({ metadata, favorite = false, onToggleFavorite }: GameInfoProps) {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <h2 className="text-xl font-bold text-fg">{metadata.name}</h2>
+          {onToggleFavorite && (
+            <FavoriteButton
+              gameName={metadata.name}
+              active={favorite}
+              onToggle={onToggleFavorite}
+              variant="labeled"
+            />
+          )}
         </div>
         <CategoryTags categories={metadata.category} className="mt-2" />
         <p className="mt-3 text-sm leading-relaxed text-muted">{metadata.description}</p>

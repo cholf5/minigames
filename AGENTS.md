@@ -26,13 +26,13 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 ## Solution shape
 
 - `src/main.tsx` — React entry, applies saved theme.
-- `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`), `layout/` (`AppLayout`, `NavBar`), `theme.ts`.
-- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `time.ts`.
+- `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`), `layout/` (`AppLayout`, `NavBar`), `theme.tsx` (ThemeProvider: system/light/dark), `useFavorites.ts`.
+- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `time.ts`.
 - `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
-- `src/pages/` — `LobbyPage` (search, category filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording), `NotFoundPage`.
-- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `icons`.
+- `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording), `NotFoundPage`.
+- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `icons`.
 - `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
-- `public/` — favicon and static assets. `.github/workflows/deploy.yml` — GitHub Pages pipeline.
+- `public/` — favicon and static assets. `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
 
 ## Contracts
 
@@ -72,7 +72,9 @@ interface GameMetadata {
 ## Storage
 
 - Use `import { storage } from '../../core/Storage'`; `const store = storage.game('<gameId>')` → keys `mini-games:<gameId>:<key>` (e.g. `mini-games:snake:high-score`).
+- Platform keys: `mini-games:recent-plays`, `mini-games:favorites`, `mini-games:settings` (`{ theme: 'system' | 'light' | 'dark' }`; legacy `mini-games:theme` is migrated when settings is absent).
 - `store.get(key, fallback)`, `store.set(key, value)`, `store.remove(key)` are JSON-based and never throw (missing/corrupt/unavailable storage returns the fallback).
+- `storage.clearAll()` removes every key with the `mini-games:` prefix (settings center reset); it never touches other apps' keys.
 - Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
 
 ## Asset & input rules
@@ -94,7 +96,7 @@ interface GameMetadata {
 ## Testing conventions
 
 - Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG).
-- Cover: registry, metadata validity, storage isolation/corruption, recent plays, GameManager lifecycle/errors/races/resource cleanup, and game rule engines (snake, minesweeper, tetris).
+- Cover: registry, metadata validity, storage isolation/corruption, recent plays, favorites, settings/theme resolution, library filtering, GameManager lifecycle/errors/races/resource cleanup, and game rule engines (snake, minesweeper, tetris).
 - For UI/runtime changes, also run the app (`pnpm dev` or `pnpm preview`) and play each affected game; unit tests do not exercise Phaser/Canvas/React rendering.
 - `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` must pass before committing.
 

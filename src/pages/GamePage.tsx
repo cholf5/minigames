@@ -1,5 +1,13 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useFavorites } from '../app/useFavorites';
 import { GameInfo } from '../components/GameInfo';
 import { GameStage } from '../components/GameStage';
 import { GameToolbar } from '../components/GameToolbar';
@@ -32,6 +40,7 @@ function fullscreenAvailable(): boolean {
 export function GamePage() {
   const { gameId = '' } = useParams();
   const metadata = gameRegistry.get(gameId);
+  const { isFavorite, toggleFavorite } = useFavorites();
   const pageRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [manager] = useState(() => new GameManager(gameRegistry));
@@ -42,7 +51,9 @@ export function GamePage() {
   const recordedRef = useRef<string | null>(null);
 
   // Mount the game on entry and release every resource when leaving or switching games.
-  useEffect(() => {
+  // Layout effect cleanup runs synchronously during commit, so a game's DOM/resize listeners
+  // are torn down before the browser can deliver a resize for the removed subtree.
+  useLayoutEffect(() => {
     if (!metadata) return;
     const host = hostRef.current;
     if (!host) return;
@@ -225,7 +236,11 @@ export function GamePage() {
                     </button>
                   </div>
                   <div className="flex-1 overflow-y-auto p-4">
-                    <GameInfo metadata={metadata} />
+                    <GameInfo
+                      metadata={metadata}
+                      favorite={isFavorite(metadata.id)}
+                      onToggleFavorite={() => toggleFavorite(metadata.id)}
+                    />
                   </div>
                 </div>
               </div>
@@ -234,7 +249,11 @@ export function GamePage() {
         </main>
 
         <aside className="hidden w-80 shrink-0 overflow-y-auto border-l border-border bg-bg-soft/60 p-5 lg:block">
-          <GameInfo metadata={metadata} />
+          <GameInfo
+            metadata={metadata}
+            favorite={isFavorite(metadata.id)}
+            onToggleFavorite={() => toggleFavorite(metadata.id)}
+          />
         </aside>
       </div>
     </div>

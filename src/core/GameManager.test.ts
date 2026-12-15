@@ -84,6 +84,20 @@ describe('GameManager lifecycle', () => {
     });
   });
 
+  it('defers module unmount to a microtask after teardown begins', async () => {
+    const log: string[] = [];
+    const registry = new GameRegistry([entryWith('snake', () => createFakeModule('a', log))]);
+    const manager = new GameManager(registry);
+    await manager.start('snake', container);
+
+    const stopPromise = manager.stop();
+    // Pause happens synchronously during teardown; unmount yields so a nested React root
+    // is never unmounted while the host React tree is still committing.
+    expect(log).toEqual(['a:mount', 'a:pause']);
+    await stopPromise;
+    expect(log).toEqual(['a:mount', 'a:pause', 'a:unmount']);
+  });
+
   it('does not pause again when stopping an already paused game', async () => {
     const log: string[] = [];
     const registry = new GameRegistry([entryWith('snake', () => createFakeModule('a', log))]);

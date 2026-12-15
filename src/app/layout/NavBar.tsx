@@ -1,5 +1,14 @@
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { IconLogo, IconMoon, IconSearch, IconSun, IconX } from '../../components/icons';
+import { SettingsDialog } from '../../components/SettingsDialog';
+import {
+  IconLogo,
+  IconMoon,
+  IconSearch,
+  IconSettings,
+  IconSun,
+  IconX,
+} from '../../components/icons';
 import { useTheme } from '../theme';
 
 export type LobbySection = 'top' | 'categories' | 'recent';
@@ -8,6 +17,8 @@ interface NavBarProps {
   query: string;
   onQueryChange: (value: string) => void;
   onNavigateSection: (section: LobbySection) => void;
+  /** Called after the settings dialog clears all local data. */
+  onLocalDataCleared?: () => void;
 }
 
 function SearchField({
@@ -48,76 +59,106 @@ function SearchField({
   );
 }
 
-export function NavBar({ query, onQueryChange, onNavigateSection }: NavBarProps) {
+export function NavBar({
+  query,
+  onQueryChange,
+  onNavigateSection,
+  onLocalDataCleared,
+}: NavBarProps) {
   const { theme, toggleTheme } = useTheme();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
   const navButton =
     'rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg';
 
+  const iconButton =
+    'grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-surface text-fg transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <Link
-            to="/"
-            onClick={() => onNavigateSection('top')}
-            className="flex shrink-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <IconLogo className="h-8 w-8" />
-            <span className="leading-tight">
-              <span className="block text-[15px] font-bold tracking-tight text-fg">Mini Games</span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
-                Collection
+    <>
+      <header className="sticky top-0 z-40 border-b border-border bg-bg/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              onClick={() => onNavigateSection('top')}
+              className="flex shrink-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <IconLogo className="h-8 w-8" />
+              <span className="leading-tight">
+                <span className="block text-[15px] font-bold tracking-tight text-fg">
+                  Mini Games
+                </span>
+                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+                  Collection
+                </span>
               </span>
-            </span>
-          </Link>
-
-          <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="主导航">
-            <Link to="/" className={navButton} onClick={() => onNavigateSection('top')}>
-              首页
             </Link>
-            <button
-              type="button"
-              className={navButton}
-              onClick={() => onNavigateSection('categories')}
-            >
-              游戏分类
-            </button>
-            <button type="button" className={navButton} onClick={() => onNavigateSection('recent')}>
-              最近游玩
-            </button>
-          </nav>
 
-          <div className="ml-auto flex items-center gap-2">
-            <SearchField
-              id="lobby-search-desktop"
-              query={query}
-              onQueryChange={onQueryChange}
-              className="hidden w-56 sm:block lg:w-72"
-            />
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-              title={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-surface text-fg transition-colors hover:bg-surface-2"
-            >
-              {theme === 'dark' ? (
-                <IconSun className="h-4.5 w-4.5" />
-              ) : (
-                <IconMoon className="h-4.5 w-4.5" />
-              )}
-            </button>
+            <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="主导航">
+              <Link to="/" className={navButton} onClick={() => onNavigateSection('top')}>
+                首页
+              </Link>
+              <button
+                type="button"
+                className={navButton}
+                onClick={() => onNavigateSection('categories')}
+              >
+                游戏分类
+              </button>
+              <button
+                type="button"
+                className={navButton}
+                onClick={() => onNavigateSection('recent')}
+              >
+                最近游玩
+              </button>
+            </nav>
+
+            <div className="ml-auto flex items-center gap-2">
+              <SearchField
+                id="lobby-search-desktop"
+                query={query}
+                onQueryChange={onQueryChange}
+                className="hidden w-56 sm:block lg:w-72"
+              />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+                title={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+                className={iconButton}
+              >
+                {theme === 'dark' ? (
+                  <IconSun className="h-4.5 w-4.5" />
+                ) : (
+                  <IconMoon className="h-4.5 w-4.5" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-label="打开设置"
+                title="设置"
+                className={iconButton}
+              >
+                <IconSettings className="h-4.5 w-4.5" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        <SearchField
-          id="lobby-search-mobile"
-          query={query}
-          onQueryChange={onQueryChange}
-          className="sm:hidden"
-        />
-      </div>
-    </header>
+          <SearchField
+            id="lobby-search-mobile"
+            query={query}
+            onQueryChange={onQueryChange}
+            className="sm:hidden"
+          />
+        </div>
+      </header>
+      {settingsOpen && (
+        <SettingsDialog onClose={closeSettings} onDataCleared={onLocalDataCleared} />
+      )}
+    </>
   );
 }

@@ -3,6 +3,9 @@ export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
+  /** Optional enumeration support, used by `clearAll`. */
+  readonly length?: number;
+  key?(index: number): string | null;
 }
 
 /** Per-game storage view. Keys are isolated under `mini-games:<gameId>:`. */
@@ -84,6 +87,38 @@ export class Storage {
       this.backend.removeItem(this.fullKey(key));
     } catch {
       // Ignore storage errors — removing data is best effort.
+    }
+  }
+
+  /**
+   * Removes every key under this storage's prefix (`mini-games:*`) and returns how many
+   * keys were removed. Keys outside the prefix are left untouched. Returns 0 when the
+   * backend cannot be enumerated or throws.
+   */
+  clearAll(): number {
+    const backend = this.backend;
+    if (!backend || typeof backend.key !== 'function' || typeof backend.length !== 'number') {
+      return 0;
+    }
+    const prefix = `${this.prefix}:`;
+    try {
+      const keys: string[] = [];
+      for (let index = 0; index < backend.length; index += 1) {
+        const key = backend.key(index);
+        if (key !== null && key.startsWith(prefix)) keys.push(key);
+      }
+      let removed = 0;
+      for (const key of keys) {
+        try {
+          backend.removeItem(key);
+          removed += 1;
+        } catch {
+          // Keep clearing the remaining keys.
+        }
+      }
+      return removed;
+    } catch {
+      return 0;
     }
   }
 

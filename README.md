@@ -4,11 +4,12 @@
 
 ## 特性
 
-- **游戏大厅**：推荐游戏、全部游戏、分类筛选、实时搜索（名称/描述，不区分大小写）、最近游玩。
+- **游戏大厅**：推荐游戏、全部游戏、搜索 + 分类 + 仅看收藏组合筛选、最近游玩；收藏与最近游玩保存在本地。
 - **统一游戏运行时**：每款游戏实现 `GameModule` 生命周期接口，由 `GameManager` 负责加载、挂载、暂停/继续、重新开始、退出与资源清理；同一时间只运行一款游戏。
 - **按需加载**：游戏代码通过动态 `import()` 懒加载；首页不会下载 Phaser 等游戏运行时。
-- **本地数据**：最高分、设置、最近游玩保存在 `localStorage`，按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
-- **响应式与主题**：支持桌面端、手机竖屏/横屏，深色与浅色主题，游戏页面支持全屏。
+- **个人化与设置**：游戏卡片与游戏页可一键收藏；设置中心提供主题三态（跟随系统 / 浅色 / 深色）、清除本地数据与关于信息。
+- **本地数据**：最高分、设置、收藏、最近游玩保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
+- **响应式与主题**：支持桌面端、手机竖屏/横屏；深色 / 浅色 / 跟随系统主题；游戏页面支持全屏。
 - **MVP 游戏**：
   - **Snake**（Phaser 3）：键盘 / 滑动 / 虚拟方向键，速度随长度提升，最高分保存。
   - **Minesweeper**（React）：初级 / 中级 / 高级，首次点击安全、洪水展开、插旗、数字和弦、最佳用时。
@@ -42,9 +43,9 @@ pnpm format     # Prettier 格式化
 
 ```text
 src/
-├── app/          # 入口、路由、布局、主题
-├── components/   # 大厅与游戏页公共组件
-├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays
+├── app/          # 入口、路由、布局、主题与收藏状态 Hook
+├── components/   # 大厅与游戏页公共组件（含收藏按钮、设置中心）
+├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays / Favorites / Settings
 ├── games/
 │   ├── snake/        # Phaser 3 实现
 │   ├── minesweeper/  # React 实现
@@ -53,6 +54,8 @@ src/
 │   └── registry.ts   # 游戏注册表
 ├── pages/        # LobbyPage / GamePage / NotFoundPage
 └── styles/       # Tailwind 主题变量与游戏样式
+docs/
+└── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
 ```
 
 ## 新增游戏
