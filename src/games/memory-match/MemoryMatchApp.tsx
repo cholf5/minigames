@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { memoryMatchCompletedEvent } from '../milestoneEvents';
+import { memoryMatchPairCue } from '../soundCues';
 import type { PauseController } from './MemoryMatchGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -172,6 +173,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
 
   const restart = useCallback(() => {
     if (paused) return;
+    sound.play('click');
     clearTimers();
     engine.reset();
     setResult(null);
@@ -221,6 +223,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
     setClock(now);
     const outcome = engine.flip(index, now);
     if (outcome.kind === 'noop') return;
+    sound.play('flip');
 
     if (outcome.kind === 'first') {
       if (toastTimerRef.current !== null) {
@@ -234,6 +237,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
 
     if (outcome.kind === 'match') {
       if (outcome.won) {
+        sound.play(memoryMatchPairCue(true));
         achievements.reportGameEvent(memoryMatchCompletedEvent(difficulty));
         const timeMs = outcome.elapsedMs;
         const evaluation = evaluateRun(bestRef.current[difficulty], {
@@ -255,6 +259,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
           newBestTime: evaluation.newBestTime,
         });
       } else {
+        sound.play(memoryMatchPairCue(false));
         showTimedToast('match', `配对成功 · ${getSymbolLabel(outcome.symbol)}`, MATCH_TOAST_MS);
       }
       setTick((tick) => tick + 1);
@@ -262,6 +267,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
     }
 
     // Mismatch: keep both cards visible briefly, then flip them back and unlock the board.
+    sound.play('error');
     showTimedToast('miss', '没有配对，再试试', 0);
     setTick((tick) => tick + 1);
     if (mismatchTimerRef.current !== null) window.clearTimeout(mismatchTimerRef.current);
@@ -275,6 +281,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
 
   const changeDifficulty = (id: DifficultyId) => {
     if (paused || id === difficulty) return;
+    sound.play('click');
     clearTimers();
     engine.setDifficulty(id);
     store.set(DIFFICULTY_KEY, id);

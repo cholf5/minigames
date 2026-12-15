@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { spaceShooterWaveReachedEvent } from '../milestoneEvents';
 import {
   MAX_FRAME_DT,
@@ -502,6 +502,7 @@ export class SpaceShooterScene extends Phaser.Scene {
 
   private startGame(): void {
     if (!this.engine.start()) return;
+    sound.play('select');
     this.newRecord = false;
     this.damageFlash = 0;
     this.particles = [];
@@ -510,6 +511,7 @@ export class SpaceShooterScene extends Phaser.Scene {
 
   private restartGame(): void {
     this.engine.restart();
+    sound.play('select');
     this.newRecord = false;
     this.damageFlash = 0;
     this.particles = [];
@@ -535,12 +537,16 @@ export class SpaceShooterScene extends Phaser.Scene {
 
   private processEvents(events: UpdateEvents): void {
     if (events.shotFired) {
+      sound.play('shoot');
       const player = this.engine.state.player;
       this.spawnSpark(player.x, player.y - 26, 2, 0x67e8f9, 60);
     }
     for (const hit of events.enemiesDamaged) {
       const palette = ENEMY_PALETTES[hit.kind];
       this.spawnSpark(hit.x, hit.y, 5, palette.light, 110);
+    }
+    if (events.enemiesDestroyed.length > 0) {
+      sound.play('score');
     }
     for (const kill of events.enemiesDestroyed) {
       const palette = ENEMY_PALETTES[kill.kind];
@@ -566,6 +572,8 @@ export class SpaceShooterScene extends Phaser.Scene {
     }
     if (events.playerHit) {
       const hit = events.playerHit;
+      sound.play('hit');
+      if (hit.gameOver) sound.play('lose');
       if (hit.shielded) {
         this.spawnRing(hit.x, hit.y, 16, 0x7dd3fc);
         this.spawnFloatingText('护盾抵消', hit.x, hit.y - 34, '#7dd3fc');
@@ -579,6 +587,7 @@ export class SpaceShooterScene extends Phaser.Scene {
     }
     if (events.powerUpCollected) {
       const got = events.powerUpCollected;
+      sound.play('powerup');
       if (got.kind === 'double') {
         this.spawnRing(got.x, got.y, 12, 0xfacc15);
         this.spawnFloatingText('双发火力！', got.x, got.y - 24, '#fde047');
@@ -596,6 +605,7 @@ export class SpaceShooterScene extends Phaser.Scene {
     }
     if (events.waveStarted) {
       achievements.reportGameEvent(spaceShooterWaveReachedEvent(events.waveStarted));
+      sound.play('wave');
       this.showBanner(`第 ${events.waveStarted} 波`, '敌机来袭', '#67e8f9');
     }
   }

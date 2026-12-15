@@ -5,9 +5,10 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { tile2048ReachedEvent } from '../milestoneEvents';
+import { game2048MoveCue } from '../soundCues';
 import { Game2048Engine, SIZE, type Direction } from './engine';
 
 const store = storage.game('2048');
@@ -204,6 +205,8 @@ export function Game2048App() {
     (direction: Direction) => {
       const outcome = engine.move(direction);
       if (!outcome) return;
+      const cue = game2048MoveCue(outcome);
+      if (cue) sound.play(cue);
       const milestone = tile2048ReachedEvent(outcome.merged.map((tile) => tile.value));
       if (milestone) achievements.reportGameEvent(milestone);
       if (engine.score > bestRef.current) {
@@ -226,6 +229,7 @@ export function Game2048App() {
 
   const restart = useCallback(() => {
     engine.reset();
+    sound.play('click');
     swipeRef.current = null;
     setFx((prev) => nextFx(prev.seq + 1));
     setTick((tick) => tick + 1);
@@ -233,6 +237,7 @@ export function Game2048App() {
 
   const continueGame = useCallback(() => {
     engine.continueGame();
+    sound.play('select');
     swipeRef.current = null;
     setFx((prev) => nextFx(prev.seq + 1));
     setTick((tick) => tick + 1);

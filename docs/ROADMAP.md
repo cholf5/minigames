@@ -35,7 +35,9 @@
   - 第二步（已完成）：11 款游戏里程碑上报接入（Snake、扫雷、俄罗斯方块、2048、砖块爆破、五子棋、记忆翻牌、数独、乒乓球、星际防线、连连看），通过 `src/games/milestoneEvents.ts` 纯映射在既有状态跳转点上报并带单测；[#19](https://github.com/cholf5/minigames/issues/19)（已完成）。
 - **全局音效**（进行中）：
   - 第一步（已完成）：核心音效模块 `src/core/Sound.ts` + `src/core/sound/cues.ts`（16 个原创命名 cue：`click`、`select`、`move`、`tick`、`score`、`hit`、`bounce`、`flip`、`match`、`error`、`clear`、`powerup`、`shoot`、`wave`、`win`、`lose`，纯 Web Audio API 实时合成，无外部音频文件/CDN/新依赖；懒创建 AudioContext、应用根组件首次 pointerdown/keydown 解锁、主增益平滑跟随设置、同 cue 节流 40ms、并发声部上限 12、失败安全降级）；全局设置新增 `soundEnabled`（默认开）与 `volume`（0–1，默认 0.7），兼容旧版设置并清洗非法值，提供稳定 `subscribe`/`getSnapshot`；设置中心新增「音效」区域（开关、音量滑条、关闭时禁用、试听示例音、清除数据恢复默认）；应用入口首次交互解锁音频；含单元测试。见 [#21](https://github.com/cholf5/minigames/issues/21)（已完成）。
-  - 第二步（待开始）：游戏接入（两批，见 [#22](https://github.com/cholf5/minigames/issues/22)）——第一批 MVP 三款（Snake、扫雷、俄罗斯方块），第二批 v1.3 八款（2048、砖块爆破、五子棋、记忆翻牌、数独、乒乓球、星际防线、连连看）。各游戏仅调用类型安全的命名 cue `sound.play(cueId)`，不自行创建 AudioContext、不引入外部音频资源。
+  - 第二步（进行中，见 [#22](https://github.com/cholf5/minigames/issues/22)）：游戏接入（两批）——各游戏仅在 UI/游戏层调用类型安全的命名 cue `sound.play(cueId)`，不自行创建 AudioContext、不引入外部音频资源。
+    - 第一批（已完成，4 款）：Snake（吃食物 `score`、结束 `lose`/通关 `win`、重开 `select`）、2048（合并得分 `score`、合成 2048 `win`、结束 `lose`、重开/继续 `click`/`select`，无效移动静默）、记忆翻牌（翻牌 `flip`、配对 `match`、错配 `error`、通关 `win`、按钮/难度切换 `click`）、星际防线（开火 `shoot`、击毁 `score`、受击/失盾 `hit`、道具 `powerup`、新波次 `wave`、开始/重开 `select`、结束 `lose`）。事件到 cue 的纯映射见 `src/games/soundCues.ts`（带单测）。
+    - 第二批（待开始，剩余 7 款）：扫雷、俄罗斯方块、砖块爆破、五子棋、数独、乒乓球、连连看。
 - 其他候选能力（待评估）：PWA/离线支持。见 [#5](https://github.com/cholf5/minigames/issues/5)
 
 ### 后续候选：v1.3 — 游戏扩充

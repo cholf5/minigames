@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { snakeScoreEvent } from '../milestoneEvents';
+import { snakeGameOverCue } from '../soundCues';
 import { SnakeEngine, type Direction, type Point, type SnakeState } from './engine';
 
 const FONT_FAMILY = 'system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -247,6 +248,7 @@ export class SnakeScene extends Phaser.Scene {
 
   private onEat(): void {
     const state = this.engine.state;
+    sound.play('score');
     achievements.reportGameEvent(snakeScoreEvent(state.score));
     this.scoreValue.setText(String(state.score));
     if (state.score > this.highScore) {
@@ -280,6 +282,7 @@ export class SnakeScene extends Phaser.Scene {
   private onGameOver(): void {
     const state = this.engine.state;
     const won = state.status === 'won';
+    sound.play(snakeGameOverCue(won));
     this.cameras.main.shake(180, 0.005);
     const { originX, originY, boardW, boardH } = this.layoutData;
     const centerX = originX + boardW / 2;
@@ -304,6 +307,7 @@ export class SnakeScene extends Phaser.Scene {
 
   private restartGame(): void {
     this.engine.reset();
+    sound.play('select');
     this.accumulator = 0;
     this.newRecord = false;
     this.scoreValue.setText('0');
