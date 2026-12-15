@@ -285,3 +285,57 @@ export function connectFourControlCue(action: ConnectFourControlAction): SoundCu
       return 'click';
   }
 }
+
+export interface NeonDodgeCueEvent {
+  type: string;
+  kind?: 'energy' | 'shield';
+  reason?: 'pickup' | 'energy';
+  stage?: number;
+  gameOver?: boolean;
+}
+
+/**
+ * Neon Dodge feedback, at most a few cues per frame: waves announce with `wave`,
+ * damage plays `hit` (plus `lose` on the final life), energy orbs score, shields
+ * shimmer, and a shield absorbing a hazard bounces. Grazes stay silent.
+ */
+export function neonDodgeEventCues(events: readonly NeonDodgeCueEvent[]): SoundCueId[] {
+  const cues: SoundCueId[] = [];
+  for (const event of events) {
+    switch (event.type) {
+      case 'stage-up':
+        cues.push('wave');
+        break;
+      case 'hit':
+        cues.push('hit');
+        if (event.gameOver) cues.push('lose');
+        break;
+      case 'pickup':
+        cues.push(event.kind === 'shield' ? 'powerup' : 'score');
+        break;
+      case 'shield-start':
+        if (event.reason === 'energy') cues.push('powerup');
+        break;
+      case 'shield-absorb':
+        cues.push('bounce');
+        break;
+      case 'game-over':
+        if (!cues.includes('lose')) cues.push('lose');
+        break;
+      default:
+        break;
+    }
+  }
+  return cues;
+}
+
+export type NeonDodgeControlAction = 'start' | 'restart';
+
+/** Starting a run and restarting both use the restrained select cue. */
+export function neonDodgeControlCue(action: NeonDodgeControlAction): SoundCueId {
+  switch (action) {
+    case 'start':
+    case 'restart':
+      return 'select';
+  }
+}

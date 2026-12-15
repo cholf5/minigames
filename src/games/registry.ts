@@ -6,6 +6,7 @@ import { metadata as gomokuMetadata } from './gomoku/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
+import { metadata as neonDodgeMetadata } from './neon-dodge/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
 import { metadata as sokobanMetadata } from './sokoban/metadata';
 import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
@@ -74,5 +75,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: connectFourMetadata,
     load: () => import('./connect-four').then((module) => module.createGame),
+  },
+  {
+    metadata: neonDodgeMetadata,
+    load: () => import('./neon-dodge').then((module) => module.createGame),
   },
 ]);

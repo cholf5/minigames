@@ -9,6 +9,8 @@ import {
   memoryMatchPairCue,
   minesweeperFlagCue,
   minesweeperRevealCues,
+  neonDodgeControlCue,
+  neonDodgeEventCues,
   snakeGameOverCue,
   sokobanControlCue,
   sokobanMoveCue,
@@ -194,5 +196,28 @@ describe('game sound cue mapping', () => {
     expect(whackResultCue(10)).toBe('win');
     expect(whackControlCue('restart')).toBe('click');
     expect(whackControlCue('difficulty')).toBe('click');
+  });
+
+  it('neon dodge maps waves, damage, pickups, shields, controls and run end', () => {
+    expect(neonDodgeEventCues([{ type: 'stage-up', stage: 2 }])).toEqual(['wave']);
+    expect(neonDodgeEventCues([{ type: 'hit', gameOver: false }])).toEqual(['hit']);
+    expect(neonDodgeEventCues([{ type: 'hit', gameOver: true }, { type: 'game-over' }])).toEqual([
+      'hit',
+      'lose',
+    ]);
+    expect(neonDodgeEventCues([{ type: 'pickup', kind: 'energy' }])).toEqual(['score']);
+    expect(neonDodgeEventCues([{ type: 'pickup', kind: 'shield' }])).toEqual(['powerup']);
+    expect(
+      neonDodgeEventCues([
+        { type: 'pickup', kind: 'energy' },
+        { type: 'shield-start', reason: 'energy' },
+      ]),
+    ).toEqual(['score', 'powerup']);
+    expect(neonDodgeEventCues([{ type: 'shield-start', reason: 'pickup' }])).toEqual([]);
+    expect(neonDodgeEventCues([{ type: 'shield-absorb' }])).toEqual(['bounce']);
+    expect(neonDodgeEventCues([{ type: 'graze' }])).toEqual([]);
+    expect(neonDodgeEventCues([{ type: 'game-over' }])).toEqual(['lose']);
+    expect(neonDodgeControlCue('start')).toBe('select');
+    expect(neonDodgeControlCue('restart')).toBe('select');
   });
 });

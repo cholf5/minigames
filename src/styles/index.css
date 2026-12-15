@@ -6326,3 +6326,175 @@
     display: none;
   }
 }
+
+/* ---------- Neon Dodge (霓虹躲避) ---------- */
+.nd-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background-color: #04050e;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 18% 8%, rgba(34, 211, 238, 0.12), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 88% 96%, rgba(192, 132, 252, 0.12), transparent 62%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.nd-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.nd-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.nd-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.4);
+}
+
+.nd-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.nd-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(148, 163, 184, 0.9);
+  white-space: nowrap;
+}
+
+.nd-restart-btn {
+  appearance: none;
+  margin: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(10, 12, 28, 0.72);
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.nd-restart-btn:hover {
+  border-color: rgba(216, 180, 254, 0.55);
+  color: #f5f3ff;
+  background: rgba(30, 20, 56, 0.82);
+}
+
+.nd-restart-btn:active {
+  transform: scale(0.96);
+}
+
+.nd-restart-btn:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
+}
+
+.nd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .nd-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nd-toolbar {
+    height: 36px;
+    padding: 0 6px;
+    gap: 6px;
+  }
+
+  .nd-brand {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+
+  .nd-restart-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (pointer: coarse) {
+  .nd-toolbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .nd-restart-btn {
+    min-height: 34px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-restart-btn {
+    transition: none;
+  }
+}
+
+/* Short landscape stages move the HUD to a side column; the host toolbar keeps
+   restart / pause / fullscreen accessible, so the in-game bar can yield its height. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .nd-toolbar {
+    display: none;
+  }
+}
