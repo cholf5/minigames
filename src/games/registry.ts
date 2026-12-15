@@ -2,6 +2,7 @@ import { GameRegistry } from '../core/GameRegistry';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
+import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
@@ -54,5 +55,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: spaceShooterMetadata,
     load: () => import('./space-shooter').then((module) => module.createGame),
+  },
+  {
+    metadata: linkMatchMetadata,
+    load: () => import('./link-match').then((module) => module.createGame),
   },
 ]);

@@ -3,6 +3,7 @@ import { CATEGORIES, getCategory, isCategoryId } from './categories';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
+import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { gameRegistry } from './registry';
@@ -27,6 +28,7 @@ describe('built-in game metadata', () => {
       'sudoku',
       'table-tennis',
       'space-shooter',
+      'link-match',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -38,6 +40,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('sudoku')).toBe(true);
     expect(gameRegistry.has('table-tennis')).toBe(true);
     expect(gameRegistry.has('space-shooter')).toBe(true);
+    expect(gameRegistry.has('link-match')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -51,6 +54,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('sudoku')).toBe(sudokuMetadata);
     expect(gameRegistry.get('table-tennis')).toBe(tableTennisMetadata);
     expect(gameRegistry.get('space-shooter')).toBe(spaceShooterMetadata);
+    expect(gameRegistry.get('link-match')).toBe(linkMatchMetadata);
   });
 
   it('satisfies metadata rules', () => {

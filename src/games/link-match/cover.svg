@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="连连看">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a1c"/>
+      <stop offset="0.55" stop-color="#0a1524"/>
+      <stop offset="1" stop-color="#0d0f1e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.55" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="tileFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbf2"/>
+      <stop offset="1" stop-color="#f1e8d4"/>
+    </linearGradient>
+    <linearGradient id="tileHi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7d6"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+
+    <g id="s-planet">
+      <circle cx="32" cy="30" r="15"/>
+      <ellipse cx="32" cy="30" rx="26" ry="8" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-20 32 30)"/>
+      <circle cx="26" cy="24" r="4" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <g id="s-crystal">
+      <polygon points="32,4 50,22 42,58 22,58 14,22"/>
+      <path d="M32 4 L32 58 M14 22 L50 22 M22 58 L26 22 M42 58 L38 22" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.45"/>
+    </g>
+    <g id="s-rocket">
+      <path d="M25 47 L32 60 L39 47 Z" fill="#fbbf24"/>
+      <path d="M32 5 C40 12 43 22 43 33 L43 45 L21 45 L21 33 C21 22 24 12 32 5 Z"/>
+      <path d="M21 33 L10 45 L12 55 L21 47 Z"/>
+      <path d="M43 33 L54 45 L52 55 L43 47 Z"/>
+      <circle cx="32" cy="26" r="6" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <g id="s-hexagon">
+      <polygon points="32,5 56,18 56,46 32,59 8,46 8,18"/>
+      <polygon points="32,17 45,24 45,40 32,47 19,40 19,24" fill="#ffffff" opacity="0.34"/>
+    </g>
+    <g id="s-spiral">
+      <path d="M32 32 C32 26 38 24 42 28 C48 33 46 43 39 47 C30 52 19 46 16 36 C13 24 21 12 34 10 C47 8 58 19 57 33" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="s-wave">
+      <path d="M4 40 C12 26 20 26 28 40 C36 54 44 54 52 40 C56 34 60 34 62 37 L62 56 L4 56 Z"/>
+      <path d="M4 28 C12 16 20 16 28 28 C36 40 44 40 52 28 C56 22 60 22 62 25" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    </g>
+    <g id="s-flame">
+      <path d="M32 4 C40 16 52 24 52 40 C52 51 43 60 32 60 C21 60 12 51 12 40 C12 32 18 26 22 18 C24 24 27 26 30 24 C26 16 28 10 32 4 Z"/>
+      <path d="M32 36 C37 41 39 45 39 49 C39 54 36 57 32 57 C28 57 25 54 25 49 C25 45 28 41 32 36 Z" fill="#ffffff" opacity="0.42"/>
+    </g>
+    <g id="s-dice">
+      <rect x="10" y="10" width="44" height="44" rx="10"/>
+      <circle cx="22" cy="22" r="4" fill="#ffffff"/>
+      <circle cx="42" cy="22" r="4" fill="#ffffff"/>
+      <circle cx="32" cy="32" r="4" fill="#ffffff"/>
+      <circle cx="22" cy="42" r="4" fill="#ffffff"/>
+      <circle cx="42" cy="42" r="4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="110" cy="50" r="150" fill="#14b8a6" opacity="0.2"/>
+  <circle cx="570" cy="330" r="160" fill="#f59e0b" opacity="0.12"/>
+  <circle cx="530" cy="40" r="90" fill="#38bdf8" opacity="0.1"/>
+
+  <!-- board -->
+  <g transform="translate(356 62) rotate(2 113 113)">
+    <rect x="-30" y="-30" width="286" height="286" rx="28" fill="#061418" stroke="#34d399" stroke-opacity="0.26" stroke-width="1.5"/>
+    <rect x="-24" y="-24" width="274" height="274" rx="22" fill="none" stroke="#5eead4" stroke-opacity="0.16" stroke-dasharray="4 6"/>
+    <rect x="-4" y="-4" width="234" height="234" rx="18" fill="#0a1c20" stroke="#2dd4bf" stroke-opacity="0.18"/>
+
+    <!-- row 0 -->
+    <g transform="translate(-1 -1)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-planet" transform="translate(6 6) scale(0.625)" style="color:#f97316" fill="currentColor"/>
+    </g>
+    <g transform="translate(57 -1)" filter="url(#glow)">
+      <rect width="52" height="52" rx="11" fill="url(#tileHi)" stroke="#fbbf24" stroke-width="2.5"/>
+      <use href="#s-crystal" transform="translate(6 6) scale(0.625)" style="color:#a855f7" fill="currentColor"/>
+    </g>
+    <g transform="translate(115 -1)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-rocket" transform="translate(6 6) scale(0.625)" style="color:#ef4444" fill="currentColor"/>
+    </g>
+    <g transform="translate(173 -1)" filter="url(#glow)">
+      <rect width="52" height="52" rx="11" fill="url(#tileHi)" stroke="#fbbf24" stroke-width="2.5"/>
+      <use href="#s-crystal" transform="translate(6 6) scale(0.625)" style="color:#a855f7" fill="currentColor"/>
+    </g>
+
+    <!-- row 1 -->
+    <g transform="translate(-1 57)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-hexagon" transform="translate(6 6) scale(0.625)" style="color:#eab308" fill="currentColor"/>
+    </g>
+    <g transform="translate(57 57)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-spiral" transform="translate(6 6) scale(0.625)" style="color:#14b8a6" fill="currentColor"/>
+    </g>
+    <g transform="translate(115 57)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-wave" transform="translate(6 6) scale(0.625)" style="color:#0ea5e9" fill="currentColor"/>
+    </g>
+    <g transform="translate(173 57)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-flame" transform="translate(6 6) scale(0.625)" style="color:#f87171" fill="currentColor"/>
+    </g>
+
+    <!-- row 2 -->
+    <g transform="translate(-1 115)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-rocket" transform="translate(6 6) scale(0.625)" style="color:#ef4444" fill="currentColor"/>
+    </g>
+    <g transform="translate(57 115)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-wave" transform="translate(6 6) scale(0.625)" style="color:#0ea5e9" fill="currentColor"/>
+    </g>
+    <g transform="translate(115 115)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-hexagon" transform="translate(6 6) scale(0.625)" style="color:#eab308" fill="currentColor"/>
+    </g>
+    <g transform="translate(173 115)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-flame" transform="translate(6 6) scale(0.625)" style="color:#f87171" fill="currentColor"/>
+    </g>
+
+    <!-- row 3 -->
+    <g transform="translate(-1 173)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-spiral" transform="translate(6 6) scale(0.625)" style="color:#14b8a6" fill="currentColor"/>
+    </g>
+    <g transform="translate(57 173)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-planet" transform="translate(6 6) scale(0.625)" style="color:#f97316" fill="currentColor"/>
+    </g>
+    <g transform="translate(115 173)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-dice" transform="translate(6 6) scale(0.625)" style="color:#64748b" fill="currentColor"/>
+    </g>
+    <g transform="translate(173 173)">
+      <rect width="52" height="52" rx="11" fill="url(#tileFace)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <use href="#s-dice" transform="translate(6 6) scale(0.625)" style="color:#64748b" fill="currentColor"/>
+    </g>
+
+    <!-- outer-ring link path (two turns) -->
+    <g filter="url(#glow)">
+      <path d="M83 25 L83 -14 L199 -14 L199 25" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M83 25 L83 -14 L199 -14 L199 25" fill="none" stroke="#fffbe6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <circle cx="83" cy="-14" r="4" fill="#fde047"/>
+    <circle cx="199" cy="-14" r="4" fill="#fde047"/>
+  </g>
+
+  <!-- left title block -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="40" y="48" width="150" height="38" rx="19" fill="#061418" fill-opacity="0.78" stroke="#5eead4" stroke-opacity="0.45"/>
+    <text x="58" y="73" fill="#99f6e4" font-size="14" font-weight="700" letter-spacing="2">LINK PUZZLE</text>
+    <text x="38" y="170" fill="url(#titleGrad)" font-size="62" font-weight="900" letter-spacing="-1">连连看</text>
+    <text x="42" y="204" fill="#9fb4c4" font-size="15" font-weight="600" letter-spacing="1.5">LINK · MATCH · CLEAR</text>
+    <g transform="translate(42 234)">
+      <rect x="0" y="0" width="104" height="36" rx="12" fill="#0c1f24" stroke="#2dd4bf" stroke-opacity="0.35"/>
+      <text x="14" y="23" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="1.2">TIME</text>
+      <text x="92" y="23" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="end">3:00</text>
+      <rect x="116" y="0" width="104" height="36" rx="12" fill="#0c1f24" stroke="#fbbf24" stroke-opacity="0.35"/>
+      <text x="130" y="23" fill="#fcd34d" font-size="12" font-weight="700" letter-spacing="1.2">BEST</text>
+      <text x="208" y="23" fill="#f8fafc" font-size="15" font-weight="800" text-anchor="end">0:48</text>
+    </g>
+  </g>
+</svg>
