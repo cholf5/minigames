@@ -7,9 +7,10 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { minesweeperGameWonEvent } from '../milestoneEvents';
+import { minesweeperFlagCue, minesweeperRevealCues } from '../soundCues';
 import {
   DIFFICULTIES,
   chordCell,
@@ -102,6 +103,13 @@ export function MinesweeperApp() {
   const [clock, setClock] = useState<number>(() => nowMs());
   const longPress = useRef<{ timer: number; fired: boolean }>({ timer: 0, fired: false });
   const lastPointerType = useRef<string>('mouse');
+  const gameRef = useRef(game);
+  const bestTimesRef = useRef(bestTimes);
+
+  useEffect(() => {
+    gameRef.current = game;
+    bestTimesRef.current = bestTimes;
+  }, [game, bestTimes]);
 
   // Measure available space so the board fits desktop and mobile viewports.
   useEffect(() => {
@@ -137,32 +145,50 @@ export function MinesweeperApp() {
     return Math.max(0, Math.floor((end - game.startedAt) / 1000));
   }, [game.startedAt, game.endedAt, game.status, clock]);
 
-  const commit = useCallback(
-    (next: MinesweeperState) => {
-      if (next === game) return;
-      if (
-        next.status === 'won' &&
-        game.status !== 'won' &&
-        next.startedAt !== null &&
-        next.endedAt !== null
-      ) {
-        const seconds = Math.max(0, Math.floor((next.endedAt - next.startedAt) / 1000));
-        const best = bestTimes[next.difficulty];
-        if (best === undefined || seconds < best) {
-          const updated: BestTimes = { ...bestTimes, [next.difficulty]: seconds };
-          setBestTimes(updated);
-          store.set('best-times', updated);
-        }
-        achievements.reportGameEvent(minesweeperGameWonEvent(next.difficulty));
+  const commit = useCallback((next: MinesweeperState, kind: 'reveal' | 'flag') => {
+    const prev = gameRef.current;
+    if (next === prev) return;
+    if (kind === 'flag') {
+      const cue = minesweeperFlagCue(true);
+      if (cue) sound.play(cue);
+    } else {
+      for (const cue of minesweeperRevealCues(next)) sound.play(cue);
+    }
+    if (
+      next.status === 'won' &&
+      prev.status !== 'won' &&
+      next.startedAt !== null &&
+      next.endedAt !== null
+    ) {
+      const seconds = Math.max(0, Math.floor((next.endedAt - next.startedAt) / 1000));
+      const best = bestTimesRef.current[next.difficulty];
+      if (best === undefined || seconds < best) {
+        const updated: BestTimes = { ...bestTimesRef.current, [next.difficulty]: seconds };
+        bestTimesRef.current = updated;
+        setBestTimes(updated);
+        store.set('best-times', updated);
       }
-      setGame(next);
+      achievements.reportGameEvent(minesweeperGameWonEvent(next.difficulty));
+    }
+    gameRef.current = next;
+    setGame(next);
+  }, []);
+
+  const toggleFlagAt = useCallback(
+    (index: number) => {
+      const prev = gameRef.current;
+      if (prev.status === 'won' || prev.status === 'lost') return;
+      commit(toggleFlag(prev, index), 'flag');
     },
-    [game, bestTimes],
+    [commit],
   );
 
   const startNew = useCallback((nextDifficulty: DifficultyId) => {
+    sound.play('click');
     setDifficulty(nextDifficulty);
-    setGame(createBoard(nextDifficulty));
+    const board = createBoard(nextDifficulty);
+    gameRef.current = board;
+    setGame(board);
     setFlagMode(false);
     store.set('settings', { difficulty: nextDifficulty });
   }, []);
@@ -172,16 +198,17 @@ export function MinesweeperApp() {
       longPress.current.fired = false;
       return;
     }
-    const cell = game.cells[index];
-    if (!cell || game.status === 'won' || game.status === 'lost') return;
+    const current = gameRef.current;
+    const cell = current.cells[index];
+    if (!cell || current.status === 'won' || current.status === 'lost') return;
     if (flagMode) {
-      commit(toggleFlag(game, index));
+      toggleFlagAt(index);
       return;
     }
     if (cell.state === 'revealed') {
-      commit(chordCell(game, index, nowMs()));
+      commit(chordCell(current, index, nowMs()), 'reveal');
     } else if (cell.state === 'hidden') {
-      commit(revealCell(game, index, nowMs()));
+      commit(revealCell(current, index, nowMs()), 'reveal');
     }
   };
 
@@ -192,9 +219,7 @@ export function MinesweeperApp() {
     longPress.current.fired = false;
     longPress.current.timer = window.setTimeout(() => {
       longPress.current.fired = true;
-      setGame((prev) =>
-        prev.status === 'won' || prev.status === 'lost' ? prev : toggleFlag(prev, index),
-      );
+      toggleFlagAt(index);
     }, 420);
   };
 
@@ -209,15 +234,13 @@ export function MinesweeperApp() {
     if (!target) return;
     const index = Number(target.dataset.cellIndex);
     if (Number.isNaN(index)) return;
-    setGame((prev) =>
-      prev.status === 'won' || prev.status === 'lost' ? prev : toggleFlag(prev, index),
-    );
+    toggleFlagAt(index);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (event.key === 'f' || event.key === 'F') {
       event.preventDefault();
-      setGame((prev) => toggleFlag(prev, index));
+      toggleFlagAt(index);
     }
   };
 
@@ -360,7 +383,10 @@ export function MinesweeperApp() {
         >
           <button
             type="button"
-            onClick={() => setFlagMode((mode) => !mode)}
+            onClick={() => {
+              setFlagMode((mode) => !mode);
+              sound.play('click');
+            }}
             aria-pressed={flagMode}
             className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
               flagMode

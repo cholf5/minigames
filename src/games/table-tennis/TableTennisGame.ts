@@ -1,7 +1,8 @@
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import type { GameModule } from '../../core/GameModule';
 import { storage } from '../../core/Storage';
 import { tableTennisMatchWonEvent } from '../milestoneEvents';
+import { tableTennisEventCues } from '../soundCues';
 import {
   COURT_LENGTH,
   COURT_WIDTH,
@@ -232,6 +233,7 @@ export class TableTennisGame implements GameModule {
   private onDifficultyClick(difficulty: Difficulty): void {
     if (this.destroyed || this.paused) return;
     if (difficulty === this.difficulty) return;
+    sound.play('click');
     this.difficulty = difficulty;
     store.set(DIFFICULTY_KEY, difficulty);
     for (const [id, button] of this.difficultyButtons) {
@@ -247,6 +249,7 @@ export class TableTennisGame implements GameModule {
 
   private restartMatch(): void {
     if (this.destroyed || this.paused) return;
+    sound.play('click');
     this.resetMatchState();
     this.updateAriaStatus();
     this.render();
@@ -377,6 +380,9 @@ export class TableTennisGame implements GameModule {
   }
 
   private processEvents(events: GameEvent[]): void {
+    for (const cue of tableTennisEventCues(events, this.engine.winningScore)) {
+      sound.play(cue);
+    }
     let announce = false;
     for (const event of events) {
       switch (event.type) {

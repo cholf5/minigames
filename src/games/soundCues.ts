@@ -24,3 +24,147 @@ export function game2048MoveCue(
 export function memoryMatchPairCue(won: boolean): SoundCueId {
   return won ? 'win' : 'match';
 }
+
+export type MinesweeperOutcomeStatus = 'ready' | 'playing' | 'won' | 'lost';
+
+/**
+ * One reveal/chord action produces at most one flood-expansion click;
+ * hitting a mine plays the impact then the failure sting, winning plays the win fanfare.
+ */
+export function minesweeperRevealCues(
+  outcome: { status: MinesweeperOutcomeStatus } | null,
+): SoundCueId[] {
+  if (!outcome) return [];
+  if (outcome.status === 'lost') return ['hit', 'lose'];
+  if (outcome.status === 'won') return ['win'];
+  return ['click'];
+}
+
+export function minesweeperFlagCue(changed: boolean): SoundCueId | null {
+  return changed ? 'tick' : null;
+}
+
+export interface TetrisOutcome {
+  linesCleared: number;
+  leveledUp: boolean;
+  gameOver: boolean;
+}
+
+/**
+ * Maps one engine step's outcome to cues: 1–3 line clears are a `clear`, a 4-line Tetris
+ * gets the more prominent `match`, leveling up adds `wave`, and game over plays `lose`.
+ */
+export function tetrisOutcomeCues(outcome: TetrisOutcome): SoundCueId[] {
+  const cues: SoundCueId[] = [];
+  if (outcome.linesCleared >= 4) cues.push('match');
+  else if (outcome.linesCleared > 0) cues.push('clear');
+  if (outcome.gameOver) cues.push('lose');
+  else if (outcome.leveledUp) cues.push('wave');
+  return cues;
+}
+
+export interface BrickBreakerFrameOutcome {
+  paddleHit: boolean;
+  hits: readonly { destroyed: boolean }[];
+  lostBall: boolean;
+  levelCleared: boolean;
+  won: boolean;
+  gameOver: boolean;
+}
+
+/**
+ * Picks at most one kind of feedback per physics frame so a paddle bounce, brick hit and
+ * score never stack into a noisy chord. Losing the final life still plays `hit` + `lose`.
+ */
+export function brickBreakerFrameCues(result: BrickBreakerFrameOutcome): SoundCueId[] {
+  if (result.won) return ['win'];
+  if (result.gameOver) return ['hit', 'lose'];
+  if (result.lostBall) return ['hit'];
+  if (result.levelCleared) return ['clear'];
+  if (result.hits.length > 0) {
+    return [result.hits.some((hit) => hit.destroyed) ? 'score' : 'hit'];
+  }
+  if (result.paddleHit) return ['bounce'];
+  return [];
+}
+
+/** Successful stone placements tick; match-ending moves play win/lose (draw is neutral). */
+export function gomokuPlaceCue<T extends string | number>(
+  outcome: { status: 'playing' | 'won' | 'draw'; winner: T | null },
+  mode: 'ai' | 'pvp',
+  humanColor: T,
+): SoundCueId {
+  if (outcome.status === 'playing') return 'tick';
+  if (outcome.status === 'draw') return 'click';
+  if (mode === 'pvp') return 'win';
+  return outcome.winner === humanColor ? 'win' : 'lose';
+}
+
+export type SudokuDigitOutcome = 'ignored' | 'note' | 'value' | 'won';
+
+/** Ignored inputs stay silent; conflicting values sound an error instead of a tick. */
+export function sudokuDigitCue(outcome: SudokuDigitOutcome, conflict = false): SoundCueId | null {
+  switch (outcome) {
+    case 'ignored':
+      return null;
+    case 'won':
+      return 'win';
+    case 'note':
+      return 'tick';
+    case 'value':
+      return conflict ? 'error' : 'tick';
+  }
+}
+
+export interface TableTennisCueEvent {
+  type: string;
+  score?: { player: number; ai: number };
+  winner?: 'player' | 'ai';
+}
+
+/**
+ * Maps engine events from one update to cues. The match-winning point skips the `score`
+ * cue so only the win/lose sting plays for the final rally.
+ */
+export function tableTennisEventCues(
+  events: readonly TableTennisCueEvent[],
+  winningScore: number,
+): SoundCueId[] {
+  const cues: SoundCueId[] = [];
+  for (const event of events) {
+    if (event.type === 'paddle-hit') {
+      cues.push('bounce');
+    } else if (event.type === 'serve-launch') {
+      cues.push('tick');
+    } else if (event.type === 'score') {
+      const finalPoint = event.score
+        ? event.score.player >= winningScore || event.score.ai >= winningScore
+        : false;
+      if (!finalPoint) cues.push('score');
+    } else if (event.type === 'game-over') {
+      cues.push(event.winner === 'player' ? 'win' : 'lose');
+    }
+  }
+  return cues;
+}
+
+export interface LinkMatchOutcome {
+  kind: 'first' | 'deselect' | 'invalid' | 'match' | 'noop';
+  won?: boolean;
+}
+
+/** First pick selects, deselect clicks, invalid pairs error, matches chime (win on last pair). */
+export function linkMatchSelectCue(outcome: LinkMatchOutcome): SoundCueId | null {
+  switch (outcome.kind) {
+    case 'first':
+      return 'select';
+    case 'deselect':
+      return 'click';
+    case 'invalid':
+      return 'error';
+    case 'match':
+      return outcome.won ? 'win' : 'match';
+    case 'noop':
+      return null;
+  }
+}

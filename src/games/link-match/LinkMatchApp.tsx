@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { linkMatchCompletedEvent } from '../milestoneEvents';
+import { linkMatchSelectCue } from '../soundCues';
 import type { PauseController } from './LinkMatchGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -147,6 +148,7 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
   const invalidTimerRef = useRef<number | null>(null);
   const shuffleTimerRef = useRef<number | null>(null);
   const effectTimersRef = useRef<Set<number>>(new Set());
+  const lostPlayedRef = useRef(false);
   const seqRef = useRef(0);
 
   const nextId = useCallback(() => {
@@ -200,6 +202,10 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
 
   const finishAsLost = useCallback(() => {
     if (engine.status !== 'lost') return;
+    if (!lostPlayedRef.current) {
+      lostPlayedRef.current = true;
+      sound.play('lose');
+    }
     clearTimers();
     setToast(null);
     setHint(null);
@@ -300,6 +306,8 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
   const restartWith = useCallback(
     (id: DifficultyId, persistDifficulty: boolean) => {
       if (paused) return;
+      sound.play('click');
+      lostPlayedRef.current = false;
       clearTimers();
       const now = nowMs();
       if (id === engine.difficulty.id) engine.reset(now);
@@ -357,6 +365,9 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
       if (outcome.reason === 'timeout') finishAsLost();
       return;
     }
+
+    const cue = linkMatchSelectCue(outcome);
+    if (cue) sound.play(cue);
 
     if (outcome.kind === 'first') {
       if (toastTimerRef.current !== null) {
@@ -460,6 +471,7 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
       if (engine.hintsRemaining <= 0) showToast('warn', '提示次数已用完', 1400);
       return;
     }
+    sound.play('tick');
     const id = nextId();
     setHint({
       id,
@@ -481,6 +493,7 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
     const ok = engine.shuffle(now);
     if (finishIfLost()) return;
     if (!ok) return;
+    sound.play('move');
     clearHint();
     setInvalid(null);
     flashShuffle();

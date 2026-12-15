@@ -5,9 +5,10 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { gomokuAiMatchWonEvent } from '../milestoneEvents';
+import { gomokuPlaceCue } from '../soundCues';
 import { DIFFICULTIES, chooseMove } from './ai';
 import {
   BLACK,
@@ -292,6 +293,7 @@ export function GomokuApp() {
       if (aiRequestRef.current !== requestId || !move) return;
       const outcome = engine.place(move.row, move.col);
       if (!outcome) return;
+      sound.play(gomokuPlaceCue(outcome, mode, humanColor));
       hoverRef.current = null;
       setHover(null);
       startDropAnimation(move);
@@ -304,7 +306,7 @@ export function GomokuApp() {
     };
   }, [tick, mode, difficulty, humanColor, engine, startDropAnimation, recordIfFinished]);
 
-  const restartGame = useCallback(() => {
+  const resetBoard = useCallback(() => {
     engine.reset(BLACK);
     animRef.current = null;
     pressRef.current = null;
@@ -314,16 +316,22 @@ export function GomokuApp() {
     setTick((value) => value + 1);
   }, [engine]);
 
+  const restartGame = useCallback(() => {
+    sound.play('click');
+    resetBoard();
+  }, [resetBoard]);
+
   const changeSettings = useCallback(
     (patch: Partial<GomokuSettings>, restart: boolean) => {
+      sound.play('click');
       setSettings((prev) => {
         const next = { ...prev, ...patch };
         store.set('settings', next);
         return next;
       });
-      if (restart) restartGame();
+      if (restart) resetBoard();
     },
-    [restartGame],
+    [resetBoard],
   );
 
   const handleUndo = () => {
@@ -331,6 +339,7 @@ export function GomokuApp() {
     const steps = undoCountFor(engine.history, mode, humanColor);
     if (steps <= 0) return;
     engine.undo(steps);
+    sound.play('click');
     animRef.current = null;
     pressRef.current = null;
     hoverRef.current = null;
@@ -366,6 +375,7 @@ export function GomokuApp() {
     if (engine.board[pos.row]![pos.col] !== EMPTY) return;
     const outcome = engine.place(pos.row, pos.col);
     if (!outcome) return;
+    sound.play(gomokuPlaceCue(outcome, mode, humanColor));
     hoverRef.current = null;
     setHover(null);
     startDropAnimation(pos);
@@ -621,7 +631,10 @@ export function GomokuApp() {
                     <button
                       type="button"
                       data-testid="result-view"
-                      onClick={() => setOverlayDismissed(true)}
+                      onClick={() => {
+                        setOverlayDismissed(true);
+                        sound.play('click');
+                      }}
                       className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10"
                     >
                       查看棋盘

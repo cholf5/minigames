@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { brickBreakerGameWonEvent } from '../milestoneEvents';
+import { brickBreakerFrameCues } from '../soundCues';
 import {
   LEVELS,
   LEVEL_COUNT,
@@ -347,6 +348,7 @@ export class BrickBreakerScene extends Phaser.Scene {
 
   private launchBall(): void {
     if (!this.engine.launch()) return;
+    sound.play('select');
     this.paddleFlash = 0.16;
   }
 
@@ -360,6 +362,7 @@ export class BrickBreakerScene extends Phaser.Scene {
 
   private restartGame(): void {
     this.engine.reset();
+    sound.play('select');
     this.newRecord = false;
     this.particles = [];
     this.trail = [];
@@ -370,6 +373,7 @@ export class BrickBreakerScene extends Phaser.Scene {
 
   private processResult(result: UpdateResult): void {
     const state = this.engine.state;
+    for (const cue of brickBreakerFrameCues(result)) sound.play(cue);
     if (result.paddleHit) {
       this.paddleFlash = PADDLE_FLASH_TIME;
       this.spawnPaddleSparks();

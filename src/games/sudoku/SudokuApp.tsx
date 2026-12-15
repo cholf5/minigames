@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { sudokuCompletedEvent } from '../milestoneEvents';
+import { sudokuDigitCue } from '../soundCues';
 import type { PauseController } from './SudokuGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -222,7 +223,9 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
   const handleSelect = useCallback(
     (index: number) => {
       if (paused || !active || active.status === 'won') return;
+      const previous = active.selected;
       active.select(index);
+      if (active.selected !== previous) sound.play('click');
       setTick((tick) => tick + 1);
     },
     [paused, active],
@@ -232,8 +235,13 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
     (digit: number) => {
       if (paused || !active) return;
       const now = nowMs();
+      const index = active.selected;
       const outcome = active.inputDigit(digit, now);
       if (outcome === 'ignored') return;
+      const conflict =
+        outcome === 'value' && index !== null && computeConflicts(active.values)[index] === true;
+      const cue = sudokuDigitCue(outcome, conflict);
+      if (cue) sound.play(cue);
       setClock(now);
       setTick((tick) => tick + 1);
       if (outcome === 'won') finishGame(active, now);
@@ -245,6 +253,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
     if (paused || !active) return;
     const now = nowMs();
     if (!active.erase(now)) return;
+    sound.play('click');
     setClock(now);
     setTick((tick) => tick + 1);
   }, [paused, active]);
@@ -254,28 +263,34 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
     const now = nowMs();
     const index = active.hint(now);
     if (index === null) return;
+    const won = active.status === 'won';
+    sound.play(won ? 'win' : 'powerup');
     setClock(now);
     setTick((tick) => tick + 1);
-    if (active.status === 'won') finishGame(active, now);
+    if (won) finishGame(active, now);
   }, [paused, active, finishGame]);
 
   const handleUndo = useCallback(() => {
     if (paused || !active) return;
     const now = nowMs();
     if (!active.undo(now)) return;
+    sound.play('click');
     setTick((tick) => tick + 1);
   }, [paused, active]);
 
   const handleToggleNote = useCallback(() => {
     if (paused || !active || active.status === 'won') return;
     active.toggleNoteMode();
+    sound.play('click');
     setTick((tick) => tick + 1);
   }, [paused, active]);
 
   const handleMove = useCallback(
     (deltaRow: number, deltaCol: number) => {
       if (paused || !active || active.status === 'won') return;
+      const previous = active.selected;
       active.moveSelection(deltaRow, deltaCol);
+      if (active.selected !== previous) sound.play('click');
       setTick((tick) => tick + 1);
     },
     [paused, active],
@@ -283,6 +298,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
 
   const handleNewGame = useCallback(() => {
     if (paused) return;
+    sound.play('select');
     setResult(null);
     setGenError(null);
     setRound((value) => value + 1);
@@ -291,6 +307,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
   const handleDifficulty = useCallback(
     (id: DifficultyId) => {
       if (paused || id === difficulty) return;
+      sound.play('click');
       store.set(DIFFICULTY_KEY, id);
       setDifficulty(id);
       setRound((value) => value + 1);
@@ -301,6 +318,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
   );
 
   const handleRetryGeneration = useCallback(() => {
+    sound.play('click');
     setGenError(null);
     setRound((value) => value + 1);
   }, []);
@@ -376,6 +394,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
           handleNewGame();
           break;
         case 'Escape':
+          if (active.selected !== null) sound.play('click');
           active.select(null);
           setTick((tick) => tick + 1);
           break;

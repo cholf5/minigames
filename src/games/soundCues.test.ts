@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { game2048MoveCue, memoryMatchPairCue, snakeGameOverCue } from './soundCues';
+import {
+  brickBreakerFrameCues,
+  game2048MoveCue,
+  gomokuPlaceCue,
+  linkMatchSelectCue,
+  memoryMatchPairCue,
+  minesweeperFlagCue,
+  minesweeperRevealCues,
+  snakeGameOverCue,
+  sudokuDigitCue,
+  tableTennisEventCues,
+  tetrisOutcomeCues,
+} from './soundCues';
 
 describe('game sound cue mapping', () => {
   it('snake plays lose on game over and win on a full-board win', () => {
@@ -18,5 +30,119 @@ describe('game sound cue mapping', () => {
   it('memory match maps paired and final-pair cues', () => {
     expect(memoryMatchPairCue(false)).toBe('match');
     expect(memoryMatchPairCue(true)).toBe('win');
+  });
+
+  it('minesweeper reveals click once, mines hit + lose and wins fanfare', () => {
+    expect(minesweeperRevealCues(null)).toEqual([]);
+    expect(minesweeperRevealCues({ status: 'playing' })).toEqual(['click']);
+    expect(minesweeperRevealCues({ status: 'won' })).toEqual(['win']);
+    expect(minesweeperRevealCues({ status: 'lost' })).toEqual(['hit', 'lose']);
+    expect(minesweeperFlagCue(false)).toBeNull();
+    expect(minesweeperFlagCue(true)).toBe('tick');
+  });
+
+  it('tetris maps line clears, level ups and game over', () => {
+    expect(tetrisOutcomeCues({ linesCleared: 0, leveledUp: false, gameOver: false })).toEqual([]);
+    expect(tetrisOutcomeCues({ linesCleared: 1, leveledUp: false, gameOver: false })).toEqual([
+      'clear',
+    ]);
+    expect(tetrisOutcomeCues({ linesCleared: 3, leveledUp: false, gameOver: false })).toEqual([
+      'clear',
+    ]);
+    expect(tetrisOutcomeCues({ linesCleared: 4, leveledUp: false, gameOver: false })).toEqual([
+      'match',
+    ]);
+    expect(tetrisOutcomeCues({ linesCleared: 1, leveledUp: true, gameOver: false })).toEqual([
+      'clear',
+      'wave',
+    ]);
+    expect(tetrisOutcomeCues({ linesCleared: 0, leveledUp: false, gameOver: true })).toEqual([
+      'lose',
+    ]);
+  });
+
+  it('brick breaker plays one cue per frame except final-life hit + lose', () => {
+    const base = {
+      paddleHit: false,
+      hits: [],
+      lostBall: false,
+      levelCleared: false,
+      won: false,
+      gameOver: false,
+    };
+    expect(
+      brickBreakerFrameCues({ ...base, paddleHit: true, hits: [{ destroyed: false }] }),
+    ).toEqual(['hit']);
+    expect(brickBreakerFrameCues({ ...base, paddleHit: true })).toEqual(['bounce']);
+    expect(brickBreakerFrameCues({ ...base, hits: [{ destroyed: false }] })).toEqual(['hit']);
+    expect(
+      brickBreakerFrameCues({
+        ...base,
+        paddleHit: true,
+        hits: [{ destroyed: false }, { destroyed: true }],
+      }),
+    ).toEqual(['score']);
+    expect(brickBreakerFrameCues({ ...base, lostBall: true })).toEqual(['hit']);
+    expect(brickBreakerFrameCues({ ...base, lostBall: true, gameOver: true })).toEqual([
+      'hit',
+      'lose',
+    ]);
+    expect(brickBreakerFrameCues({ ...base, levelCleared: true })).toEqual(['clear']);
+    expect(brickBreakerFrameCues({ ...base, levelCleared: true, won: true })).toEqual(['win']);
+    expect(brickBreakerFrameCues(base)).toEqual([]);
+  });
+
+  it('gomoku maps placement, win, loss and draw', () => {
+    expect(gomokuPlaceCue({ status: 'playing', winner: null }, 'ai', 'black')).toBe('tick');
+    expect(gomokuPlaceCue({ status: 'won', winner: 'black' }, 'ai', 'black')).toBe('win');
+    expect(gomokuPlaceCue({ status: 'won', winner: 'white' }, 'ai', 'black')).toBe('lose');
+    expect(gomokuPlaceCue({ status: 'won', winner: 'white' }, 'ai', 'white')).toBe('win');
+    expect(gomokuPlaceCue({ status: 'won', winner: 'white' }, 'pvp', 'black')).toBe('win');
+    expect(gomokuPlaceCue({ status: 'draw', winner: null }, 'ai', 'black')).toBe('click');
+  });
+
+  it('sudoku maps digit outcomes and conflict errors', () => {
+    expect(sudokuDigitCue('ignored')).toBeNull();
+    expect(sudokuDigitCue('value')).toBe('tick');
+    expect(sudokuDigitCue('value', true)).toBe('error');
+    expect(sudokuDigitCue('note')).toBe('tick');
+    expect(sudokuDigitCue('won')).toBe('win');
+  });
+
+  it('table tennis maps paddle hits, points, serves and match end', () => {
+    expect(tableTennisEventCues([], 7)).toEqual([]);
+    expect(tableTennisEventCues([{ type: 'wall-bounce' }], 7)).toEqual([]);
+    expect(tableTennisEventCues([{ type: 'paddle-hit' }], 7)).toEqual(['bounce']);
+    expect(tableTennisEventCues([{ type: 'serve-launch' }], 7)).toEqual(['tick']);
+    expect(tableTennisEventCues([{ type: 'score', score: { player: 3, ai: 2 } }], 7)).toEqual([
+      'score',
+    ]);
+    expect(
+      tableTennisEventCues(
+        [
+          { type: 'score', score: { player: 7, ai: 2 } },
+          { type: 'game-over', winner: 'player' },
+        ],
+        7,
+      ),
+    ).toEqual(['win']);
+    expect(
+      tableTennisEventCues(
+        [
+          { type: 'score', score: { player: 6, ai: 7 } },
+          { type: 'game-over', winner: 'ai' },
+        ],
+        7,
+      ),
+    ).toEqual(['lose']);
+  });
+
+  it('link match maps selection, invalid pairs, matches and wins', () => {
+    expect(linkMatchSelectCue({ kind: 'noop' })).toBeNull();
+    expect(linkMatchSelectCue({ kind: 'first' })).toBe('select');
+    expect(linkMatchSelectCue({ kind: 'deselect' })).toBe('click');
+    expect(linkMatchSelectCue({ kind: 'invalid' })).toBe('error');
+    expect(linkMatchSelectCue({ kind: 'match', won: false })).toBe('match');
+    expect(linkMatchSelectCue({ kind: 'match', won: true })).toBe('win');
   });
 });

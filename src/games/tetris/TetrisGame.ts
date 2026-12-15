@@ -1,7 +1,8 @@
 import type { GameModule } from '../../core/GameModule';
-import { achievements } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { tetrisLinesClearedEvent } from '../milestoneEvents';
+import { tetrisOutcomeCues } from '../soundCues';
 import {
   BOARD_COLS,
   BOARD_ROWS,
@@ -145,6 +146,8 @@ export class TetrisGame implements GameModule {
   private softDropAccumulator = 0;
   private flashUntil = 0;
   private previousLines = 0;
+  private previousLevel = 1;
+  private previousStatus: 'playing' | 'over' = 'playing';
   private repeatTimers = new Map<HTMLButtonElement, { timeout: number; interval: number }>();
 
   mount(container: HTMLElement): void {
@@ -153,6 +156,8 @@ export class TetrisGame implements GameModule {
     this.highScore = typeof saved === 'number' && Number.isFinite(saved) ? saved : 0;
     this.engine = new TetrisEngine();
     this.previousLines = 0;
+    this.previousLevel = 1;
+    this.previousStatus = 'playing';
     this.newRecord = false;
 
     const root = document.createElement('div');
@@ -237,6 +242,8 @@ export class TetrisGame implements GameModule {
     if (!this.paused || this.destroyed) return;
     this.paused = false;
     this.previousLines = this.engine.lines;
+    this.previousLevel = this.engine.level;
+    this.previousStatus = this.engine.status;
     this.startLoop();
   }
 
@@ -303,9 +310,17 @@ export class TetrisGame implements GameModule {
     if (this.engine.lines > this.previousLines) {
       const event = tetrisLinesClearedEvent(this.previousLines, this.engine.lines);
       this.flashUntil = performance.now() + 120;
-      this.previousLines = this.engine.lines;
       if (event) achievements.reportGameEvent(event);
     }
+    const linesCleared = this.engine.lines - this.previousLines;
+    const leveledUp = this.engine.level > this.previousLevel;
+    const gameOver = this.previousStatus !== 'over' && this.engine.status === 'over';
+    for (const cue of tetrisOutcomeCues({ linesCleared, leveledUp, gameOver })) {
+      sound.play(cue);
+    }
+    this.previousLines = this.engine.lines;
+    this.previousLevel = this.engine.level;
+    this.previousStatus = this.engine.status;
   }
 
   private safeMove(dx: number): void {
@@ -315,7 +330,7 @@ export class TetrisGame implements GameModule {
 
   private safeRotate(direction: 1 | -1): void {
     if (this.engine.status !== 'playing') return;
-    this.engine.rotate(direction);
+    if (this.engine.rotate(direction)) sound.play('tick');
   }
 
   private safeSoftDrop(): void {
@@ -325,16 +340,20 @@ export class TetrisGame implements GameModule {
 
   private safeHardDrop(): void {
     if (this.engine.status !== 'playing') return;
-    this.engine.hardDrop();
+    const distance = this.engine.hardDrop();
+    if (distance > 0) sound.play('hit');
     this.afterScoreChange();
     this.render();
   }
 
   private restart(): void {
     this.engine.reset();
+    sound.play('select');
     this.highScore = Math.max(this.highScore, 0);
     this.newRecord = false;
     this.previousLines = 0;
+    this.previousLevel = 1;
+    this.previousStatus = 'playing';
     this.softDropAccumulator = 0;
     this.flashUntil = 0;
     this.render();
