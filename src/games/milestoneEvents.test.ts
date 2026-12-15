@@ -5,11 +5,14 @@ import { MemoryStorage } from '../test/helpers';
 import {
   brickBreakerGameWonEvent,
   connectFourMatchWonEvent,
+  endlessRunnerDistanceReachedEvent,
   gomokuAiMatchWonEvent,
+  klondikeGameWonEvent,
   linkMatchCompletedEvent,
   memoryMatchCompletedEvent,
   minesweeperGameWonEvent,
   neonDodgeWaveReachedEvent,
+  nonogramPuzzleCompletedEvent,
   snakeScoreEvent,
   sokobanLevelCompletedEvent,
   spaceShooterWaveReachedEvent,
@@ -17,6 +20,7 @@ import {
   tableTennisMatchWonEvent,
   tetrisLinesClearedEvent,
   tile2048ReachedEvent,
+  towerDefenseGameWonEvent,
   whackAMoleRoundFinishedEvent,
 } from './milestoneEvents';
 
@@ -181,7 +185,53 @@ describe('game milestone event mapping', () => {
     expect(matchedAchievementIds(neonDodgeWaveReachedEvent(4))).toEqual(['neon-dodge-wave-3']);
   });
 
-  it('unlocks all 15 game achievements through a real Achievements instance', () => {
+  it('klondike matches wins in both draw modes', () => {
+    expect(klondikeGameWonEvent(1)).toEqual({
+      gameId: 'klondike',
+      type: 'game-won',
+      drawMode: 1,
+    });
+    expect(matchedAchievementIds(klondikeGameWonEvent(1))).toEqual(['klondike-win']);
+    expect(matchedAchievementIds(klondikeGameWonEvent(3))).toEqual(['klondike-win']);
+  });
+
+  it('nonogram matches only 15x15 puzzles', () => {
+    expect(nonogramPuzzleCompletedEvent('smile', 5)).toEqual({
+      gameId: 'nonogram',
+      type: 'puzzle-completed',
+      puzzleId: 'smile',
+      size: 5,
+    });
+    expect(matchedAchievementIds(nonogramPuzzleCompletedEvent('mushroom', 10))).toEqual([]);
+    expect(matchedAchievementIds(nonogramPuzzleCompletedEvent('tree', 15))).toEqual([
+      'nonogram-15x15',
+    ]);
+    expect(matchedAchievementIds(nonogramPuzzleCompletedEvent('castle', 15))).toEqual([
+      'nonogram-15x15',
+    ]);
+  });
+
+  it('tower-defense matches clearing every wave', () => {
+    expect(matchedAchievementIds(towerDefenseGameWonEvent())).toEqual(['tower-defense-victory']);
+  });
+
+  it('endless-runner matches a single run of at least 300 metres', () => {
+    expect(endlessRunnerDistanceReachedEvent(299)).toEqual({
+      gameId: 'endless-runner',
+      type: 'distance-reached',
+      distance: 299,
+    });
+    expect(matchedAchievementIds(endlessRunnerDistanceReachedEvent(0))).toEqual([]);
+    expect(matchedAchievementIds(endlessRunnerDistanceReachedEvent(299))).toEqual([]);
+    expect(matchedAchievementIds(endlessRunnerDistanceReachedEvent(300))).toEqual([
+      'endless-runner-300m',
+    ]);
+    expect(matchedAchievementIds(endlessRunnerDistanceReachedEvent(870))).toEqual([
+      'endless-runner-300m',
+    ]);
+  });
+
+  it('unlocks all 19 game achievements through a real Achievements instance', () => {
     const catalog = [
       'snake',
       'minesweeper',
@@ -198,6 +248,10 @@ describe('game milestone event mapping', () => {
       'whack-a-mole',
       'connect-four',
       'neon-dodge',
+      'klondike',
+      'nonogram',
+      'tower-defense',
+      'endless-runner',
     ].map((id) => ({ id, category: ['arcade'] }));
     const achievements = new Achievements({
       storage: new Storage(new MemoryStorage()),
@@ -223,6 +277,10 @@ describe('game milestone event mapping', () => {
       whackAMoleRoundFinishedEvent(400, 'hard'),
       connectFourMatchWonEvent('ai', true, 'hard')!,
       neonDodgeWaveReachedEvent(3),
+      klondikeGameWonEvent(3),
+      nonogramPuzzleCompletedEvent('tree', 15),
+      towerDefenseGameWonEvent(),
+      endlessRunnerDistanceReachedEvent(300),
     ];
     const unlocked: string[] = [];
     for (const event of events) {
@@ -244,6 +302,10 @@ describe('game milestone event mapping', () => {
       'whack-a-mole-score-400',
       'connect-four-hard-ai',
       'neon-dodge-wave-3',
+      'klondike-win',
+      'nonogram-15x15',
+      'tower-defense-victory',
+      'endless-runner-300m',
     ]);
     // Re-reporting is deduplicated and unlocks nothing further.
     for (const event of events) {

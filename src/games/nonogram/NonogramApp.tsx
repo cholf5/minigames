@@ -8,9 +8,10 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { nonogramActionCues, nonogramControlCue, type NonogramActionCue } from '../soundCues';
+import { nonogramPuzzleCompletedEvent } from '../milestoneEvents';
 import type { PauseController } from './NonogramGame';
 import {
   NonogramEngine,
@@ -201,6 +202,7 @@ export function NonogramApp({ controller }: { controller: PauseController }) {
       saveBest(evaluation.best);
       const firstClear = !progressRef.current.completed.includes(active.id);
       saveProgress(recordCompletion(progressRef.current, active.id));
+      achievements.reportGameEvent(nonogramPuzzleCompletedEvent(active.id, active.width));
       setResult({
         name: active.name,
         tier: active.tier,

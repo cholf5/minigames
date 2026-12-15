@@ -22,7 +22,11 @@ export type AchievementIconKey =
   | 'sokoban'
   | 'mole'
   | 'connect4'
-  | 'neon';
+  | 'neon'
+  | 'klondike'
+  | 'nonogram'
+  | 'tower'
+  | 'runner';
 
 /** Catalog entry needed to evaluate platform achievements (matches `GameMetadata`). */
 export interface CatalogGame {
@@ -110,7 +114,11 @@ export type GameEvent =
       opponent: 'ai' | 'pvp';
       difficulty?: Difficulty3;
     }
-  | { gameId: 'neon-dodge'; type: 'wave-reached'; wave: number };
+  | { gameId: 'neon-dodge'; type: 'wave-reached'; wave: number }
+  | { gameId: 'klondike'; type: 'game-won'; drawMode: 1 | 3 }
+  | { gameId: 'nonogram'; type: 'puzzle-completed'; puzzleId: string; size: number }
+  | { gameId: 'tower-defense'; type: 'game-won' }
+  | { gameId: 'endless-runner'; type: 'distance-reached'; distance: number };
 
 export interface StoredStats {
   totalPlays: number;

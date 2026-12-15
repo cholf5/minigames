@@ -49,11 +49,11 @@ function makeWorld(options: { catalog?: readonly CatalogGame[]; categories?: str
 }
 
 describe('Achievements', () => {
-  it('starts empty with all 21 achievements locked', () => {
+  it('starts empty with all 25 achievements locked', () => {
     const { achievements } = makeWorld();
     const snapshot = achievements.getSnapshot();
     expect(snapshot.unlockedCount).toBe(0);
-    expect(snapshot.totalCount).toBe(21);
+    expect(snapshot.totalCount).toBe(25);
     expect(snapshot.totalPlays).toBe(0);
     expect(snapshot.playedGameIds).toEqual([]);
     expect(snapshot.favoriteCount).toBe(0);
@@ -359,6 +359,29 @@ describe('Achievements', () => {
         below: [{ gameId: 'neon-dodge', type: 'wave-reached', wave: 2 }],
         hit: { gameId: 'neon-dodge', type: 'wave-reached', wave: 3 },
       },
+      {
+        id: 'klondike-win',
+        below: [],
+        hit: { gameId: 'klondike', type: 'game-won', drawMode: 1 },
+      },
+      {
+        id: 'nonogram-15x15',
+        below: [
+          { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'smile', size: 5 },
+          { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'mushroom', size: 10 },
+        ],
+        hit: { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'tree', size: 15 },
+      },
+      {
+        id: 'tower-defense-victory',
+        below: [],
+        hit: { gameId: 'tower-defense', type: 'game-won' },
+      },
+      {
+        id: 'endless-runner-300m',
+        below: [{ gameId: 'endless-runner', type: 'distance-reached', distance: 299 }],
+        hit: { gameId: 'endless-runner', type: 'distance-reached', distance: 300 },
+      },
     ];
 
     for (const testCase of cases) {
@@ -393,6 +416,13 @@ describe('Achievements', () => {
       { gameId: 'whack-a-mole', type: 'round-finished', score: 400, difficulty: 'expert' },
       { gameId: 'connect-four', type: 'match-won', opponent: 'robot' },
       { gameId: 'neon-dodge', type: 'wave-reached', wave: Number.NaN },
+      { gameId: 'klondike', type: 'game-won' },
+      { gameId: 'klondike', type: 'game-won', drawMode: 2 },
+      { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: '', size: 15 },
+      { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'tree', size: 0 },
+      { gameId: 'tower-defense', type: 'wave-reached', wave: 10 },
+      { gameId: 'endless-runner', type: 'distance-reached', distance: Number.POSITIVE_INFINITY },
+      { gameId: 'endless-runner', type: 'distance-reached', distance: -5 },
     ];
     for (const event of bad) {
       expect(() => achievements.reportGameEvent(event as GameEvent)).not.toThrow();

@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { SnakeEngine } from './engine';
+import { SnakeEngine, type SnakeEngineOptions } from './engine';
+
+/**
+ * Fixed food placement: `spawnFood` picks the first free cell (0,0), away from the
+ * starting snake. Without this, random food could spawn directly in front of the snake
+ * and make a step grow the body, producing rare non-deterministic test failures.
+ */
+const fixedRng = () => 0;
+
+function createEngine(options: SnakeEngineOptions = {}): SnakeEngine {
+  return new SnakeEngine({ rng: fixedRng, ...options });
+}
 
 describe('SnakeEngine', () => {
   it('starts with a length-3 snake moving right and food off the body', () => {
-    const engine = new SnakeEngine();
+    const engine = createEngine();
     const state = engine.state;
     expect(state.snake).toHaveLength(3);
     expect(state.direction).toBe('right');
@@ -15,7 +26,7 @@ describe('SnakeEngine', () => {
   });
 
   it('advances the head one cell per step', () => {
-    const engine = new SnakeEngine();
+    const engine = createEngine();
     const head = engine.state.snake[0]!;
     engine.step();
     expect(engine.state.snake[0]).toEqual({ x: head.x + 1, y: head.y });
@@ -23,7 +34,7 @@ describe('SnakeEngine', () => {
   });
 
   it('rejects 180-degree turns but queues perpendicular turns', () => {
-    const engine = new SnakeEngine();
+    const engine = createEngine();
     expect(engine.setDirection('left')).toBe(false);
     expect(engine.setDirection('up')).toBe(true);
     engine.step();
@@ -33,7 +44,7 @@ describe('SnakeEngine', () => {
   });
 
   it('grows, scores and respawns food when eating', () => {
-    const engine = new SnakeEngine();
+    const engine = createEngine();
     const head = engine.state.snake[0]!;
     engine.state.food = { x: head.x + 1, y: head.y };
     const result = engine.step();
@@ -46,7 +57,7 @@ describe('SnakeEngine', () => {
   });
 
   it('ends the game when hitting a wall', () => {
-    const engine = new SnakeEngine({ cols: 6, rows: 6 });
+    const engine = createEngine({ cols: 6, rows: 6 });
     engine.state.food = { x: 0, y: 0 };
     let dead = false;
     for (let i = 0; i < 10; i += 1) {
@@ -62,7 +73,7 @@ describe('SnakeEngine', () => {
   });
 
   it('ends the game when hitting its own body', () => {
-    const engine = new SnakeEngine({ cols: 6, rows: 6 });
+    const engine = createEngine({ cols: 6, rows: 6 });
     const { state } = engine;
     state.snake = [
       { x: 1, y: 1 },
@@ -79,7 +90,7 @@ describe('SnakeEngine', () => {
   });
 
   it('allows moving into the cell vacated by the tail', () => {
-    const engine = new SnakeEngine({ cols: 6, rows: 6 });
+    const engine = createEngine({ cols: 6, rows: 6 });
     const { state } = engine;
     state.snake = [
       { x: 1, y: 1 },
@@ -96,7 +107,7 @@ describe('SnakeEngine', () => {
   });
 
   it('wins after filling the whole board', () => {
-    const engine = new SnakeEngine({ cols: 3, rows: 3, rng: () => 0 });
+    const engine = createEngine({ cols: 3, rows: 3, rng: () => 0 });
     const { state } = engine;
     state.food = { x: 2, y: 0 };
     state.snake = [
@@ -116,7 +127,7 @@ describe('SnakeEngine', () => {
   });
 
   it('reset restores the initial state', () => {
-    const engine = new SnakeEngine();
+    const engine = createEngine();
     engine.setDirection('down');
     engine.step();
     engine.state.score = 50;

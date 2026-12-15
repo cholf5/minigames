@@ -1,7 +1,8 @@
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import type { GameModule } from '../../core/GameModule';
 import { storage } from '../../core/Storage';
 import { endlessRunnerControlCue, endlessRunnerEventCues } from '../soundCues';
+import { endlessRunnerDistanceReachedEvent } from '../milestoneEvents';
 import {
   GROUND_Y,
   EndlessRunnerEngine,
@@ -484,6 +485,7 @@ export class EndlessRunnerGame implements GameModule {
 
   private finishRun(summary: RunSummary): void {
     this.lastSummary = summary;
+    achievements.reportGameEvent(endlessRunnerDistanceReachedEvent(summary.distance));
     this.newRecord =
       isNewRecord(summary.score, this.highScore) || summary.distance > this.stats.bestDistance;
     if (summary.score > this.highScore) {

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
 import { klondikeEventCues, type KlondikeCueEvent } from '../soundCues';
+import { klondikeGameWonEvent } from '../milestoneEvents';
 import {
   DRAW_MODES,
   KlondikeEngine,
@@ -280,6 +281,7 @@ export function KlondikeApp() {
     const result = recordWin(statsRef.current, engine.drawMode, engine.moves, seconds);
     updateStats(result.stats);
     store.set(STATS_KEY, result.stats);
+    achievements.reportGameEvent(klondikeGameWonEvent(engine.drawMode));
     const state: WinState = {
       moves: engine.moves,
       seconds,

@@ -97,3 +97,22 @@ export function connectFourMatchWonEvent(
 export function neonDodgeWaveReachedEvent(wave: number): GameEvent {
   return { gameId: 'neon-dodge', type: 'wave-reached', wave };
 }
+
+/** Reports a completed Klondike deal for either draw mode. */
+export function klondikeGameWonEvent(drawMode: 1 | 3): GameEvent {
+  return { gameId: 'klondike', type: 'game-won', drawMode };
+}
+
+/** Reports a solved Nonogram together with its board size (width = height). */
+export function nonogramPuzzleCompletedEvent(puzzleId: string, size: number): GameEvent {
+  return { gameId: 'nonogram', type: 'puzzle-completed', puzzleId, size };
+}
+
+export function towerDefenseGameWonEvent(): GameEvent {
+  return { gameId: 'tower-defense', type: 'game-won' };
+}
+
+/** Reports the metres travelled in a finished Endless Runner run. */
+export function endlessRunnerDistanceReachedEvent(distance: number): GameEvent {
+  return { gameId: 'endless-runner', type: 'distance-reached', distance };
+}

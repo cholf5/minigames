@@ -210,9 +210,41 @@ const GAME_ACHIEVEMENTS: readonly AchievementDefinition[] = [
     icon: 'neon',
     gameId: 'neon-dodge',
   },
+  {
+    id: 'klondike-win',
+    name: '纸牌大师',
+    description: '赢得任意一局纸牌接龙（抽 1 或抽 3 张均可）。',
+    group: 'game',
+    icon: 'klondike',
+    gameId: 'klondike',
+  },
+  {
+    id: 'nonogram-15x15',
+    name: '像素画师',
+    description: '完成任意一个 15×15 的数织谜题。',
+    group: 'game',
+    icon: 'nonogram',
+    gameId: 'nonogram',
+  },
+  {
+    id: 'tower-defense-victory',
+    name: '晶核守护者',
+    description: '在晶核守卫中通关全部波次并获胜。',
+    group: 'game',
+    icon: 'tower',
+    gameId: 'tower-defense',
+  },
+  {
+    id: 'endless-runner-300m',
+    name: '星尘飞人',
+    description: '在星尘快跑中单局跑出 300 米。',
+    group: 'game',
+    icon: 'runner',
+    gameId: 'endless-runner',
+  },
 ];
 
-/** All 21 achievements: 6 platform + 15 game milestones. */
+/** All 25 achievements: 6 platform + 19 game milestones. */
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   ...PLATFORM_ACHIEVEMENTS,
   ...GAME_ACHIEVEMENTS,
@@ -236,6 +268,11 @@ const isFiniteNumber = (value: unknown): value is number =>
 
 const isOneOf = (value: unknown, allowed: readonly string[]): value is string =>
   typeof value === 'string' && allowed.includes(value);
+
+/** Distance in metres that unlocks the Endless Runner milestone. */
+export const ENDLESS_RUNNER_DISTANCE_TARGET = 300;
+/** Minimum square size that unlocks the Nonogram milestone. */
+export const NONOGRAM_TILE_TARGET = 15;
 
 /**
  * Validates an unknown value and returns a clean `GameEvent`, or `null` when it is
@@ -330,6 +367,24 @@ export function normalizeGameEvent(raw: unknown): GameEvent | null {
       return type === 'wave-reached' && isFiniteNumber(raw.wave)
         ? { gameId, type, wave: raw.wave }
         : null;
+    case 'klondike':
+      return type === 'game-won' && (raw.drawMode === 1 || raw.drawMode === 3)
+        ? { gameId, type, drawMode: raw.drawMode }
+        : null;
+    case 'nonogram':
+      return type === 'puzzle-completed' &&
+        typeof raw.puzzleId === 'string' &&
+        raw.puzzleId.length > 0 &&
+        isFiniteNumber(raw.size) &&
+        raw.size > 0
+        ? { gameId, type, puzzleId: raw.puzzleId, size: raw.size }
+        : null;
+    case 'tower-defense':
+      return type === 'game-won' ? { gameId, type } : null;
+    case 'endless-runner':
+      return type === 'distance-reached' && isFiniteNumber(raw.distance) && raw.distance >= 0
+        ? { gameId, type, distance: raw.distance }
+        : null;
     default:
       return null;
   }
@@ -380,6 +435,18 @@ export function matchedAchievementIds(event: GameEvent): string[] {
         : [];
     case 'neon-dodge':
       return event.type === 'wave-reached' && event.wave >= 3 ? ['neon-dodge-wave-3'] : [];
+    case 'klondike':
+      return event.type === 'game-won' ? ['klondike-win'] : [];
+    case 'nonogram':
+      return event.type === 'puzzle-completed' && event.size >= NONOGRAM_TILE_TARGET
+        ? ['nonogram-15x15']
+        : [];
+    case 'tower-defense':
+      return event.type === 'game-won' ? ['tower-defense-victory'] : [];
+    case 'endless-runner':
+      return event.type === 'distance-reached' && event.distance >= ENDLESS_RUNNER_DISTANCE_TARGET
+        ? ['endless-runner-300m']
+        : [];
     default:
       return [];
   }

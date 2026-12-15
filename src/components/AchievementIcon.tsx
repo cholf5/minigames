@@ -232,6 +232,94 @@ function iconShape(icon: AchievementIconKey) {
           <path d="M3.4 20.1 2 21.5" strokeWidth="1.3" />
         </>
       );
+    case 'klondike':
+      return (
+        <>
+          <rect
+            x="4.5"
+            y="3.8"
+            width="10.5"
+            height="15.5"
+            rx="2.2"
+            transform="rotate(-7 9.75 11.55)"
+          />
+          <rect
+            x="9"
+            y="4.8"
+            width="10.5"
+            height="15.5"
+            rx="2.2"
+            transform="rotate(6 14.25 12.55)"
+          />
+          <path d="M14.4 8.9c1.4 1.7 2.6 2.7 2.6 3.9a2.3 2.3 0 0 1-4.1 1.4c.6.9 1 1.4 1.5 1.9h-2.1c.5-.5.9-1 1.5-1.9a2.3 2.3 0 0 1-4.1-1.4c0-1.2 1.2-2.2 2.6-3.9Z" />
+        </>
+      );
+    case 'nonogram':
+      return (
+        <>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="2.2" />
+          <path
+            d="M7.3 3.5v17M10.7 3.5v17M14.1 3.5v17M17.5 3.5v17M3.5 7.3h17M3.5 10.7h17M3.5 14.1h17M3.5 17.5h17"
+            strokeWidth="0.8"
+            opacity="0.35"
+          />
+          <rect
+            x="4.3"
+            y="4.3"
+            width="2.6"
+            height="2.6"
+            rx="0.5"
+            fill="currentColor"
+            stroke="none"
+          />
+          <rect
+            x="8.1"
+            y="11.1"
+            width="2.6"
+            height="2.6"
+            rx="0.5"
+            fill="currentColor"
+            stroke="none"
+          />
+          <rect
+            x="11.5"
+            y="7.7"
+            width="2.6"
+            height="2.6"
+            rx="0.5"
+            fill="currentColor"
+            stroke="none"
+          />
+          <rect
+            x="15"
+            y="14.4"
+            width="2.6"
+            height="2.6"
+            rx="0.5"
+            fill="currentColor"
+            stroke="none"
+          />
+          <rect x="8.1" y="18" width="2.6" height="1.9" rx="0.4" fillOpacity="0.6" stroke="none" />
+        </>
+      );
+    case 'tower':
+      return (
+        <>
+          <path d="M12 2.8 19.5 6v6.2c0 4.4-3.1 7.4-7.5 9-4.4-1.6-7.5-4.6-7.5-9V6L12 2.8Z" />
+          <path d="M12 7.1 14.5 12 12 16.9 9.5 12 12 7.1Z" fillOpacity="0.35" />
+          <path d="M12 7.1v9.8M9.5 12h5" strokeWidth="1.1" opacity="0.75" />
+        </>
+      );
+    case 'runner':
+      return (
+        <>
+          <circle cx="15.8" cy="5.4" r="2.1" />
+          <path d="m14.9 7.8-2.3 3.7 2.2 2.2-1.5 5.2" />
+          <path d="m12.6 11.5-2.8 2.4-3 1.2M12.6 11.5l3.2-1.4M13.2 13.9l3.6 1.6" />
+          <path d="M6.8 8.2h-3M6 12.2H3" strokeWidth="1.3" opacity="0.6" />
+          <path d="M4.2 5.2v2M3.2 6.2h2" strokeWidth="1.2" />
+        </>
+      );
     default:
       return null;
   }

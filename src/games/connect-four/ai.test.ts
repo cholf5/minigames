@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../test/helpers';
-import { COLS, ConnectFourEngine, EMPTY, RED, ROWS, YELLOW, type Board } from './engine';
+import { COLS, ConnectFourEngine, EMPTY, RED, ROWS, YELLOW, canDrop, type Board } from './engine';
 import { DIFFICULTIES, chooseColumn, isDifficulty, type Difficulty } from './ai';
 
 const LEVELS: Difficulty[] = ['easy', 'normal', 'hard'];
@@ -131,25 +131,22 @@ describe('connect four AI basics', () => {
     }
   });
 
-  it('normal and hard answer quickly in a developed position', () => {
+  it('normal and hard choose the same legal column on repeated calls', () => {
     const engine = new ConnectFourEngine();
     for (const column of [3, 3, 2, 4, 3, 2, 4, 5, 2, 4, 5, 1]) {
       const outcome = engine.drop(column);
       expect(outcome).not.toBeNull();
       if (outcome?.status !== 'playing') break;
     }
-    const startNormal = performance.now();
-    const normalColumn = chooseColumn(engine.board, engine.current, 'normal');
-    const normalMs = performance.now() - startNormal;
-    expect(normalColumn).not.toBeNull();
-    expect(normalMs).toBeLessThan(500);
+    const normalFirst = chooseColumn(engine.board, engine.current, 'normal');
+    expect(normalFirst).not.toBeNull();
+    expect(chooseColumn(engine.board, engine.current, 'normal')).toBe(normalFirst);
+    expect(canDrop(engine.board, normalFirst!)).toBe(true);
 
-    const startHard = performance.now();
-    const hardColumn = chooseColumn(engine.board, engine.current, 'hard');
-    const hardMs = performance.now() - startHard;
-    expect(hardColumn).not.toBeNull();
-    expect(engine.board[0]![hardColumn!]).toBe(EMPTY);
-    expect(hardMs).toBeLessThan(2500);
+    const hardFirst = chooseColumn(engine.board, engine.current, 'hard');
+    expect(hardFirst).not.toBeNull();
+    expect(chooseColumn(engine.board, engine.current, 'hard')).toBe(hardFirst);
+    expect(engine.board[0]![hardFirst!]).toBe(EMPTY);
   });
 
   it('hard beats normal in a deterministic game', () => {

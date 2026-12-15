@@ -30,14 +30,18 @@ const ICON_KEYS = new Set([
   'mole',
   'connect4',
   'neon',
+  'klondike',
+  'nonogram',
+  'tower',
+  'runner',
 ]);
 
 describe('achievement definitions', () => {
-  it('defines 21 achievements: 6 platform and 15 game milestones', () => {
-    expect(ACHIEVEMENTS).toHaveLength(21);
+  it('defines 25 achievements: 6 platform and 19 game milestones', () => {
+    expect(ACHIEVEMENTS).toHaveLength(25);
     expect(ACHIEVEMENTS.filter((item) => item.group === 'platform')).toHaveLength(6);
-    expect(ACHIEVEMENTS.filter((item) => item.group === 'game')).toHaveLength(15);
-    expect(ACHIEVEMENTS_BY_ID.size).toBe(21);
+    expect(ACHIEVEMENTS.filter((item) => item.group === 'game')).toHaveLength(19);
+    expect(ACHIEVEMENTS_BY_ID.size).toBe(25);
   });
 
   it('has unique stable ids and complete fields', () => {
@@ -63,14 +67,14 @@ describe('achievement definitions', () => {
     }
   });
 
-  it('covers the 15 milestone games exactly once with registered games', () => {
+  it('covers the 19 milestone games exactly once with registered games', () => {
     // Every milestone game must be registered and each game has at most one milestone.
     const gameIds = ACHIEVEMENTS.filter((item) => item.group === 'game').map(
       (item) => item.gameId ?? '',
     );
     const registeredIds = new Set(gameRegistry.getAll().map((game) => game.id));
-    expect(gameIds).toHaveLength(15);
-    expect(new Set(gameIds).size).toBe(15);
+    expect(gameIds).toHaveLength(19);
+    expect(new Set(gameIds).size).toBe(19);
     for (const id of gameIds) expect(registeredIds.has(id)).toBe(true);
   });
 
@@ -151,6 +155,26 @@ describe('achievement definitions', () => {
       type: 'wave-reached',
       wave: 3,
     });
+    expect(normalizeGameEvent({ gameId: 'klondike', type: 'game-won', drawMode: 3 })).toEqual({
+      gameId: 'klondike',
+      type: 'game-won',
+      drawMode: 3,
+    });
+    expect(
+      normalizeGameEvent({
+        gameId: 'nonogram',
+        type: 'puzzle-completed',
+        puzzleId: 'tree',
+        size: 15,
+      }),
+    ).toEqual({ gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'tree', size: 15 });
+    expect(normalizeGameEvent({ gameId: 'tower-defense', type: 'game-won' })).toEqual({
+      gameId: 'tower-defense',
+      type: 'game-won',
+    });
+    expect(
+      normalizeGameEvent({ gameId: 'endless-runner', type: 'distance-reached', distance: 312 }),
+    ).toEqual({ gameId: 'endless-runner', type: 'distance-reached', distance: 312 });
 
     const invalid: unknown[] = [
       null,
@@ -180,6 +204,16 @@ describe('achievement definitions', () => {
       { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'expert' },
       { gameId: 'neon-dodge', type: 'wave-reached' },
       { gameId: 'neon-dodge', type: 'stage-up', wave: 3 },
+      { gameId: 'klondike', type: 'game-won' },
+      { gameId: 'klondike', type: 'game-won', drawMode: 2 },
+      { gameId: 'klondike', type: 'game-won', drawMode: '3' },
+      { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: '', size: 15 },
+      { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'tree', size: 0 },
+      { gameId: 'nonogram', type: 'puzzle-completed', puzzleId: 'tree' },
+      { gameId: 'tower-defense', type: 'wave-reached', wave: 10 },
+      { gameId: 'endless-runner', type: 'distance-reached', distance: -1 },
+      { gameId: 'endless-runner', type: 'distance-reached', distance: Number.NaN },
+      { gameId: 'endless-runner', type: 'score', distance: 300 },
     ];
     for (const event of invalid) {
       expect(normalizeGameEvent(event)).toBeNull();

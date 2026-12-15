@@ -678,7 +678,7 @@ describe('klondike settings and stats', () => {
   });
 
   it('restarts with a fresh deal and keeps the configured draw mode', () => {
-    const engine = new KlondikeEngine({ drawMode: 3 });
+    const engine = new KlondikeEngine({ drawMode: 3, random: mulberry32(5) });
     engine.draw();
     expect(engine.moves).toBe(1);
     engine.restart(mulberry32(5));

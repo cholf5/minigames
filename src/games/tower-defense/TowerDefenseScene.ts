@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
-import { sound, type SoundCueId } from '../../core';
+import { achievements, sound, type SoundCueId } from '../../core';
 import { towerDefenseEventCues, type TowerDefenseCueEvent } from '../soundCues';
+import { towerDefenseGameWonEvent } from '../milestoneEvents';
 import {
   BOARD_HEIGHT,
   BOARD_WIDTH,
@@ -904,6 +905,7 @@ export class TowerDefenseScene extends Phaser.Scene {
   private finishRun(won: boolean): void {
     if (this.runRecorded) return;
     this.runRecorded = true;
+    if (won) achievements.reportGameEvent(towerDefenseGameWonEvent());
     this.recorded = recordResult(this.stats, {
       wave: this.engine.state.wave,
       score: this.engine.state.score,
