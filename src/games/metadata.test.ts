@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { CATEGORIES, getCategory, isCategoryId } from './categories';
+import { metadata as minesweeperMetadata } from './minesweeper/metadata';
+import { gameRegistry } from './registry';
+import { metadata as snakeMetadata } from './snake/metadata';
+import { metadata as tetrisMetadata } from './tetris/metadata';
+
+describe('built-in game metadata', () => {
+  const games = gameRegistry.getAll();
+
+  it('registers the three MVP games', () => {
+    expect(games.map((game) => game.id)).toEqual(['snake', 'minesweeper', 'tetris']);
+    expect(gameRegistry.has('snake')).toBe(true);
+    expect(gameRegistry.has('minesweeper')).toBe(true);
+    expect(gameRegistry.has('tetris')).toBe(true);
+  });
+
+  it('matches the metadata exported by each game entry', () => {
+    expect(gameRegistry.get('snake')).toBe(snakeMetadata);
+    expect(gameRegistry.get('minesweeper')).toBe(minesweeperMetadata);
+    expect(gameRegistry.get('tetris')).toBe(tetrisMetadata);
+  });
+
+  it('satisfies metadata rules', () => {
+    for (const game of games) {
+      expect(game.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(game.name.trim().length).toBeGreaterThan(0);
+      expect(game.description.trim().length).toBeGreaterThanOrEqual(10);
+      expect(typeof game.thumbnail).toBe('string');
+      expect(game.thumbnail.length).toBeGreaterThan(0);
+      expect(game.controls.length).toBeGreaterThan(0);
+      for (const control of game.controls) expect(control.trim().length).toBeGreaterThan(0);
+      expect(game.category.length).toBeGreaterThan(0);
+      expect(new Set(game.category).size).toBe(game.category.length);
+      for (const category of game.category) {
+        expect(isCategoryId(category)).toBe(true);
+      }
+    }
+  });
+
+  it('has at least one featured game', () => {
+    expect(games.some((game) => game.featured)).toBe(true);
+  });
+
+  it('defines the six initial categories with unique ids', () => {
+    expect(CATEGORIES.map((category) => category.id)).toEqual([
+      'arcade',
+      'puzzle',
+      'action',
+      'strategy',
+      'casual',
+      'classic',
+    ]);
+    expect(new Set(CATEGORIES.map((category) => category.id)).size).toBe(6);
+    expect(getCategory('puzzle')?.label).toBe('益智');
+    expect(getCategory('unknown')).toBeUndefined();
+  });
+});

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Minesweeper">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1226"/>
+      <stop offset="0.5" stop-color="#162046"/>
+      <stop offset="1" stop-color="#1d2a5c"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b77c9"/>
+      <stop offset="1" stop-color="#3a519a"/>
+    </linearGradient>
+    <linearGradient id="tileOpen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2850"/>
+      <stop offset="1" stop-color="#141e3d"/>
+    </linearGradient>
+    <radialGradient id="mine" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset="0.6" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="120" cy="60" r="150" fill="#6366f1" opacity="0.18"/>
+  <circle cx="560" cy="320" r="170" fill="#0ea5e9" opacity="0.14"/>
+
+  <!-- board -->
+  <g transform="translate(180 58) rotate(-3 140 120)">
+    <rect x="0" y="0" width="280" height="244" rx="18" fill="#0b1220" opacity="0.85"/>
+    <!-- row 1 -->
+    <g transform="translate(14 14)">
+      <!-- revealed blanks & numbers -->
+      <rect x="0" y="0" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <rect x="54" y="0" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="78" y="32" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#60a5fa" text-anchor="middle">1</text>
+      <rect x="108" y="0" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="132" y="32" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#4ade80" text-anchor="middle">2</text>
+      <rect x="162" y="0" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="186" y="32" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#60a5fa" text-anchor="middle">1</text>
+      <rect x="216" y="0" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <!-- row 2 -->
+      <rect x="0" y="54" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="24" y="86" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#4ade80" text-anchor="middle">2</text>
+      <rect x="54" y="54" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="108" y="54" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="162" y="54" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="186" y="86" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#c084fc" text-anchor="middle">3</text>
+      <rect x="216" y="54" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="240" y="86" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#4ade80" text-anchor="middle">2</text>
+      <!-- row 3 -->
+      <rect x="0" y="108" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="24" y="140" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#60a5fa" text-anchor="middle">1</text>
+      <rect x="54" y="108" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <!-- flag on tile -->
+      <g transform="translate(70 118)">
+        <path d="M8 28V4" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M9 5l18 6-18 7z" fill="#f43f5e" filter="url(#glow)"/>
+        <rect x="0" y="26" width="18" height="5" rx="2.5" fill="#e2e8f0"/>
+      </g>
+      <rect x="108" y="108" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="162" y="108" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="216" y="108" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <!-- row 4 -->
+      <rect x="0" y="162" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="54" y="162" width="48" height="48" rx="10" fill="url(#tile)"/>
+      <rect x="108" y="162" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <text x="132" y="194" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#fca5a5" text-anchor="middle">3</text>
+      <rect x="162" y="162" width="48" height="48" rx="10" fill="url(#tileOpen)"/>
+      <g transform="translate(186 186)">
+        <circle r="14" fill="url(#mine)"/>
+        <g stroke="#cbd5e1" stroke-width="3" stroke-linecap="round">
+          <path d="M-20 0h8M12 0h8M0-20v8M0 12v8"/>
+          <path d="M-14-14l6 6M8 8l6 6M14-14l-6 6M-8 8l-6 6"/>
+        </g>
+        <circle cx="-4" cy="-4" r="3.5" fill="#fff" opacity="0.7"/>
+      </g>
+      <rect x="216" y="162" width="48" height="48" rx="10" fill="url(#tile)"/>
+    </g>
+  </g>
+
+  <!-- title chip -->
+  <g font-family="system-ui, sans-serif" font-weight="700">
+    <rect x="40" y="34" width="196" height="44" rx="22" fill="#0b1220" fill-opacity="0.72" stroke="#60a5fa" stroke-opacity="0.35"/>
+    <text x="60" y="62" fill="#bfdbfe" font-size="16" letter-spacing="1.5">MINESWEEPER</text>
+  </g>
+</svg>

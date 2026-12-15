@@ -1,0 +1,23 @@
+import { GameRegistry } from '../core/GameRegistry';
+import { metadata as minesweeperMetadata } from './minesweeper/metadata';
+import { metadata as snakeMetadata } from './snake/metadata';
+import { metadata as tetrisMetadata } from './tetris/metadata';
+
+/**
+ * Built-in game catalogue.
+ * Adding a game = create src/games/<id>/ with metadata.ts + index.ts, then add one entry here.
+ */
+export const gameRegistry = new GameRegistry([
+  {
+    metadata: snakeMetadata,
+    load: () => import('./snake').then((module) => module.createGame),
+  },
+  {
+    metadata: minesweeperMetadata,
+    load: () => import('./minesweeper').then((module) => module.createGame),
+  },
+  {
+    metadata: tetrisMetadata,
+    load: () => import('./tetris').then((module) => module.createGame),
+  },
+]);

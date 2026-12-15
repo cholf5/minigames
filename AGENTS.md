@@ -1,0 +1,115 @@
+# AGENTS.md — Mini Games Collection
+
+Open-source HTML5 mini-game portal: React lobby + independently maintained games, fully static, deployed to GitHub Pages.
+
+## Communication
+
+- Reply to the user in Chinese (中文) unless they write in another language.
+- Be concise: no preamble, no postamble, no restating the question.
+- Prefer bullets and short sentences; explain reasoning only when non-obvious.
+
+## Build / run / test
+
+```bash
+pnpm install
+pnpm dev          # Vite dev server at http://localhost:5173/mini-games/
+pnpm test         # Vitest (unit tests, node environment)
+pnpm lint         # ESLint
+pnpm typecheck    # tsc --noEmit
+pnpm build        # tsc --noEmit && vite build -> dist/
+pnpm preview      # serve dist/ locally
+pnpm format       # Prettier write
+```
+
+pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package.json` allows it. Do not remove.
+
+## Solution shape
+
+- `src/main.tsx` — React entry, applies saved theme.
+- `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`), `layout/` (`AppLayout`, `NavBar`), `theme.ts`.
+- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `time.ts`.
+- `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
+- `src/pages/` — `LobbyPage` (search, category filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording), `NotFoundPage`.
+- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `icons`.
+- `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
+- `public/` — favicon and static assets. `.github/workflows/deploy.yml` — GitHub Pages pipeline.
+
+## Contracts
+
+```ts
+// src/core/GameModule.ts
+interface GameModule {
+  mount(container: HTMLElement): void | Promise<void>;
+  pause?(): void; // implement BOTH pause and resume to enable the toolbar pause button
+  resume?(): void;
+  unmount(): void | Promise<void>;
+}
+interface GameMetadata {
+  id: string;
+  name: string;
+  description: string;
+  category: string[];
+  thumbnail: string;
+  controls: string[];
+  featured?: boolean;
+}
+```
+
+- Each `src/games/<id>/` has `metadata.ts` (imports its own `cover.svg`), an entry `index.ts` exporting `metadata` and `createGame: GameFactory`, and the implementation (`Game.ts`/`*.tsx`/engine).
+- **Engine details stay inside the game folder.** The lobby imports only `metadata.ts` statically; `index.ts` is loaded via dynamic `import()` in `src/games/registry.ts`.
+- **Never hardcode categories in UI.** Read `CATEGORIES` / `getCategory` from `src/games/categories.ts`.
+
+## Lifecycle (owned by `GameManager`)
+
+1. `GamePage` effect calls `manager.start(id, hostEl)`; cleanup calls `manager.stop()`.
+2. `start` tears down any previous game, sets `loading`, dynamically loads, calls `mount`, sets `running`.
+3. `pause()`/`resume()` delegate to the module; the toolbar hides pause unless `canPause`.
+4. Exit flow: pause (if running and supported) → `unmount` → every listener, timer, RAF loop, Phaser game, React root and DOM node created by the module must be released. `unmount` must be safe to call once.
+5. Only one game may run at a time; `start`/`stop` use a token so stale async work is ignored.
+6. `GamePage` auto-pauses pausable games on `visibilitychange` (hidden). Game modules must still clamp frame deltas.
+7. Restart = unmount + fresh instance via `manager.restart()`.
+
+## Storage
+
+- Use `import { storage } from '../../core/Storage'`; `const store = storage.game('<gameId>')` → keys `mini-games:<gameId>:<key>` (e.g. `mini-games:snake:high-score`).
+- `store.get(key, fallback)`, `store.set(key, value)`, `store.remove(key)` are JSON-based and never throw (missing/corrupt/unavailable storage returns the fallback).
+- Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
+
+## Asset & input rules
+
+- **Assets live in the game folder** (SVG/CSS/Canvas preferred; Phaser vector drawing needs no files). `metadata.thumbnail` imports the game's `cover.svg`; missing/broken covers fall back to `src/assets/default-cover.svg`.
+- No remote services, CDNs or external fonts; everything must work offline after build.
+- Phaser games (`snake`) must pass `parent` inside the container, use `Phaser.Scale.RESIZE` + `ResizeObserver`, `audio: { noAudio: true }`, and call `game.destroy(true)` on unmount. Keyboard input is event-driven (not `JustDown` polling), and `addCapture` prevents page scroll.
+- Non-Phaser games (`minesweeper` React root, `tetris` Canvas 2D + pure engine) manage their own DOM inside `mount(container)`.
+- Touch: interactive/overlay controls use `.touch-controls` patterns gated by `@media (pointer: coarse)`; game root sets `touch-action: none` (or `manipulation`). Game keys call `preventDefault()`.
+- Phaser is lazy-loaded: the lobby bundle must never import `phaser`. Keep per-game pure logic in `engine.ts` (unit-testable, no DOM).
+
+## Code style
+
+- TypeScript strict; no `any`; use `import type` for types. Tailwind utilities + semantic CSS tokens; game surfaces may use fixed dark palettes.
+- React function components, hooks only; no external state library. Icons are inline SVG in `src/components/icons.tsx`.
+- Formatting via Prettier (`.prettierrc`), lint via ESLint flat config (`typescript-eslint`, `react-hooks`). Run `pnpm lint` and `pnpm typecheck` before finishing.
+- Unused variables/params fail `tsc`. Avoid leaving debug hooks (`window.__*`) in committed code.
+
+## Testing conventions
+
+- Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG).
+- Cover: registry, metadata validity, storage isolation/corruption, recent plays, GameManager lifecycle/errors/races/resource cleanup, and game rule engines (snake, minesweeper, tetris).
+- For UI/runtime changes, also run the app (`pnpm dev` or `pnpm preview`) and play each affected game; unit tests do not exercise Phaser/Canvas/React rendering.
+- `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` must pass before committing.
+
+## GitHub Pages deploy
+
+- `HashRouter` only (no server rewrites; refresh on `#/games/snake` must work).
+- `vite.config.ts` reads `base` from `BASE_PATH` env (default `/mini-games/`). CI sets `BASE_PATH: /${{ github.event.repository.name }}/`. Never hardcode the repo name in app code; import assets via ES imports so Vite rewrites URLs.
+- Workflow `.github/workflows/deploy.yml`: push to `main` or manual dispatch → install, test, build, upload artifact, deploy-pages. Repo Settings → Pages → Source must be "GitHub Actions".
+- A user site repo (`<user>.github.io`) needs `BASE_PATH: /`.
+
+## Adding a game (standard flow)
+
+1. Read this file and one existing game (`src/games/tetris/` for Canvas/engine+tests, `src/games/minesweeper/` for React, `src/games/snake/` for Phaser).
+2. Create `src/games/<id>/`: `metadata.ts` (+ `cover.svg`), `index.ts`, implementation and `engine.ts` if there is game logic. Keep all resources inside the folder.
+3. Register one entry in `src/games/registry.ts`; do not modify lobby/core logic or other games.
+4. Add engine tests in `src/games/<id>/engine.test.ts`; `src/games/metadata.test.ts` validates metadata automatically (update its expected id list).
+5. Run `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
+6. Start `pnpm dev`, open the game, verify play/restart/pause/exit/mobile controls, then switch to another game and back to confirm cleanup (no console errors, no leftover canvas/timers).

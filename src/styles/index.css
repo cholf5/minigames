@@ -1,0 +1,306 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-soft: var(--c-bg-soft);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-border: var(--c-border);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --font-sans:
+    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: #070a12;
+  --c-bg-soft: #0c1120;
+  --c-surface: #101728;
+  --c-surface-2: #162036;
+  --c-border: rgba(148, 163, 184, 0.16);
+  --c-fg: #f1f5f9;
+  --c-muted: #8fa0bd;
+  --c-accent: #8b5cf6;
+  --c-accent-2: #22d3ee;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --c-bg: #f3f5fb;
+  --c-bg-soft: #e9eef8;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1f4fb;
+  --c-border: rgba(15, 23, 42, 0.1);
+  --c-fg: #0f172a;
+  --c-muted: #5a6a84;
+  --c-accent: #7c3aed;
+  --c-accent-2: #0891b2;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--c-bg);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(139, 92, 246, 0.4);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ---------- Game page ---------- */
+.game-page:fullscreen {
+  width: 100vw;
+  height: 100dvh;
+}
+
+.game-host {
+  background: #070b14;
+}
+
+/* ---------- Shared touch controls visibility ---------- */
+.snake-dpad,
+.tetris-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .snake-dpad {
+    display: grid;
+  }
+
+  .tetris-touch {
+    display: grid;
+  }
+}
+
+/* ---------- Snake ---------- */
+.snake-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: radial-gradient(120% 90% at 50% 0%, #0d1a2b 0%, #070b14 70%);
+}
+
+.snake-phaser-host {
+  position: absolute;
+  inset: 0;
+}
+
+.snake-phaser-host canvas {
+  display: block;
+}
+
+.snake-dpad {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 5;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(3, 48px);
+  gap: 6px;
+  opacity: 0.92;
+}
+
+.snake-dpad-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.62);
+  color: #e2e8f0;
+  font-size: 16px;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.08s,
+    background-color 0.08s;
+}
+
+.snake-dpad-btn:active {
+  background: rgba(52, 211, 153, 0.35);
+  transform: scale(0.94);
+}
+
+.snake-dpad-up {
+  grid-area: 1 / 2;
+}
+
+.snake-dpad-left {
+  grid-area: 2 / 1;
+}
+
+.snake-dpad-right {
+  grid-area: 2 / 3;
+}
+
+.snake-dpad-down {
+  grid-area: 3 / 2;
+}
+
+/* ---------- Tetris ---------- */
+.tetris-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: radial-gradient(120% 100% at 50% 0%, #101a33 0%, #070b14 72%);
+}
+
+.tetris-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tetris-touch {
+  position: absolute;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 5;
+  width: min(360px, calc(100% - 16px));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.tetris-touch-btn {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 18px;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.08s,
+    background-color 0.08s;
+}
+
+.tetris-touch-btn:active {
+  background: rgba(139, 92, 246, 0.45);
+  transform: scale(0.95);
+}
+
+/* ---------- Minesweeper ---------- */
+.ms-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 0.08s,
+    transform 0.06s,
+    box-shadow 0.08s;
+}
+
+.ms-cell:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.ms-cell-hidden {
+  background: linear-gradient(180deg, #3d5287 0%, #2b3d6c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 0 #172548;
+  cursor: pointer;
+}
+
+.ms-cell-hidden:hover {
+  background: linear-gradient(180deg, #4a63a0 0%, #34497e 100%);
+}
+
+.ms-cell-hidden:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ms-cell-flagged {
+  background: linear-gradient(180deg, #3d5287 0%, #2b3d6c 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(251, 191, 36, 0.55),
+    0 2px 0 #172548;
+  cursor: pointer;
+}
+
+.ms-cell-revealed,
+.ms-cell-mine,
+.ms-cell-exploded,
+.ms-cell-wrong {
+  background: #121c31;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.ms-cell-revealed {
+  cursor: default;
+}
+
+.ms-cell-mine {
+  background: #1e1b3a;
+}
+
+.ms-cell-exploded {
+  background: #dc2626;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.ms-cell-wrong {
+  background: #3b1d2b;
+  box-shadow: inset 0 0 0 1.5px rgba(248, 113, 113, 0.6);
+}
+
+/* ---------- Scrollbars (subtle) ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}

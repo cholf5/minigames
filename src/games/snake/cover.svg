@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Snake">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a17"/>
+      <stop offset="0.55" stop-color="#0b2b25"/>
+      <stop offset="1" stop-color="#123d2f"/>
+    </linearGradient>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bef264"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="apple" cx="0.35" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="0.45" stop-color="#f43f5e"/>
+      <stop offset="1" stop-color="#be123c"/>
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <circle cx="520" cy="70" r="130" fill="#34d399" opacity="0.12"/>
+  <circle cx="90" cy="300" r="120" fill="#a3e635" opacity="0.09"/>
+
+  <!-- snake body path -->
+  <g filter="url(#glow)" fill="url(#snake)">
+    <rect x="92" y="236" width="66" height="54" rx="20" opacity="0.55"/>
+    <rect x="142" y="236" width="66" height="54" rx="20" opacity="0.65"/>
+    <rect x="192" y="236" width="66" height="54" rx="20" opacity="0.75"/>
+    <rect x="242" y="236" width="66" height="54" rx="20" opacity="0.85"/>
+    <rect x="268" y="196" width="54" height="66" rx="20" opacity="0.9"/>
+    <rect x="268" y="150" width="54" height="66" rx="20" opacity="0.94"/>
+    <rect x="300" y="120" width="66" height="54" rx="20" opacity="0.97"/>
+    <rect x="350" y="120" width="66" height="54" rx="20"/>
+  </g>
+  <!-- head -->
+  <rect x="402" y="114" width="80" height="66" rx="26" fill="#d9f99d"/>
+  <circle cx="446" cy="136" r="11" fill="#ffffff"/>
+  <circle cx="474" cy="136" r="11" fill="#ffffff"/>
+  <circle cx="449" cy="138" r="5.5" fill="#052e16"/>
+  <circle cx="477" cy="138" r="5.5" fill="#052e16"/>
+  <path d="M482 162 q10 6 4 16 q-8 -2 -10 -10z" fill="#f43f5e"/>
+
+  <!-- apple -->
+  <g filter="url(#glow)">
+    <circle cx="170" cy="130" r="40" fill="#fb7185" opacity="0.22"/>
+    <circle cx="170" cy="130" r="28" fill="url(#apple)"/>
+  </g>
+  <path d="M170 104 q4 -16 20 -18 q-2 16 -16 20z" fill="#34d399"/>
+  <ellipse cx="160" cy="120" rx="7" ry="4" fill="#ffffff" opacity="0.65" transform="rotate(-30 160 120)"/>
+
+  <!-- subtle score chip -->
+  <g font-family="system-ui, sans-serif" font-weight="700">
+    <rect x="40" y="34" width="150" height="44" rx="22" fill="#0b1220" fill-opacity="0.72" stroke="#34d399" stroke-opacity="0.35"/>
+    <text x="62" y="62" fill="#a7f3d0" font-size="17" letter-spacing="1">SCORE</text>
+    <text x="142" y="62" fill="#ffffff" font-size="19">1280</text>
+  </g>
+</svg>

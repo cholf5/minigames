@@ -1,0 +1,79 @@
+# Mini Games Collection
+
+开源 HTML5 小游戏合集：一个统一的小游戏门户，所有游戏均可直接在浏览器运行，纯静态部署到 GitHub Pages。
+
+## 特性
+
+- **游戏大厅**：推荐游戏、全部游戏、分类筛选、实时搜索（名称/描述，不区分大小写）、最近游玩。
+- **统一游戏运行时**：每款游戏实现 `GameModule` 生命周期接口，由 `GameManager` 负责加载、挂载、暂停/继续、重新开始、退出与资源清理；同一时间只运行一款游戏。
+- **按需加载**：游戏代码通过动态 `import()` 懒加载；首页不会下载 Phaser 等游戏运行时。
+- **本地数据**：最高分、设置、最近游玩保存在 `localStorage`，按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
+- **响应式与主题**：支持桌面端、手机竖屏/横屏，深色与浅色主题，游戏页面支持全屏。
+- **MVP 游戏**：
+  - **Snake**（Phaser 3）：键盘 / 滑动 / 虚拟方向键，速度随长度提升，最高分保存。
+  - **Minesweeper**（React）：初级 / 中级 / 高级，首次点击安全、洪水展开、插旗、数字和弦、最佳用时。
+  - **Tetris**（Canvas 2D）：7-bag 随机、SRS 旋转与踢墙、幽灵落点、下一个预览、锁定延迟、等级加速、触屏按钮。
+
+## 技术栈
+
+TypeScript · React 19 · Vite 7 · Phaser 3 · Tailwind CSS 4 · React Router 7（HashRouter） · pnpm · Vitest · ESLint · Prettier
+
+## 快速开始
+
+需要 Node.js 20+ 与 pnpm 10+。
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:5173/mini-games/
+```
+
+其他脚本：
+
+```bash
+pnpm test       # Vitest 单元测试
+pnpm typecheck  # TypeScript 严格检查
+pnpm lint       # ESLint
+pnpm build      # 类型检查 + 生产构建（输出 dist/）
+pnpm preview    # 本地预览生产构建
+pnpm format     # Prettier 格式化
+```
+
+## 目录结构
+
+```text
+src/
+├── app/          # 入口、路由、布局、主题
+├── components/   # 大厅与游戏页公共组件
+├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays
+├── games/
+│   ├── snake/        # Phaser 3 实现
+│   ├── minesweeper/  # React 实现
+│   ├── tetris/       # Canvas 2D + 纯规则引擎
+│   ├── categories.ts # 分类元数据
+│   └── registry.ts   # 游戏注册表
+├── pages/        # LobbyPage / GamePage / NotFoundPage
+└── styles/       # Tailwind 主题变量与游戏样式
+```
+
+## 新增游戏
+
+1. 在 `src/games/<id>/` 创建目录：`metadata.ts`、`cover.svg`、`index.ts`（导出 `metadata` 与 `createGame`）以及游戏实现与规则引擎。
+2. 在 `src/games/registry.ts` 增加一条注册记录。
+3. 补充规则测试，运行 `pnpm test && pnpm lint && pnpm typecheck && pnpm build`。
+4. 启动 `pnpm dev` 实际游玩验证，并检查切换游戏后无残留资源。
+
+详细规范见 [AGENTS.md](./AGENTS.md)。
+
+## 部署到 GitHub Pages
+
+1. 将仓库推送到 GitHub 的 `main` 分支。
+2. 在仓库 **Settings → Pages** 中将 Source 设为 **GitHub Actions**。
+3. `.github/workflows/deploy.yml` 会在推送或手动触发时执行 lint、测试、构建并发布 `dist/`。
+
+构建使用相对仓库名的 `BASE_PATH`（默认 `/mini-games/`）。若仓库是 `<user>.github.io` 用户站点，请在 workflow 的 Build 步骤中将 `BASE_PATH` 改为 `/`。
+
+路由使用 `HashRouter`（`/#/`、`/#/games/snake`），刷新任意页面都不会 404。
+
+## 许可
+
+[MIT](./LICENSE)
