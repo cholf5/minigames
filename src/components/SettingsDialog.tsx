@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import packageJson from '../../package.json';
 import { useTheme, type ThemePreference } from '../app/theme';
 import { achievements } from '../core/Achievements';
 import { favorites } from '../core/Favorites';
 import { recentPlays } from '../core/RecentPlays';
+import { settings } from '../core/Settings';
+import { sound } from '../core/Sound';
 import { storage } from '../core/Storage';
 import {
   IconAlert,
@@ -13,6 +15,8 @@ import {
   IconSettings,
   IconSun,
   IconTrash,
+  IconVolume,
+  IconVolumeOff,
   IconX,
 } from './icons';
 
@@ -42,6 +46,9 @@ function SectionTitle({ id, children }: { id: string; children: string }) {
 
 export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) {
   const { preference, theme, setPreference, resetTheme } = useTheme();
+  const appSettings = useSyncExternalStore(settings.subscribe, settings.getSnapshot);
+  const soundEnabled = appSettings.soundEnabled;
+  const volumePercent = Math.round(Math.min(1, Math.max(0, appSettings.volume)) * 100);
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [clearMessage, setClearMessage] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -72,6 +79,7 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
     favorites.clear();
     recentPlays.clear();
     achievements.reset();
+    settings.reset();
     resetTheme();
     setConfirmingClear(false);
     setClearMessage(
@@ -80,6 +88,17 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
         : '已清除本地数据，设置已恢复默认。',
     );
     onDataCleared?.();
+  };
+
+  const handleToggleSound = () => {
+    const next = settings.setSoundEnabled(!soundEnabled);
+    if (next.soundEnabled) sound.play('select');
+  };
+
+  const handleVolumeChange = (percent: number) => {
+    if (!Number.isFinite(percent)) return;
+    const next = settings.setVolume(percent / 100);
+    if (next.soundEnabled && next.volume > 0) sound.play('select');
   };
 
   const themeHint =
@@ -152,6 +171,87 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
               <p className="mt-2 text-xs text-muted" role="status">
                 {themeHint ?? `当前主题：${theme === 'dark' ? '深色' : '浅色'}`}
               </p>
+            </div>
+          </section>
+
+          {/* Sound */}
+          <section aria-labelledby="settings-sound-title">
+            <SectionTitle id="settings-sound-title">音效</SectionTitle>
+            <div className="mt-3 space-y-4 rounded-xl border border-border bg-surface/60 p-3.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors ${
+                      soundEnabled ? 'bg-accent/15 text-accent' : 'bg-surface-2 text-muted'
+                    }`}
+                  >
+                    {soundEnabled ? (
+                      <IconVolume className="h-4 w-4" />
+                    ) : (
+                      <IconVolumeOff className="h-4 w-4" />
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <p id="settings-sound-toggle-label" className="text-sm font-medium text-fg">
+                      游戏音效
+                    </p>
+                    <p id="settings-sound-toggle-hint" className="text-xs text-muted">
+                      游戏与界面提示音
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={soundEnabled}
+                  aria-labelledby="settings-sound-toggle-label"
+                  aria-describedby="settings-sound-toggle-hint"
+                  onClick={handleToggleSound}
+                  className={`inline-flex h-7 w-12 shrink-0 items-center rounded-full border p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-soft ${
+                    soundEnabled ? 'border-accent bg-accent' : 'border-border bg-surface-2'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`block h-5 w-5 rounded-full shadow-sm transition-transform ${
+                      soundEnabled ? 'translate-x-5 bg-white' : 'translate-x-0 bg-muted'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className={soundEnabled ? '' : 'opacity-60'}>
+                <div className="flex items-center justify-between gap-3">
+                  <label
+                    htmlFor="settings-volume"
+                    className={`text-sm font-medium ${soundEnabled ? 'text-fg' : 'text-muted'}`}
+                  >
+                    音量
+                  </label>
+                  <span className="text-xs font-medium tabular-nums text-muted" aria-hidden="true">
+                    {volumePercent}%
+                  </span>
+                </div>
+                <input
+                  id="settings-volume"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={volumePercent}
+                  disabled={!soundEnabled}
+                  aria-label="音量"
+                  aria-valuetext={`${volumePercent}%`}
+                  onChange={(event) => handleVolumeChange(Number(event.target.value))}
+                  className="mt-2 h-6 w-full cursor-pointer accent-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-soft disabled:cursor-not-allowed"
+                />
+                <p className="mt-1 text-xs text-muted" role="status">
+                  {soundEnabled
+                    ? '拖动滑条可试听当前音量。'
+                    : '音效已关闭，开启后可调节音量并试听。'}
+                </p>
+              </div>
             </div>
           </section>
 

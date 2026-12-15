@@ -27,7 +27,7 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 
 - `src/main.tsx` — React entry, applies saved theme.
 - `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`, `#/achievements`), `layout/` (`AppLayout`, `NavBar`), `theme.tsx` (ThemeProvider: system/light/dark), `useFavorites.ts`.
-- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `Achievements.ts` + `achievements/` (definitions, event types), `time.ts`.
+- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `Sound.ts` + `sound/cues.ts` (procedural Web Audio sound engine and cue catalogue), `Achievements.ts` + `achievements/` (definitions, event types), `time.ts`.
 - `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
 - `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording + `achievements.recordPlay`), `AchievementsPage`, `NotFoundPage`.
 - `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
@@ -72,7 +72,8 @@ interface GameMetadata {
 ## Storage
 
 - Use `import { storage } from '../../core/Storage'`; `const store = storage.game('<gameId>')` → keys `mini-games:<gameId>:<key>` (e.g. `mini-games:snake:high-score`).
-- Platform keys: `mini-games:recent-plays`, `mini-games:favorites`, `mini-games:settings` (`{ theme: 'system' | 'light' | 'dark' }`; legacy `mini-games:theme` is migrated when settings is absent), `mini-games:achievements` (`{ unlocked: Record<id, timestamp>, stats: { totalPlays, playedGameIds } }`).
+- Platform keys: `mini-games:recent-plays`, `mini-games:favorites`, `mini-games:settings` (`{ theme: 'system' | 'light' | 'dark'; soundEnabled: boolean; volume: number }`, volume clamped 0–1 with defaults `soundEnabled: true`, `volume: 0.7`; partial/legacy `{ theme }` data is backfilled with defaults; legacy `mini-games:theme` is migrated when settings is absent), `mini-games:achievements` (`{ unlocked: Record<id, timestamp>, stats: { totalPlays, playedGameIds } }`).
+- `SettingsStore` exposes `get()`, `getSnapshot()` and `subscribe(listener)` (stable method references, snapshot reference changes only when settings change; `reset()` restores defaults and notifies) — use with `useSyncExternalStore` for settings UI.
 - `store.get(key, fallback)`, `store.set(key, value)`, `store.remove(key)` are JSON-based and never throw (missing/corrupt/unavailable storage returns the fallback).
 - `storage.clearAll()` removes every key with the `mini-games:` prefix (settings center reset); it never touches other apps' keys.
 - Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
@@ -80,10 +81,19 @@ interface GameMetadata {
 - Games report milestones with `import { achievements } from '../../core'; achievements.reportGameEvent(event)` using the typed `GameEvent` union in `src/core/achievements/types.ts` (validated at runtime; unknown/malformed events are ignored). Thresholds and matching live in `src/core/achievements/definitions.ts`; adding an achievement = add a definition + icon key in `AchievementIcon.tsx` + matcher, with tests.
 - Milestone trigger mapping lives in pure `src/games/milestoneEvents.ts` (wired in each game's UI/Game layer, not inside pure `engine.ts` modules) and is unit-tested in `src/games/milestoneEvents.test.ts`.
 
+## Sound (global SFX)
+
+- Core: `src/core/Sound.ts` (`SoundEngine`, singleton `sound`) + `src/core/sound/cues.ts` (`SOUND_CUES`, `SOUND_CUE_IDS`, `isSoundCueId`, `cueDuration`; 16 original cues: `click`, `select`, `move`, `tick`, `score`, `hit`, `bounce`, `flip`, `match`, `error`, `clear`, `powerup`, `shoot`, `wave`, `win`, `lose`). Everything is synthesized live with the Web Audio API (oscillators, gain envelopes, filtered deterministic noise) — never add audio files, fonts, CDNs or audio dependencies.
+- Games must only call `import { sound } from '../../core'; sound.play('<cueId>')` from UI/game layers (not pure `engine.ts` modules). **Do not create your own `AudioContext`**, load audio files, or read `mini-games:settings` for sound. `play()` is a safe no-op in Node/unsupported environments and when muted.
+- The engine lazily creates one shared `AudioContext` on the first user gesture (`AppLayout` listens once for `pointerdown`/`keydown` and calls `sound.unlock()`); `play()` also resumes it. Respect autoplay policy: never construct `AudioContext` at module load.
+- Live settings: `soundEnabled: false` silences output and stops scheduling (master gain ramps to 0); `volume` (0–1) maps linearly to the master `GainNode`. Settings changes apply immediately via subscription.
+- Built-in safeguards: same-cue throttle `SOUND_THROTTLE_MS` (40 ms, configurable), concurrent voice cap `MAX_SOUND_VOICES` (12), and permanent safe degradation if `AudioContext` creation fails/throws (no retries).
+- Adding a cue = add a typed layer recipe in `src/core/sound/cues.ts` (keep durations short, gains restrained) + extend `SoundCueId`; keep cue bounds tests in `src/core/Sound.test.ts` passing. Settings UI lives in `SettingsDialog` under 音效 (accessible `role="switch"`, range slider disabled when muted, preview uses the `select` cue); clearing data calls `settings.reset()`.
+
 ## Asset & input rules
 
 - **Assets live in the game folder** (SVG/CSS/Canvas preferred; Phaser vector drawing needs no files). `metadata.thumbnail` imports the game's `cover.svg`; missing/broken covers fall back to `src/assets/default-cover.svg`.
-- No remote services, CDNs or external fonts; everything must work offline after build.
+- No remote services, CDNs or external fonts — and no external audio files: sound effects come from the shared procedural `sound` module. Everything must work offline after build.
 - Phaser games (`snake`) must pass `parent` inside the container, use `Phaser.Scale.RESIZE` + `ResizeObserver`, `audio: { noAudio: true }`, and call `game.destroy(true)` on unmount. Keyboard input is event-driven (not `JustDown` polling), and `addCapture` prevents page scroll.
 - Non-Phaser games (`minesweeper` React root, `tetris` Canvas 2D + pure engine) manage their own DOM inside `mount(container)`.
 - Touch: interactive/overlay controls use `.touch-controls` patterns gated by `@media (pointer: coarse)`; game root sets `touch-action: none` (or `manipulation`). Game keys call `preventDefault()`.

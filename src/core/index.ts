@@ -11,13 +11,38 @@ export {
   SETTINGS_KEY,
   LEGACY_THEME_KEY,
   THEME_PREFERENCES,
+  MIN_VOLUME,
+  MAX_VOLUME,
   isThemePreference,
+  clampVolume,
   sanitizeSettings,
   resolveTheme,
   type AppSettings,
   type ThemePreference,
   type ResolvedTheme,
 } from './Settings';
+export {
+  SoundEngine,
+  sound,
+  effectiveGain,
+  SOUND_THROTTLE_MS,
+  MAX_SOUND_VOICES,
+  type SoundOptions,
+  type SoundSettingsSource,
+} from './Sound';
+export {
+  SOUND_CUES,
+  SOUND_CUE_IDS,
+  isSoundCueId,
+  cueDuration,
+  type SoundCueDefinition,
+  type SoundCueId,
+  type CueLayer,
+  type ToneLayer,
+  type NoiseLayer,
+  type ToneWave,
+  type NoiseFilter,
+} from './sound/cues';
 export {
   Achievements,
   achievements,
