@@ -18,3 +18,32 @@ export {
   type ThemePreference,
   type ResolvedTheme,
 } from './Settings';
+export {
+  Achievements,
+  achievements,
+  ACHIEVEMENTS_KEY,
+  sanitizeAchievements,
+  type AchievementsOptions,
+  type FavoritesSource,
+} from './Achievements';
+export {
+  ACHIEVEMENTS,
+  ACHIEVEMENTS_BY_ID,
+  ACHIEVEMENT_IDS,
+  computeProgress,
+  matchedAchievementIds,
+  normalizeGameEvent,
+} from './achievements/definitions';
+export type {
+  AchievementDefinition,
+  AchievementGroup,
+  AchievementIconKey,
+  AchievementNotification,
+  AchievementProgress,
+  AchievementProgressContext,
+  AchievementsSnapshot,
+  CatalogGame,
+  Difficulty3,
+  GameEvent,
+  StoredAchievements,
+} from './achievements/types';

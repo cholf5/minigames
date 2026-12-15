@@ -1,0 +1,323 @@
+import type {
+  AchievementDefinition,
+  AchievementProgress,
+  AchievementProgressContext,
+  Difficulty3,
+  GameEvent,
+} from './types';
+
+const clampProgress = (current: number, target: number): AchievementProgress => ({
+  current: Math.max(0, Math.min(current, target)),
+  target,
+});
+
+function playedKnownGames(context: AchievementProgressContext): string[] {
+  const known = new Set(context.gameIds);
+  return [...new Set(context.playedGameIds)].filter((id) => known.has(id));
+}
+
+function favoriteKnownGames(context: AchievementProgressContext): string[] {
+  const known = new Set(context.gameIds);
+  return [...new Set(context.favoriteGameIds)].filter((id) => known.has(id));
+}
+
+function coveredCategories(context: AchievementProgressContext): number {
+  const allowed = new Set(context.categoryIds);
+  const covered = new Set<string>();
+  for (const gameId of playedKnownGames(context)) {
+    for (const category of context.gameCategories[gameId] ?? []) {
+      if (allowed.has(category)) covered.add(category);
+    }
+  }
+  return covered.size;
+}
+
+const PLATFORM_ACHIEVEMENTS: readonly AchievementDefinition[] = [
+  {
+    id: 'platform-first-launch',
+    name: '初来乍到',
+    description: '首次启动任意一款游戏。',
+    group: 'platform',
+    icon: 'spark',
+    target: 1,
+    measure: (context) => clampProgress(Math.min(context.totalPlays, 1), 1),
+  },
+  {
+    id: 'platform-favorites-3',
+    name: '小有收藏',
+    description: '收藏 3 款不同的游戏。',
+    group: 'platform',
+    icon: 'heart',
+    target: 3,
+    measure: (context) => clampProgress(favoriteKnownGames(context).length, 3),
+  },
+  {
+    id: 'platform-games-5',
+    name: '博览群书',
+    description: '玩过 5 款不同的游戏。',
+    group: 'platform',
+    icon: 'books',
+    target: 5,
+    measure: (context) => clampProgress(playedKnownGames(context).length, 5),
+  },
+  {
+    id: 'platform-all-games',
+    name: '全能选手',
+    description: '玩遍当前已上线的全部游戏。',
+    group: 'platform',
+    icon: 'crown',
+    measure: (context) =>
+      clampProgress(playedKnownGames(context).length, Math.max(1, context.gameIds.length)),
+  },
+  {
+    id: 'platform-all-categories',
+    name: '六边形玩家',
+    description: '玩过的游戏覆盖全部游戏分类。',
+    group: 'platform',
+    icon: 'hexagon',
+    measure: (context) =>
+      clampProgress(coveredCategories(context), Math.max(1, context.categoryIds.length)),
+  },
+  {
+    id: 'platform-plays-20',
+    name: '常客',
+    description: '累计游玩 20 次（每次进入游戏运行计 1 次）。',
+    group: 'platform',
+    icon: 'calendar',
+    target: 20,
+    measure: (context) => clampProgress(context.totalPlays, 20),
+  },
+];
+
+const GAME_ACHIEVEMENTS: readonly AchievementDefinition[] = [
+  {
+    id: 'snake-score-30',
+    name: '蛇行千里',
+    description: '在 Snake 中得分达到 30。',
+    group: 'game',
+    icon: 'snake',
+    gameId: 'snake',
+  },
+  {
+    id: 'minesweeper-expert',
+    name: '排雷专家',
+    description: '完成扫雷高级难度。',
+    group: 'game',
+    icon: 'mine',
+    gameId: 'minesweeper',
+  },
+  {
+    id: 'tetris-four-lines',
+    name: '四行齐消',
+    description: '在俄罗斯方块中一次消除 4 行。',
+    group: 'game',
+    icon: 'blocks',
+    gameId: 'tetris',
+  },
+  {
+    id: '2048-tile-2048',
+    name: '2048 达人',
+    description: '在 2048 中合成 2048。',
+    group: 'game',
+    icon: 'tile2048',
+    gameId: '2048',
+  },
+  {
+    id: 'brick-breaker-clear',
+    name: '破砖大师',
+    description: '在砖块爆破中通关全部关卡。',
+    group: 'game',
+    icon: 'brick',
+    gameId: 'brick-breaker',
+  },
+  {
+    id: 'gomoku-hard-ai',
+    name: '棋高一着',
+    description: '在五子棋中击败困难 AI。',
+    group: 'game',
+    icon: 'gomoku',
+    gameId: 'gomoku',
+  },
+  {
+    id: 'memory-match-hard',
+    name: '记忆超人',
+    description: '完成记忆翻牌困难难度。',
+    group: 'game',
+    icon: 'cards',
+    gameId: 'memory-match',
+  },
+  {
+    id: 'sudoku-expert',
+    name: '数独大师',
+    description: '完成数独专家难度。',
+    group: 'game',
+    icon: 'sudoku',
+    gameId: 'sudoku',
+  },
+  {
+    id: 'table-tennis-hard-win',
+    name: '乒乓王者',
+    description: '在乒乓球困难难度中获胜。',
+    group: 'game',
+    icon: 'paddle',
+    gameId: 'table-tennis',
+  },
+  {
+    id: 'space-shooter-wave-5',
+    name: '星际守卫',
+    description: '在星际防线中到达第 5 波。',
+    group: 'game',
+    icon: 'rocket',
+    gameId: 'space-shooter',
+  },
+  {
+    id: 'link-match-hard',
+    name: '眼疾手快',
+    description: '完成连连看困难难度。',
+    group: 'game',
+    icon: 'link',
+    gameId: 'link-match',
+  },
+];
+
+/** All 19 achievements: 6 platform + 11 game milestones. */
+export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
+  ...PLATFORM_ACHIEVEMENTS,
+  ...GAME_ACHIEVEMENTS,
+];
+
+export const ACHIEVEMENTS_BY_ID: ReadonlyMap<string, AchievementDefinition> = new Map(
+  ACHIEVEMENTS.map((achievement) => [achievement.id, achievement]),
+);
+
+export const ACHIEVEMENT_IDS: ReadonlySet<string> = new Set(ACHIEVEMENTS.map((item) => item.id));
+
+const DIFFICULTY_3: readonly string[] = ['easy', 'normal', 'hard'] satisfies Difficulty3[];
+const MINESWEEPER_DIFFICULTIES: readonly string[] = ['beginner', 'intermediate', 'expert'];
+const SUDOKU_DIFFICULTIES: readonly string[] = ['easy', 'normal', 'hard', 'expert'];
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+const isOneOf = (value: unknown, allowed: readonly string[]): value is string =>
+  typeof value === 'string' && allowed.includes(value);
+
+/**
+ * Validates an unknown value and returns a clean `GameEvent`, or `null` when it is
+ * unknown or malformed. Extra fields are dropped.
+ */
+export function normalizeGameEvent(raw: unknown): GameEvent | null {
+  if (!isRecord(raw)) return null;
+  const { gameId, type } = raw;
+  if (typeof gameId !== 'string' || typeof type !== 'string') return null;
+
+  switch (gameId) {
+    case 'snake':
+      return type === 'score' && isFiniteNumber(raw.score)
+        ? { gameId, type, score: raw.score }
+        : null;
+    case 'minesweeper':
+      return type === 'game-won' && isOneOf(raw.difficulty, MINESWEEPER_DIFFICULTIES)
+        ? {
+            gameId,
+            type,
+            difficulty: raw.difficulty as 'beginner' | 'intermediate' | 'expert',
+          }
+        : null;
+    case 'tetris':
+      return type === 'lines-cleared' && isFiniteNumber(raw.count)
+        ? { gameId, type, count: raw.count }
+        : null;
+    case '2048':
+      return type === 'tile-reached' && isFiniteNumber(raw.value)
+        ? { gameId, type, value: raw.value }
+        : null;
+    case 'brick-breaker':
+      return type === 'game-won' ? { gameId, type } : null;
+    case 'gomoku': {
+      if (type !== 'match-won') return null;
+      if (raw.opponent !== 'ai' && raw.opponent !== 'pvp') return null;
+      if (raw.difficulty === undefined) return { gameId, type, opponent: raw.opponent };
+      if (!isOneOf(raw.difficulty, DIFFICULTY_3)) return null;
+      return {
+        gameId,
+        type,
+        opponent: raw.opponent,
+        difficulty: raw.difficulty as Difficulty3,
+      };
+    }
+    case 'memory-match':
+    case 'link-match':
+      return type === 'completed' && isOneOf(raw.difficulty, DIFFICULTY_3)
+        ? { gameId, type, difficulty: raw.difficulty as Difficulty3 }
+        : null;
+    case 'sudoku':
+      return type === 'completed' && isOneOf(raw.difficulty, SUDOKU_DIFFICULTIES)
+        ? { gameId, type, difficulty: raw.difficulty as Difficulty3 | 'expert' }
+        : null;
+    case 'table-tennis':
+      return type === 'match-won' && isOneOf(raw.difficulty, DIFFICULTY_3)
+        ? { gameId, type, difficulty: raw.difficulty as Difficulty3 }
+        : null;
+    case 'space-shooter':
+      return type === 'wave-reached' && isFiniteNumber(raw.wave)
+        ? { gameId, type, wave: raw.wave }
+        : null;
+    default:
+      return null;
+  }
+}
+
+/** Returns the definition ids whose milestone `event` satisfies. */
+export function matchedAchievementIds(event: GameEvent): string[] {
+  switch (event.gameId) {
+    case 'snake':
+      return event.type === 'score' && event.score >= 30 ? ['snake-score-30'] : [];
+    case 'minesweeper':
+      return event.type === 'game-won' && event.difficulty === 'expert'
+        ? ['minesweeper-expert']
+        : [];
+    case 'tetris':
+      return event.type === 'lines-cleared' && event.count >= 4 ? ['tetris-four-lines'] : [];
+    case '2048':
+      return event.type === 'tile-reached' && event.value >= 2048 ? ['2048-tile-2048'] : [];
+    case 'brick-breaker':
+      return event.type === 'game-won' ? ['brick-breaker-clear'] : [];
+    case 'gomoku':
+      return event.type === 'match-won' && event.opponent === 'ai' && event.difficulty === 'hard'
+        ? ['gomoku-hard-ai']
+        : [];
+    case 'memory-match':
+      return event.type === 'completed' && event.difficulty === 'hard' ? ['memory-match-hard'] : [];
+    case 'sudoku':
+      return event.type === 'completed' && event.difficulty === 'expert' ? ['sudoku-expert'] : [];
+    case 'table-tennis':
+      return event.type === 'match-won' && event.difficulty === 'hard'
+        ? ['table-tennis-hard-win']
+        : [];
+    case 'space-shooter':
+      return event.type === 'wave-reached' && event.wave >= 5 ? ['space-shooter-wave-5'] : [];
+    case 'link-match':
+      return event.type === 'completed' && event.difficulty === 'hard' ? ['link-match-hard'] : [];
+    default:
+      return [];
+  }
+}
+
+/** Evaluates countable progress for every achievement against the current context. */
+export function computeProgress(
+  context: AchievementProgressContext,
+): Record<string, AchievementProgress> {
+  const result: Record<string, AchievementProgress> = {};
+  for (const achievement of ACHIEVEMENTS) {
+    if (achievement.group === 'platform' && achievement.measure) {
+      result[achievement.id] = achievement.measure(context);
+    } else {
+      result[achievement.id] = { current: 0, target: 1 };
+    }
+  }
+  return result;
+}

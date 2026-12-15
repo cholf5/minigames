@@ -25,11 +25,15 @@
 - **设置中心**：导航栏设置入口、主题三态（跟随系统 / 浅色 / 深色）、清除本地数据、关于信息。见 [#2](https://github.com/cholf5/minigames/issues/2)
 - **游戏库筛选整合**：搜索 + 分类 + 仅看收藏组合筛选，计数/空状态/清空筛选一致。见 [#3](https://github.com/cholf5/minigames/issues/3)
 
-### 后续候选：v1.2 — 平台能力
+### v1.2 — 平台能力（进行中）
 
-等游戏侧提供音效与成绩上报后再评估落地：
-
-- 成就系统、全局音效设置、PWA/离线支持。见 [#5](https://github.com/cholf5/minigames/issues/5)
+- **成就系统**（进行中，第一阶段已完成）：
+  - 核心成就模块（`src/core/Achievements.ts`、`src/core/achievements/`）：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），持久化到 `mini-games:achievements`，含损坏数据清洗降级、解锁去重与首次时间、订阅/快照接口、解锁通知。
+  - 统一游戏事件接口 `reportGameEvent(event)`（typed discriminated union）已定义并带测试；`recordPlay(gameId)` 已在 GamePage 接入，收藏变化自动评估平台成就。
+  - 成就页面 `#/achievements`、导航栏入口（桌面与移动端）、全局解锁 Toast（可叠加/关闭/aria-live/reduced-motion）；清除本地数据时同步重置。
+  - 第一步 Issue：[#18](https://github.com/cholf5/minigames/issues/18)（已完成）。
+  - 第二步（待开始）：11 款游戏里程碑上报接入，[#19](https://github.com/cholf5/minigames/issues/19)。
+- 其他候选能力（待评估）：全局音效设置、PWA/离线支持。见 [#5](https://github.com/cholf5/minigames/issues/5)
 
 ### 后续候选：v1.3 — 游戏扩充
 

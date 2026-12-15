@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import packageJson from '../../package.json';
 import { useTheme, type ThemePreference } from '../app/theme';
+import { achievements } from '../core/Achievements';
 import { favorites } from '../core/Favorites';
 import { recentPlays } from '../core/RecentPlays';
 import { storage } from '../core/Storage';
@@ -70,6 +71,7 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
     const removed = storage.clearAll();
     favorites.clear();
     recentPlays.clear();
+    achievements.reset();
     resetTheme();
     setConfirmingClear(false);
     setClearMessage(
@@ -157,7 +159,7 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
           <section aria-labelledby="settings-data-title">
             <SectionTitle id="settings-data-title">本地数据</SectionTitle>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              收藏、设置、最近游玩以及各游戏的最高分与进度都只保存在当前浏览器中。
+              收藏、设置、最近游玩、成就以及各游戏的最高分与进度都只保存在当前浏览器中。
             </p>
 
             {confirmingClear ? (
@@ -167,7 +169,7 @@ export function SettingsDialog({ onClose, onDataCleared }: SettingsDialogProps) 
                   确定要清除本地数据吗？
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                  将删除收藏、最近游玩、设置以及所有游戏的最高分和进度，且无法恢复。
+                  将删除收藏、最近游玩、设置、成就进度以及所有游戏的最高分和进度，且无法恢复。
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button

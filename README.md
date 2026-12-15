@@ -8,7 +8,8 @@
 - **统一游戏运行时**：每款游戏实现 `GameModule` 生命周期接口，由 `GameManager` 负责加载、挂载、暂停/继续、重新开始、退出与资源清理；同一时间只运行一款游戏。
 - **按需加载**：游戏代码通过动态 `import()` 懒加载；首页不会下载 Phaser 等游戏运行时。
 - **个人化与设置**：游戏卡片与游戏页可一键收藏；设置中心提供主题三态（跟随系统 / 浅色 / 深色）、清除本地数据与关于信息。
-- **本地数据**：最高分、设置、收藏、最近游玩保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
+- **成就系统**：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），成就页展示总进度、分组筛选与各成就进度/解锁时间；解锁时全局 Toast 提示；游戏通过统一事件接口上报里程碑。
+- **本地数据**：最高分、设置、收藏、最近游玩、成就与游玩统计保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
 - **响应式与主题**：支持桌面端、手机竖屏/横屏；深色 / 浅色 / 跟随系统主题；游戏页面支持全屏。
 - **MVP 游戏**：
   - **Snake**（Phaser 3）：键盘 / 滑动 / 虚拟方向键，速度随长度提升，最高分保存。
@@ -54,7 +55,7 @@ pnpm format     # Prettier 格式化
 src/
 ├── app/          # 入口、路由、布局、主题与收藏状态 Hook
 ├── components/   # 大厅与游戏页公共组件（含收藏按钮、设置中心）
-├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays / Favorites / Settings
+├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays / Favorites / Settings / Achievements
 ├── games/
 │   ├── snake/        # Phaser 3 实现
 │   ├── minesweeper/  # React 实现
@@ -69,7 +70,7 @@ src/
 │   ├── link-match/   # React + 纯规则引擎 + 原创 SVG 图案（连连看）
 │   ├── categories.ts # 分类元数据
 │   └── registry.ts   # 游戏注册表
-├── pages/        # LobbyPage / GamePage / NotFoundPage
+├── pages/        # LobbyPage / GamePage / AchievementsPage / NotFoundPage
 └── styles/       # Tailwind 主题变量与游戏样式
 docs/
 └── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
@@ -92,7 +93,7 @@ docs/
 
 构建使用相对仓库名的 `BASE_PATH`（默认 `/mini-games/`）。若仓库是 `<user>.github.io` 用户站点，请在 workflow 的 Build 步骤中将 `BASE_PATH` 改为 `/`。
 
-路由使用 `HashRouter`（`/#/`、`/#/games/snake`），刷新任意页面都不会 404。
+路由使用 `HashRouter`（`/#/`、`/#/games/snake`、`/#/achievements`），刷新任意页面都不会 404。
 
 ## 许可
 

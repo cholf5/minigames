@@ -26,11 +26,11 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 ## Solution shape
 
 - `src/main.tsx` — React entry, applies saved theme.
-- `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`), `layout/` (`AppLayout`, `NavBar`), `theme.tsx` (ThemeProvider: system/light/dark), `useFavorites.ts`.
-- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `time.ts`.
+- `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`, `#/achievements`), `layout/` (`AppLayout`, `NavBar`), `theme.tsx` (ThemeProvider: system/light/dark), `useFavorites.ts`.
+- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `Achievements.ts` + `achievements/` (definitions, event types), `time.ts`.
 - `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
-- `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording), `NotFoundPage`.
-- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `icons`.
+- `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording + `achievements.recordPlay`), `AchievementsPage`, `NotFoundPage`.
+- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
 - `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
 - `public/` — favicon and static assets. `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
 
@@ -72,10 +72,12 @@ interface GameMetadata {
 ## Storage
 
 - Use `import { storage } from '../../core/Storage'`; `const store = storage.game('<gameId>')` → keys `mini-games:<gameId>:<key>` (e.g. `mini-games:snake:high-score`).
-- Platform keys: `mini-games:recent-plays`, `mini-games:favorites`, `mini-games:settings` (`{ theme: 'system' | 'light' | 'dark' }`; legacy `mini-games:theme` is migrated when settings is absent).
+- Platform keys: `mini-games:recent-plays`, `mini-games:favorites`, `mini-games:settings` (`{ theme: 'system' | 'light' | 'dark' }`; legacy `mini-games:theme` is migrated when settings is absent), `mini-games:achievements` (`{ unlocked: Record<id, timestamp>, stats: { totalPlays, playedGameIds } }`).
 - `store.get(key, fallback)`, `store.set(key, value)`, `store.remove(key)` are JSON-based and never throw (missing/corrupt/unavailable storage returns the fallback).
 - `storage.clearAll()` removes every key with the `mini-games:` prefix (settings center reset); it never touches other apps' keys.
 - Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
+- Achievements: `achievements` singleton (`src/core/Achievements.ts`) assesses platform achievements on `recordPlay(gameId)` (called by `GamePage` when a game starts running) and on favorites changes. Settings clear calls `achievements.reset()`, which also clears toasts.
+- Games report milestones with `import { achievements } from '../../core'; achievements.reportGameEvent(event)` using the typed `GameEvent` union in `src/core/achievements/types.ts` (validated at runtime; unknown/malformed events are ignored). Thresholds and matching live in `src/core/achievements/definitions.ts`; adding an achievement = add a definition + icon key in `AchievementIcon.tsx` + matcher, with tests.
 
 ## Asset & input rules
 

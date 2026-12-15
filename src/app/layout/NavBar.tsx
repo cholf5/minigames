@@ -7,6 +7,7 @@ import {
   IconSearch,
   IconSettings,
   IconSun,
+  IconTrophy,
   IconX,
 } from '../../components/icons';
 import { useTheme } from '../theme';
@@ -14,11 +15,13 @@ import { useTheme } from '../theme';
 export type LobbySection = 'top' | 'categories' | 'recent';
 
 interface NavBarProps {
-  query: string;
-  onQueryChange: (value: string) => void;
-  onNavigateSection: (section: LobbySection) => void;
+  query?: string;
+  onQueryChange?: (value: string) => void;
+  onNavigateSection?: (section: LobbySection) => void;
   /** Called after the settings dialog clears all local data. */
   onLocalDataCleared?: () => void;
+  /** Which top-level page the nav should highlight. */
+  activePage?: 'lobby' | 'achievements';
 }
 
 function SearchField({
@@ -64,16 +67,22 @@ export function NavBar({
   onQueryChange,
   onNavigateSection,
   onLocalDataCleared,
+  activePage = 'lobby',
 }: NavBarProps) {
   const { theme, toggleTheme } = useTheme();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
+  const showSearch = query !== undefined && onQueryChange !== undefined;
 
   const navButton =
     'rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg';
+  const activeNavButton =
+    'rounded-lg px-3 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10';
 
   const iconButton =
     'grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-surface text-fg transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
+  const achievementsActive = activePage === 'achievements';
 
   return (
     <>
@@ -82,7 +91,7 @@ export function NavBar({
           <div className="flex items-center gap-3">
             <Link
               to="/"
-              onClick={() => onNavigateSection('top')}
+              onClick={() => onNavigateSection?.('top')}
               className="flex shrink-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <IconLogo className="h-8 w-8" />
@@ -97,32 +106,59 @@ export function NavBar({
             </Link>
 
             <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="主导航">
-              <Link to="/" className={navButton} onClick={() => onNavigateSection('top')}>
+              <Link
+                to="/"
+                className={activePage === 'lobby' ? activeNavButton : navButton}
+                aria-current={activePage === 'lobby' ? 'page' : undefined}
+                onClick={() => onNavigateSection?.('top')}
+              >
                 首页
               </Link>
-              <button
-                type="button"
-                className={navButton}
-                onClick={() => onNavigateSection('categories')}
+              {onNavigateSection && (
+                <>
+                  <button
+                    type="button"
+                    className={navButton}
+                    onClick={() => onNavigateSection('categories')}
+                  >
+                    游戏分类
+                  </button>
+                  <button
+                    type="button"
+                    className={navButton}
+                    onClick={() => onNavigateSection('recent')}
+                  >
+                    最近游玩
+                  </button>
+                </>
+              )}
+              <Link
+                to="/achievements"
+                className={achievementsActive ? activeNavButton : navButton}
+                aria-current={achievementsActive ? 'page' : undefined}
               >
-                游戏分类
-              </button>
-              <button
-                type="button"
-                className={navButton}
-                onClick={() => onNavigateSection('recent')}
-              >
-                最近游玩
-              </button>
+                成就
+              </Link>
             </nav>
 
             <div className="ml-auto flex items-center gap-2">
-              <SearchField
-                id="lobby-search-desktop"
-                query={query}
-                onQueryChange={onQueryChange}
-                className="hidden w-56 sm:block lg:w-72"
-              />
+              {showSearch && (
+                <SearchField
+                  id="lobby-search-desktop"
+                  query={query}
+                  onQueryChange={onQueryChange}
+                  className="hidden w-56 sm:block lg:w-72"
+                />
+              )}
+              <Link
+                to="/achievements"
+                aria-label="成就"
+                title="成就"
+                aria-current={achievementsActive ? 'page' : undefined}
+                className={`${iconButton} md:hidden ${achievementsActive ? 'border-accent/60 text-accent' : ''}`}
+              >
+                <IconTrophy className="h-4.5 w-4.5" />
+              </Link>
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -148,12 +184,14 @@ export function NavBar({
             </div>
           </div>
 
-          <SearchField
-            id="lobby-search-mobile"
-            query={query}
-            onQueryChange={onQueryChange}
-            className="sm:hidden"
-          />
+          {showSearch && (
+            <SearchField
+              id="lobby-search-mobile"
+              query={query}
+              onQueryChange={onQueryChange}
+              className="sm:hidden"
+            />
+          )}
         </div>
       </header>
       {settingsOpen && (

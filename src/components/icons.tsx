@@ -226,3 +226,22 @@ export function IconCheck(props: IconProps) {
     </svg>
   );
 }
+
+export function IconTrophy(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
+      <path d="M8 5.5H5.5a2.5 2.5 0 0 0 0 5H8M16 5.5h2.5a2.5 2.5 0 0 1 0 5H16" />
+      <path d="M12 13v3.5M8.5 20h7M9.5 16.5h5l.5 3.5h-6l.5-3.5Z" />
+    </svg>
+  );
+}
+
+export function IconLock(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}

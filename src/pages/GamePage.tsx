@@ -12,6 +12,7 @@ import { GameInfo } from '../components/GameInfo';
 import { GameStage } from '../components/GameStage';
 import { GameToolbar } from '../components/GameToolbar';
 import { IconArrowLeft, IconX } from '../components/icons';
+import { achievements } from '../core/Achievements';
 import { GameManager, type GameStatus } from '../core/GameManager';
 import { recentPlays } from '../core/RecentPlays';
 import { gameRegistry } from '../games/registry';
@@ -72,6 +73,7 @@ export function GamePage() {
       if (recordedRef.current !== metadata.id) {
         recordedRef.current = metadata.id;
         recentPlays.record(metadata.id);
+        achievements.recordPlay(metadata.id);
       }
     }
   }, [metadata, snapshot.status, snapshot.gameId]);

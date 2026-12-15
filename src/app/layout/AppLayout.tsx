@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { AchievementToasts } from '../../components/AchievementToasts';
 import { ThemeProvider } from '../theme';
 
 /** Shared page shell: theme provider, background color and soft ambient glow behind every route. */
@@ -12,6 +13,7 @@ export function AppLayout() {
           <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-[110px]" />
         </div>
         <Outlet />
+        <AchievementToasts />
       </div>
     </ThemeProvider>
   );
