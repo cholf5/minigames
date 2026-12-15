@@ -4,6 +4,7 @@ import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as connectFourMetadata } from './connect-four/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
+import { metadata as klondikeMetadata } from './klondike/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
@@ -37,6 +38,7 @@ describe('built-in game metadata', () => {
       'whack-a-mole',
       'connect-four',
       'neon-dodge',
+      'klondike',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -53,6 +55,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('whack-a-mole')).toBe(true);
     expect(gameRegistry.has('connect-four')).toBe(true);
     expect(gameRegistry.has('neon-dodge')).toBe(true);
+    expect(gameRegistry.has('klondike')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -71,6 +74,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('whack-a-mole')).toBe(whackAMoleMetadata);
     expect(gameRegistry.get('connect-four')).toBe(connectFourMetadata);
     expect(gameRegistry.get('neon-dodge')).toBe(neonDodgeMetadata);
+    expect(gameRegistry.get('klondike')).toBe(klondikeMetadata);
   });
 
   it('satisfies metadata rules', () => {

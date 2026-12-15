@@ -339,3 +339,46 @@ export function neonDodgeControlCue(action: NeonDodgeControlAction): SoundCueId 
       return 'select';
   }
 }
+
+export type KlondikeCueEvent =
+  | { type: 'select' }
+  | { type: 'deselect' }
+  | { type: 'draw' }
+  | { type: 'recycle' }
+  | { type: 'move'; flipped: boolean }
+  | { type: 'foundation'; won: boolean; completedSuit: boolean }
+  | { type: 'invalid' }
+  | { type: 'undo' }
+  | { type: 'new-game' }
+  | { type: 'auto-collect' }
+  | { type: 'win' };
+
+/**
+ * Klondike stays restrained: drawing and revealing cards flip, selecting is soft, moving
+ * a run is a light slide. Sending to a foundation scores (a completed suit matches) and the
+ * final card wins. Invalid targets buzz, undo and new deals click, auto-collect ticks.
+ */
+export function klondikeEventCues(event: KlondikeCueEvent): SoundCueId[] {
+  switch (event.type) {
+    case 'select':
+      return ['select'];
+    case 'deselect':
+    case 'undo':
+    case 'new-game':
+      return ['click'];
+    case 'draw':
+    case 'recycle':
+      return ['flip'];
+    case 'move':
+      return [event.flipped ? 'flip' : 'move'];
+    case 'foundation':
+      if (event.won) return ['win'];
+      return [event.completedSuit ? 'match' : 'score'];
+    case 'invalid':
+      return ['error'];
+    case 'auto-collect':
+      return ['tick'];
+    case 'win':
+      return ['win'];
+  }
+}

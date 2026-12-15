@@ -5,6 +5,7 @@ import {
   connectFourDropCue,
   game2048MoveCue,
   gomokuPlaceCue,
+  klondikeEventCues,
   linkMatchSelectCue,
   memoryMatchPairCue,
   minesweeperFlagCue,
@@ -219,5 +220,28 @@ describe('game sound cue mapping', () => {
     expect(neonDodgeEventCues([{ type: 'game-over' }])).toEqual(['lose']);
     expect(neonDodgeControlCue('start')).toBe('select');
     expect(neonDodgeControlCue('restart')).toBe('select');
+  });
+
+  it('klondike maps selections, flips, foundations, controls and victory', () => {
+    expect(klondikeEventCues({ type: 'select' })).toEqual(['select']);
+    expect(klondikeEventCues({ type: 'deselect' })).toEqual(['click']);
+    expect(klondikeEventCues({ type: 'draw' })).toEqual(['flip']);
+    expect(klondikeEventCues({ type: 'recycle' })).toEqual(['flip']);
+    expect(klondikeEventCues({ type: 'move', flipped: false })).toEqual(['move']);
+    expect(klondikeEventCues({ type: 'move', flipped: true })).toEqual(['flip']);
+    expect(klondikeEventCues({ type: 'foundation', won: false, completedSuit: false })).toEqual([
+      'score',
+    ]);
+    expect(klondikeEventCues({ type: 'foundation', won: false, completedSuit: true })).toEqual([
+      'match',
+    ]);
+    expect(klondikeEventCues({ type: 'foundation', won: true, completedSuit: true })).toEqual([
+      'win',
+    ]);
+    expect(klondikeEventCues({ type: 'invalid' })).toEqual(['error']);
+    expect(klondikeEventCues({ type: 'undo' })).toEqual(['click']);
+    expect(klondikeEventCues({ type: 'new-game' })).toEqual(['click']);
+    expect(klondikeEventCues({ type: 'auto-collect' })).toEqual(['tick']);
+    expect(klondikeEventCues({ type: 'win' })).toEqual(['win']);
   });
 });

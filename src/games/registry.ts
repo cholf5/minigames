@@ -3,6 +3,7 @@ import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as connectFourMetadata } from './connect-four/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
+import { metadata as klondikeMetadata } from './klondike/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
 import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
@@ -79,5 +80,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: neonDodgeMetadata,
     load: () => import('./neon-dodge').then((module) => module.createGame),
+  },
+  {
+    metadata: klondikeMetadata,
+    load: () => import('./klondike').then((module) => module.createGame),
   },
 ]);

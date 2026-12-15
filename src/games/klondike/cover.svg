@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="纸牌接龙">
+  <defs>
+    <radialGradient id="kl-bg" cx="0.5" cy="0.08" r="1">
+      <stop offset="0" stop-color="#176b47"/>
+      <stop offset="0.55" stop-color="#0b3d2a"/>
+      <stop offset="1" stop-color="#041d14"/>
+    </radialGradient>
+    <linearGradient id="kl-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#ece4d2"/>
+    </linearGradient>
+    <linearGradient id="kl-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="kl-title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="kl-back" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="0.55" stop-color="#172a63"/>
+      <stop offset="1" stop-color="#0b153a"/>
+    </linearGradient>
+    <pattern id="kl-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="kl-shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <filter id="kl-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#kl-bg)"/>
+  <rect width="640" height="360" fill="url(#kl-dots)"/>
+  <ellipse cx="486" cy="206" rx="230" ry="170" fill="#22c55e" opacity="0.1"/>
+  <circle cx="70" cy="40" r="140" fill="#f59e0b" opacity="0.07"/>
+  <path d="M0 322 Q 320 268 640 322 L640 360 L0 360 Z" fill="#02140d" opacity="0.45"/>
+
+  <!-- fanned cards -->
+  <g filter="url(#kl-shadow)">
+    <g transform="translate(298 92) rotate(-13 66 92)">
+      <rect width="132" height="185" rx="13" fill="url(#kl-card)" stroke="#07281b" stroke-opacity="0.55" stroke-width="2"/>
+      <text x="13" y="34" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#1e293b">K</text>
+      <text x="13" y="54" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" fill="#1e293b">♠</text>
+      <text x="66" y="119" font-family="system-ui, 'Segoe UI', sans-serif" font-size="58" fill="#1e293b" text-anchor="middle">♠</text>
+      <text x="119" y="168" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#1e293b" text-anchor="end" transform="rotate(180 119 160)">K</text>
+    </g>
+    <g transform="translate(378 82) rotate(-4 66 92)">
+      <rect width="132" height="185" rx="13" fill="url(#kl-card)" stroke="#07281b" stroke-opacity="0.55" stroke-width="2"/>
+      <text x="13" y="34" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#be123c">A</text>
+      <text x="13" y="54" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" fill="#be123c">♥</text>
+      <text x="66" y="121" font-family="system-ui, 'Segoe UI', sans-serif" font-size="62" fill="#be123c" text-anchor="middle">♥</text>
+      <text x="119" y="168" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#be123c" text-anchor="end" transform="rotate(180 119 160)">A</text>
+    </g>
+    <g transform="translate(458 92) rotate(8 66 92)">
+      <rect width="132" height="185" rx="13" fill="url(#kl-card)" stroke="#07281b" stroke-opacity="0.55" stroke-width="2"/>
+      <text x="13" y="34" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#be123c">Q</text>
+      <text x="13" y="54" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" fill="#be123c">♦</text>
+      <text x="66" y="121" font-family="system-ui, 'Segoe UI', sans-serif" font-size="60" fill="#be123c" text-anchor="middle">♦</text>
+      <text x="119" y="168" font-family="system-ui, 'Segoe UI', sans-serif" font-size="23" font-weight="800" fill="#be123c" text-anchor="end" transform="rotate(180 119 160)">Q</text>
+    </g>
+  </g>
+
+  <!-- face-down stock card -->
+  <g transform="translate(246 236) rotate(-8 44 60)" filter="url(#kl-shadow)">
+    <rect width="88" height="123" rx="10" fill="url(#kl-back)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="8" y="8" width="72" height="107" rx="7" fill="none" stroke="#fbbf24" stroke-opacity="0.35"/>
+    <path d="M44 44 L 53 62 L 44 80 L 35 62 Z" fill="#fbbf24" opacity="0.55"/>
+    <circle cx="44" cy="62" r="4" fill="#0b153a"/>
+  </g>
+
+  <!-- foundation stack -->
+  <g transform="translate(520 224)">
+    <rect width="80" height="112" rx="9" fill="url(#kl-card)" stroke="#07281b" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="10" y="24" font-family="system-ui, 'Segoe UI', sans-serif" font-size="16" font-weight="800" fill="#be123c">3</text>
+    <text x="10" y="38" font-family="system-ui, 'Segoe UI', sans-serif" font-size="13" fill="#be123c">♥</text>
+    <text x="40" y="74" font-family="system-ui, 'Segoe UI', sans-serif" font-size="38" fill="#be123c" text-anchor="middle">♥</text>
+    <g filter="url(#kl-glow)">
+      <circle cx="64" cy="16" r="9" fill="#fbbf24" opacity="0.9"/>
+      <path d="M60 16 l3 3 l6 -7" fill="none" stroke="#3b2506" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, 'Segoe UI', sans-serif">
+    <rect x="38" y="38" width="148" height="36" rx="18" fill="#041d14" fill-opacity="0.7" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="55" y="62" fill="#fde68a" font-size="13" font-weight="700" letter-spacing="2.2">SOLITAIRE</text>
+    <text x="36" y="168" fill="url(#kl-title)" font-size="60" font-weight="900" letter-spacing="-2">纸牌接龙</text>
+    <text x="40" y="199" fill="#a7f3d0" font-size="14" font-weight="600" letter-spacing="1.6">KLONDIKE · 52 CARDS</text>
+    <g transform="translate(40 224)">
+      <rect width="104" height="34" rx="11" fill="#041d14" fill-opacity="0.62" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="13" y="22" fill="#6ee7b7" font-size="11" font-weight="700" letter-spacing="1.4">DRAW</text>
+      <text x="92" y="22" fill="#ecfdf5" font-size="14" font-weight="800" text-anchor="end">1 / 3</text>
+      <rect x="116" y="0" width="118" height="34" rx="11" fill="#041d14" fill-opacity="0.62" stroke="#fbbf24" stroke-opacity="0.4"/>
+      <text x="129" y="22" fill="#fcd34d" font-size="11" font-weight="700" letter-spacing="1.4">UNDO</text>
+      <text x="222" y="22" fill="#ecfdf5" font-size="14" font-weight="800" text-anchor="end">MULTI</text>
+    </g>
+    <g opacity="0.9">
+      <text x="42" y="300" fill="#fbbf24" font-size="22">♠</text>
+      <text x="70" y="300" fill="#fb7185" font-size="22">♥</text>
+      <text x="98" y="300" fill="#fb7185" font-size="22">♦</text>
+      <text x="126" y="300" fill="#fbbf24" font-size="22">♣</text>
+      <text x="164" y="298" fill="#86b8a0" font-size="11" font-weight="600" letter-spacing="1.3">A → K · FOUR FOUNDATIONS</text>
+    </g>
+  </g>
+</svg>
