@@ -3,6 +3,8 @@ import {
   brickBreakerFrameCues,
   connectFourControlCue,
   connectFourDropCue,
+  endlessRunnerControlCue,
+  endlessRunnerEventCues,
   game2048MoveCue,
   gomokuPlaceCue,
   klondikeEventCues,
@@ -260,6 +262,29 @@ describe('game sound cue mapping', () => {
     expect(nonogramActionCues({ kind: 'hint', completedLines: 1 })).toEqual(['powerup']);
     expect(nonogramActionCues({ kind: 'fill', won: true })).toEqual(['win']);
     expect(nonogramActionCues({ kind: 'fill', mistake: true, won: true })).toEqual(['win']);
+  });
+
+  it('endless runner maps jumps, coins, stages and the fatal collision', () => {
+    expect(endlessRunnerEventCues([])).toEqual([]);
+    expect(endlessRunnerEventCues([{ type: 'jump' }])).toEqual(['select']);
+    expect(endlessRunnerEventCues([{ type: 'jump', double: true }])).toEqual(['tick']);
+    expect(endlessRunnerEventCues([{ type: 'slide' }])).toEqual(['move']);
+    expect(endlessRunnerEventCues([{ type: 'land' }])).toEqual([]);
+    expect(endlessRunnerEventCues([{ type: 'coin' }])).toEqual(['score']);
+    expect(endlessRunnerEventCues([{ type: 'coin' }, { type: 'coin' }, { type: 'coin' }])).toEqual([
+      'score',
+    ]);
+    expect(
+      endlessRunnerEventCues([
+        { type: 'jump' },
+        { type: 'coin' },
+        { type: 'stage-up' },
+        { type: 'hit' },
+        { type: 'game-over' },
+      ]),
+    ).toEqual(['select', 'score', 'wave', 'hit', 'lose']);
+    expect(endlessRunnerControlCue('start')).toBe('select');
+    expect(endlessRunnerControlCue('restart')).toBe('select');
   });
 
   it('tower defense maps building, combat and wave feedback', () => {

@@ -2,6 +2,7 @@ import { GameRegistry } from '../core/GameRegistry';
 import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as connectFourMetadata } from './connect-four/metadata';
+import { metadata as endlessRunnerMetadata } from './endless-runner/metadata';
 import { metadata as gomokuMetadata } from './gomoku/metadata';
 import { metadata as klondikeMetadata } from './klondike/metadata';
 import { metadata as linkMatchMetadata } from './link-match/metadata';
@@ -94,5 +95,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: towerDefenseMetadata,
     load: () => import('./tower-defense').then((module) => module.createGame),
+  },
+  {
+    metadata: endlessRunnerMetadata,
+    load: () => import('./endless-runner').then((module) => module.createGame),
   },
 ]);

@@ -489,3 +489,58 @@ export function towerDefenseEventCues(event: TowerDefenseCueEvent): SoundCueId[]
       return [event.fatal ? 'lose' : 'error'];
   }
 }
+
+export interface EndlessRunnerCueEvent {
+  type: 'jump' | 'slide' | 'land' | 'coin' | 'stage-up' | 'hit' | 'game-over';
+  /** Second jump in the air; kept as a lighter tick than the first jump. */
+  double?: boolean;
+}
+
+/**
+ * Endless runner feedback stays restrained: a jump selects, the double jump ticks,
+ * sliding swishes, coins chime at most once per frame (a coin line is one sound),
+ * a new speed stage announces, and a collision thuds into the lose sting.
+ */
+export function endlessRunnerEventCues(events: readonly EndlessRunnerCueEvent[]): SoundCueId[] {
+  const cues: SoundCueId[] = [];
+  let scored = false;
+  for (const event of events) {
+    switch (event.type) {
+      case 'jump':
+        cues.push(event.double ? 'tick' : 'select');
+        break;
+      case 'slide':
+        cues.push('move');
+        break;
+      case 'coin':
+        if (!scored) {
+          cues.push('score');
+          scored = true;
+        }
+        break;
+      case 'stage-up':
+        cues.push('wave');
+        break;
+      case 'hit':
+        cues.push('hit');
+        break;
+      case 'game-over':
+        cues.push('lose');
+        break;
+      case 'land':
+        break;
+    }
+  }
+  return cues;
+}
+
+export type EndlessRunnerControlAction = 'start' | 'restart';
+
+/** Starting a run and restarting both use the restrained select cue. */
+export function endlessRunnerControlCue(action: EndlessRunnerControlAction): SoundCueId {
+  switch (action) {
+    case 'start':
+    case 'restart':
+      return 'select';
+  }
+}

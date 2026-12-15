@@ -8462,3 +8462,235 @@
   display: block;
   touch-action: none;
 }
+
+/* ---------- Endless Runner (星尘快跑) ---------- */
+.er-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #f5f3ff;
+  background-color: #0a0620;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 78% 12%, rgba(251, 191, 36, 0.12), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 18% 96%, rgba(139, 92, 246, 0.18), transparent 62%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.er-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.er-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.er-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ede9fe;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+.er-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.er-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(196, 181, 253, 0.9);
+  white-space: nowrap;
+}
+
+.er-restart-btn {
+  appearance: none;
+  margin: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  background: rgba(14, 10, 34, 0.72);
+  color: #ede9fe;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.er-restart-btn:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fffbeb;
+  background: rgba(52, 32, 22, 0.82);
+}
+
+.er-restart-btn:active {
+  transform: scale(0.96);
+}
+
+.er-restart-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.er-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.er-touch {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+}
+
+.er-touch-btn {
+  position: absolute;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(233, 213, 255, 0.32);
+  background: rgba(12, 9, 30, 0.55);
+  color: #f5f3ff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 18px rgba(3, 2, 12, 0.45);
+  transition:
+    background-color 0.12s ease,
+    transform 0.08s ease;
+}
+
+.er-touch-btn:active {
+  transform: scale(0.93);
+  background: rgba(88, 56, 160, 0.7);
+}
+
+.er-touch-slide {
+  left: calc(14px + env(safe-area-inset-left, 0px));
+}
+
+.er-touch-jump {
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fffbeb;
+}
+
+@media (pointer: coarse) {
+  .er-touch {
+    display: block;
+  }
+
+  .er-toolbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .er-restart-btn {
+    min-height: 34px;
+    min-width: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .er-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .er-toolbar {
+    height: 36px;
+    padding: 0 6px;
+    gap: 6px;
+  }
+
+  .er-brand {
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+
+  .er-restart-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .er-touch-btn {
+    width: 52px;
+    height: 52px;
+    font-size: 11px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .er-toolbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .er-restart-btn,
+  .er-touch-btn {
+    transition: none;
+  }
+}
