@@ -70,13 +70,14 @@
 - v1.3 游戏扩充第三批 4 款（推箱子、打地鼠、四子棋、霓虹躲避）已全部完成。
 - v1.3 游戏扩充第四批 4 款（纸牌接龙、数织、塔防、无尽跑酷）：
   - **纸牌接龙**（已完成，第四批）：React + 纯规则引擎，标准 Klondike 规则——52 张牌均匀洗牌，7 列 tableau（末张明牌）、4 列基础堆与 24 张 stock；抽 1 张（默认，触屏友好）/ 抽 3 张可切换并本地保存；点击选中整组再点目标列移动、双击送基础堆、stock 抽牌与废牌回收、多步撤销、计时 / 步数、自动收牌与胜利结算；空列仅放 K、tableau 降序红黑交替、foundation 从 A 到 K、发牌后自动翻牌、无效操作提示；每模式胜局 / 最少步数 / 最短用时保存在 `mini-games:klondike:stats`，刷新后保留；原创扑克牌面 / 牌背、选中与可落位高亮、翻牌与胜利庆祝、深浅主题可读、prefers-reduced-motion 降级，桌面与手机 390 / 320 宽及横屏自适应；`src/games/soundCues.ts` 补充纸牌接龙事件 → cue 纯映射与单测。见 [#31](https://github.com/cholf5/minigames/issues/31)
-  - 数织、塔防、无尽跑酷：待后续任务。
-- **第三批成就补齐**（已完成）：为推箱子、打地鼠、四子棋、霓虹躲避各补 1 个专属里程碑（最优步数过关、单局 400 分、击败困难 AI、到达第 3 波），成就总数 17 → 21，全部 15 款游戏均有里程碑；成就页与 Toast 自动展示，原有 17 个成就 id/行为不变。见 [#29](https://github.com/cholf5/minigames/issues/29)。
+  - **数织（Nonogram）**（已完成，第四批）：React + 纯规则引擎，10 个原创像素图案覆盖 5×5 入门、10×10 普通 / 困难与 15×15 挑战，谜题目录单测用约束求解器验证每个谜题在填充 / 非填充意义下唯一解；行列提示数计算并在完成时变灰划线；点击 / 轻点填色与取消、右键或长按标记 ✕、填色 / 标记模式切换（持久化）、方向键移动光标与空格填色 / X 标记 / H 提示 / R 重玩快捷键；可选错误检查与失误计数、提示（揭示一个正确格并计数）、计时与暂停 / 继续冻结、重置本关；完成全部正确像素且无错误填色即过关，揭示彩色像素画与结算遮罩（用时、提示、失误、每关最佳 / 新纪录），支持下一关 / 重玩；每关最佳用时（`mini-games:nonogram:best`）、关卡进度与上次关卡（`mini-games:nonogram:progress`）及设置（`mini-games:nonogram:settings`）本地持久化并清洗损坏数据；原创棋盘 / 每 5 格粗线 / 行列提示对齐、填色与完成动画、庆祝与 `prefers-reduced-motion` 降级，15×15 棋盘在 390 / 320 宽与横屏自适应（极窄屏棋盘内部滚动、页面不横向溢出）；`src/games/soundCues.ts` 补充数织事件 → cue 纯映射与单测，独立懒加载 chunk 不进入大厅主包。见 [#32](https://github.com/cholf5/minigames/issues/32)
+  - 塔防、无尽跑酷：待后续任务。
+- **第三批成就补齐**（已完成）：为推箱子、打地鼠、四子棋、霓虹躲避各补 1 个专属里程碑（最优步数过关、单局 400 分、击败困难 AI、到达第 3 波），成就总数 17 → 21，当时全部 15 款游戏均有里程碑；成就页与 Toast 自动展示，原有 17 个成就 id/行为不变。见 [#29](https://github.com/cholf5/minigames/issues/29)。
 
 ### v1.4 — 工程效率工具（已完成）
 
 - **`pnpm new:game <id>` 游戏脚手架**（已完成）：纯 Node ESM（`scripts/new-game.mjs` + `scripts/lib/`，无新依赖）。支持 `--name`、`--description`、`--type react|canvas|phaser`、`--category`、`--help`；生成 `metadata.ts`、原创封面 `cover.svg`、`index.ts`、纯规则 `engine.ts` + `engine.test.ts`、`styles.css` 与可玩的 GameModule（React 含 `App.tsx`，Phaser 含 Scene）。三类模板均支持暂停 / 继续、键盘与触控、深浅主题和移动端布局；Phaser 模板复用 `phaserLifecycle` 的创建 / 销毁约定并启用 RESIZE、noAudio 与动态加载。生成器自动在 `registry.ts` 追加动态 import、同步 `metadata.test.ts` 的 id 列表与断言；写入采用暂存目录 + 文本备份回滚，已存在的 id / 目录直接拒绝。附 16 项生成器单测（参数校验、三类模板、注册表文本更新、失败回滚）。
-- **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当前 15 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
+- **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当前 17 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
 - 新增 24 项工具单测（`scripts/*.test.mjs`），三类脚手架均在仓库中实际生成、通过 `pnpm test` / `lint` / `typecheck` / `build` / `pnpm run doctor` 后在浏览器中验证挂载与键盘操作，随后清理，未提交临时游戏。见 [#30](https://github.com/cholf5/minigames/issues/30)（已完成）。
 
 ### 持续质量项

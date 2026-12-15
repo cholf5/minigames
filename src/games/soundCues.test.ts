@@ -12,6 +12,8 @@ import {
   minesweeperRevealCues,
   neonDodgeControlCue,
   neonDodgeEventCues,
+  nonogramActionCues,
+  nonogramControlCue,
   snakeGameOverCue,
   sokobanControlCue,
   sokobanMoveCue,
@@ -243,5 +245,27 @@ describe('game sound cue mapping', () => {
     expect(klondikeEventCues({ type: 'new-game' })).toEqual(['click']);
     expect(klondikeEventCues({ type: 'auto-collect' })).toEqual(['tick']);
     expect(klondikeEventCues({ type: 'win' })).toEqual(['win']);
+  });
+
+  it('nonogram keeps fills soft, adds one chime per completed line and wins loudly', () => {
+    expect(nonogramActionCues({ kind: 'fill' })).toEqual(['tick']);
+    expect(nonogramActionCues({ kind: 'fill', mistake: true })).toEqual(['error']);
+    expect(nonogramActionCues({ kind: 'fill', completedLines: 2 })).toEqual(['tick', 'score']);
+    expect(nonogramActionCues({ kind: 'clear' })).toEqual(['click']);
+    expect(nonogramActionCues({ kind: 'mark' })).toEqual(['move']);
+    expect(nonogramActionCues({ kind: 'mark', completedLines: 1 })).toEqual(['move', 'score']);
+    expect(nonogramActionCues({ kind: 'unmark' })).toEqual(['click']);
+    expect(nonogramActionCues({ kind: 'hint' })).toEqual(['powerup']);
+    expect(nonogramActionCues({ kind: 'hint', completedLines: 1 })).toEqual(['powerup']);
+    expect(nonogramActionCues({ kind: 'fill', won: true })).toEqual(['win']);
+    expect(nonogramActionCues({ kind: 'fill', mistake: true, won: true })).toEqual(['win']);
+  });
+
+  it('nonogram controls click and level changes select', () => {
+    expect(nonogramControlCue('mode')).toBe('click');
+    expect(nonogramControlCue('reset')).toBe('click');
+    expect(nonogramControlCue('error-toggle')).toBe('click');
+    expect(nonogramControlCue('level')).toBe('select');
+    expect(nonogramControlCue('next')).toBe('select');
   });
 });

@@ -382,3 +382,55 @@ export function klondikeEventCues(event: KlondikeCueEvent): SoundCueId[] {
       return ['win'];
   }
 }
+
+export interface NonogramActionCue {
+  kind: 'fill' | 'clear' | 'mark' | 'unmark' | 'hint';
+  /** A fill that landed on a blank pixel; only played when error checking is on. */
+  mistake?: boolean;
+  /** Number of rows/columns that just became complete. */
+  completedLines?: number;
+  won?: boolean;
+}
+
+/**
+ * Nonogram feedback stays soft: fills tick, erasing clicks, X marks slide, hints shimmer.
+ * A wrong fill buzzes instead of ticking, completed lines add one score chime, and the
+ * final pixel plays the win fanfare.
+ */
+export function nonogramActionCues(action: NonogramActionCue): SoundCueId[] {
+  if (action.won) return ['win'];
+  if (action.mistake) return ['error'];
+  const cues: SoundCueId[] = [];
+  switch (action.kind) {
+    case 'fill':
+      cues.push('tick');
+      break;
+    case 'clear':
+    case 'unmark':
+      cues.push('click');
+      break;
+    case 'mark':
+      cues.push('move');
+      break;
+    case 'hint':
+      cues.push('powerup');
+      break;
+  }
+  if ((action.completedLines ?? 0) > 0 && action.kind !== 'hint') cues.push('score');
+  return cues;
+}
+
+export type NonogramControlAction = 'mode' | 'reset' | 'level' | 'error-toggle' | 'next';
+
+/** Mode/error switches and resets click; changing levels selects. */
+export function nonogramControlCue(action: NonogramControlAction): SoundCueId {
+  switch (action) {
+    case 'level':
+    case 'next':
+      return 'select';
+    case 'mode':
+    case 'reset':
+    case 'error-toggle':
+      return 'click';
+  }
+}

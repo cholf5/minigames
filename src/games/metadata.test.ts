@@ -10,6 +10,7 @@ import { metadata as memoryMatchMetadata } from './memory-match/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as neonDodgeMetadata } from './neon-dodge/metadata';
 import { gameRegistry } from './registry';
+import { metadata as nonogramMetadata } from './nonogram/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
 import { metadata as sokobanMetadata } from './sokoban/metadata';
 import { metadata as spaceShooterMetadata } from './space-shooter/metadata';
@@ -39,6 +40,7 @@ describe('built-in game metadata', () => {
       'connect-four',
       'neon-dodge',
       'klondike',
+      'nonogram',
     ]);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
@@ -56,6 +58,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.has('connect-four')).toBe(true);
     expect(gameRegistry.has('neon-dodge')).toBe(true);
     expect(gameRegistry.has('klondike')).toBe(true);
+    expect(gameRegistry.has('nonogram')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
@@ -75,6 +78,7 @@ describe('built-in game metadata', () => {
     expect(gameRegistry.get('connect-four')).toBe(connectFourMetadata);
     expect(gameRegistry.get('neon-dodge')).toBe(neonDodgeMetadata);
     expect(gameRegistry.get('klondike')).toBe(klondikeMetadata);
+    expect(gameRegistry.get('nonogram')).toBe(nonogramMetadata);
   });
 
   it('satisfies metadata rules', () => {
