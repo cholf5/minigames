@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import { applyInitialTheme } from './app/theme';
+import { registerServiceWorker } from './pwa/register';
 import './styles/index.css';
 
 applyInitialTheme();
@@ -14,3 +15,6 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 );
+
+// Production-only, non-blocking; safely no-ops in dev and unsupported environments.
+void registerServiceWorker();

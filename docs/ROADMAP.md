@@ -25,7 +25,7 @@
 - **设置中心**：导航栏设置入口、主题三态（跟随系统 / 浅色 / 深色）、清除本地数据、关于信息。见 [#2](https://github.com/cholf5/minigames/issues/2)
 - **游戏库筛选整合**：搜索 + 分类 + 仅看收藏组合筛选，计数/空状态/清空筛选一致。见 [#3](https://github.com/cholf5/minigames/issues/3)
 
-### v1.2 — 平台能力（进行中）
+### v1.2 — 平台能力（已完成）
 
 - **成就系统**（已完成）：
   - 核心成就模块（`src/core/Achievements.ts`、`src/core/achievements/`）：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），持久化到 `mini-games:achievements`，含损坏数据清洗降级、解锁去重与首次时间、订阅/快照接口、解锁通知。
@@ -38,7 +38,14 @@
   - 第二步（已完成，见 [#22](https://github.com/cholf5/minigames/issues/22)）：游戏接入（两批，共 11 款）——各游戏仅在 UI/游戏层调用类型安全的命名 cue `sound.play(cueId)`，不自行创建 AudioContext、不引入外部音频资源。
     - 第一批（已完成，4 款）：Snake（吃食物 `score`、结束 `lose`/通关 `win`、重开 `select`）、2048（合并得分 `score`、合成 2048 `win`、结束 `lose`、重开/继续 `click`/`select`，无效移动静默）、记忆翻牌（翻牌 `flip`、配对 `match`、错配 `error`、通关 `win`、按钮/难度切换 `click`）、星际防线（开火 `shoot`、击毁 `score`、受击/失盾 `hit`、道具 `powerup`、新波次 `wave`、开始/重开 `select`、结束 `lose`）。事件到 cue 的纯映射见 `src/games/soundCues.ts`（带单测）。
     - 第二批（已完成，7 款）：扫雷（翻开/和弦 `click`，洪水展开只响一次；插旗 `tick`；踩雷 `hit`+失败 `lose`；获胜 `win`；难度切换/重开/插旗模式 `click`）、俄罗斯方块（旋转 `tick`、硬降 `hit`、消 1–3 行 `clear`、消 4 行 `match`、升级 `wave`、结束 `lose`、重开 `select`）、砖块爆破（发球/重开 `select`、撞挡板 `bounce`、击中砖块 `hit`、击碎砖块 `score`、失球 `hit`、过关 `clear`、通关 `win`、失败 `hit`+`lose`，每帧至多一种反馈）、五子棋（落子 `tick`、胜负 `win`/`lose`、悔棋/重开/切换模式与难度 `click`、无效点击静默）、数独（选格/擦除/撤销/笔记模式/难度 `click`、填入与笔记 `tick`、冲突 `error`、提示 `powerup`、新局 `select`、完成 `win`）、乒乓球（挡板击球 `bounce`、得分 `score`、发球 `tick`、胜负 `win`/`lose`、难度/重开 `click`）、连连看（选牌 `select`、取消 `click`、无效 `error`、消除 `match`、通关 `win`、提示 `tick`、洗牌 `move`、超时 `lose`、重开/难度 `click`）。事件到 cue 的纯映射与单测扩展至 `src/games/soundCues.ts` / `src/games/soundCues.test.ts`。
-- 其他候选能力（待评估）：PWA/离线支持。见 [#5](https://github.com/cholf5/minigames/issues/5)
+- **PWA / 离线支持**（已完成，见 [#23](https://github.com/cholf5/minigames/issues/23)）：
+  - Web App Manifest `public/manifest.webmanifest`：应用名称、简短名称、描述、相对 `start_url`/`scope`（兼容任意 `BASE_PATH` 子路径）、`display: standalone`、主题色与背景色；原创 PNG 图标 192/512、maskable 192/512 与 apple-touch-icon 180 由 `scripts/generate-icons.mjs`（`pnpm icons`，纯 Node、无新依赖）基于品牌视觉生成。`index.html` 接入 manifest、apple-touch-icon 与 theme-color。
+  - 手写 Service Worker（无 Workbox 等新依赖）：`src/pwa/` 提供纯函数与 Vite 构建插件，在 `vite build` 的 `closeBundle` 阶段扫描 `dist/` 生成 `dist/sw.js` 与预缓存清单（`index.html`、JS/CSS、全部封面 SVG、图标、manifest、11 款游戏懒加载 chunk 与 Phaser chunk；排除 `sw.js`、source map 与点文件）。缓存版本由所有预缓存文件的路径 + 内容 SHA-256 派生（12 位 hash）；安装时预缓存全部资源并 `skipWaiting`，激活时删除旧版本的 `mini-games-precache-*` / `mini-games-runtime-*` 缓存并 `clients.claim`。
+  - 运行时策略：页面导航网络优先、失败回退预缓存的 `index.html`（Hash 路由刷新离线可用）；预缓存资源 cache-first；其他同源 GET 请求 stale-while-revalidate 并回填运行时缓存；不拦截非 GET 与跨域请求；注册脚本 URL 与 scope 均按 `import.meta.env.BASE_URL` 处理。
+  - 仅在生产构建（`import.meta.env.PROD`）且浏览器支持时注册，失败静默降级不阻塞应用；已被旧 Service Worker 控制的页面在更新接管后自动刷新一次以加载新版本；`pnpm dev` 不生成/注册 SW、不产生缓存。
+  - 单元测试覆盖预缓存过滤/排序/版本哈希、缓存命名与旧缓存清理、SW 源码生成、构建插件产物、注册/降级/更新刷新、manifest 字段与 PNG 图标尺寸/透明度校验。
+  - 实测（`pnpm preview` + 无头 Chrome）：SW 在 `/mini-games/` 作用域激活并预缓存全部资源，manifest 无错误解析；停掉服务后离线刷新大厅、封面图正常，离线进入并运行 Snake（Phaser）与 2048（React），离线解锁成就并写入本地记录，离线刷新 `#/achievements` 与 `#/games/snake` 不白屏；恢复网络后正常；新增构建产物重新构建后新 SW 接管且旧缓存被清理；`pnpm dev` 下无 SW 注册、无缓存。
+- Issue [#5](https://github.com/cholf5/minigames/issues/5) 的成就系统、全局音效设置与 PWA/离线支持均已交付并关闭。
 
 ### 后续候选：v1.3 — 游戏扩充
 

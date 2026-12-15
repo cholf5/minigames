@@ -31,8 +31,9 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 - `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
 - `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording + `achievements.recordPlay`), `AchievementsPage`, `NotFoundPage`.
 - `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
+- `src/pwa/` — PWA support: `precache.ts` (precache path filtering + content-derived cache version hash), `swSource.ts` (generated service worker + cache naming), `buildPlugin.ts` (Vite build plugin emitting `dist/sw.js`), `register.ts` (production-only registration).
 - `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
-- `public/` — favicon and static assets. `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
+- `public/` — favicon, `manifest.webmanifest`, generated PNG icons in `public/icons/`, static assets. `scripts/generate-icons.mjs` — pure-Node icon generator (`pnpm icons`). `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
 
 ## Contracts
 
@@ -90,6 +91,17 @@ interface GameMetadata {
 - Built-in safeguards: same-cue throttle `SOUND_THROTTLE_MS` (40 ms, configurable), concurrent voice cap `MAX_SOUND_VOICES` (12), and permanent safe degradation if `AudioContext` creation fails/throws (no retries).
 - Adding a cue = add a typed layer recipe in `src/core/sound/cues.ts` (keep durations short, gains restrained) + extend `SoundCueId`; keep cue bounds tests in `src/core/Sound.test.ts` passing. Settings UI lives in `SettingsDialog` under 音效 (accessible `role="switch"`, range slider disabled when muted, preview uses the `select` cue); clearing data calls `settings.reset()`.
 
+## PWA & offline
+
+- **No new npm dependencies** (no Workbox): the service worker is hand-written and generated at build time by `src/pwa/buildPlugin.ts` (`apply: 'build'`, `closeBundle` after Vite copies `public/`). Never commit `dist/sw.js`; it is build output.
+- **Manifest** (`public/manifest.webmanifest`): keep `start_url` / `scope` / `id` as `./` and icon `src` relative (`icons/...`) so the manifest works under any `BASE_PATH`. `index.html` links `./manifest.webmanifest`, `./icons/apple-touch-icon.png`, and `theme-color` with relative URLs too.
+- **Icons**: original PNGs in `public/icons/` (192/512 any, 192/512 maskable, 180 apple-touch-icon) are produced by `scripts/generate-icons.mjs` (`pnpm icons`) with a pure-Node rasterizer + PNG encoder (same visual language as `favicon.svg`). If branding changes, update the script and rerun it; `src/pwa/manifest.test.ts` validates manifest fields plus PNG dimensions, opacity and transparency.
+- **Precache list**: every file in `dist/` except `sw.js`, `*.map` and dotfiles (e.g. `assets/.gitkeep`) is automatically included. New `public/` assets and new lazy game chunks (including Phaser) need no manual list edits. Large or non-offline-only files should not be dropped into `public/` without revisiting `isPrecacheableFile` in `src/pwa/precache.ts`.
+- **Cache version & cleanup**: cache names are `mini-games-precache-<12hex>` / `mini-games-runtime-<12hex>`, versioned by sorted paths + content hashes (`computeCacheVersion`). Activation deletes all other caches with the `mini-games-` prefix, then calls `clients.claim()`. Changing cache naming/layout requires updating `src/pwa/swSource.ts`, `precache.ts` and their tests (bump `VERSION_SALT` when the precache format changes).
+- **Runtime strategies**: navigations are network-first with cached `index.html` fallback (HashRouter routes refresh offline); precached assets are cache-first; other same-origin GET requests use stale-while-revalidate with runtime cache backfill; non-GET and cross-origin requests are never intercepted. Resolve URLs against `self.registration.scope` / `import.meta.env.BASE_URL`; never hardcode `/mini-games/`.
+- **Registration**: `registerServiceWorker()` is called from `src/main.tsx`, runs only when `import.meta.env.PROD` is true and `navigator.serviceWorker` exists, and swallows failures. `pnpm dev` must never emit or register a service worker. If a new worker takes over an already-controlled page, registration reloads it once (`controllerchange`); first-time installs do not reload. Update flow: fresh precache (`cache: 'reload'`) → `skipWaiting` → activate deletes old caches → `clients.claim`.
+- Verify PWA behavior with `pnpm build && pnpm preview` (HTTPS or localhost required), including an offline reload — unit tests cannot exercise service worker install/fetch behavior.
+
 ## Asset & input rules
 
 - **Assets live in the game folder** (SVG/CSS/Canvas preferred; Phaser vector drawing needs no files). `metadata.thumbnail` imports the game's `cover.svg`; missing/broken covers fall back to `src/assets/default-cover.svg`.
@@ -109,7 +121,7 @@ interface GameMetadata {
 ## Testing conventions
 
 - Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG).
-- Cover: registry, metadata validity, storage isolation/corruption, recent plays, favorites, settings/theme resolution, library filtering, GameManager lifecycle/errors/races/resource cleanup, and game rule engines (snake, minesweeper, tetris).
+- Cover: registry, metadata validity, storage isolation/corruption, recent plays, favorites, settings/theme resolution, library filtering, GameManager lifecycle/errors/races/resource cleanup, game rule engines (snake, minesweeper, tetris), and PWA (`src/pwa/*.test.ts`: precache filtering/version hashing, cache cleanup, SW source, build plugin output, registration/update reload, manifest/icon validation).
 - For UI/runtime changes, also run the app (`pnpm dev` or `pnpm preview`) and play each affected game; unit tests do not exercise Phaser/Canvas/React rendering.
 - `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` must pass before committing.
 
@@ -125,6 +137,6 @@ interface GameMetadata {
 1. Read this file and one existing game (`src/games/tetris/` for Canvas/engine+tests, `src/games/minesweeper/` for React, `src/games/snake/` for Phaser).
 2. Create `src/games/<id>/`: `metadata.ts` (+ `cover.svg`), `index.ts`, implementation and `engine.ts` if there is game logic. Keep all resources inside the folder.
 3. Register one entry in `src/games/registry.ts`; do not modify lobby/core logic or other games.
-4. Add engine tests in `src/games/<id>/engine.test.ts`; `src/games/metadata.test.ts` validates metadata automatically (update its expected id list).
+4. Add engine tests in `src/games/<id>/engine.test.ts`; `src/games/metadata.test.ts` validates metadata automatically (update its expected id list). Game assets and lazy chunks are precached automatically by the PWA build plugin.
 5. Run `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
 6. Start `pnpm dev`, open the game, verify play/restart/pause/exit/mobile controls, then switch to another game and back to confirm cleanup (no console errors, no leftover canvas/timers).

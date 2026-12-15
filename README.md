@@ -10,6 +10,7 @@
 - **个人化与设置**：游戏卡片与游戏页可一键收藏；设置中心提供主题三态（跟随系统 / 浅色 / 深色）、游戏音效开关与音量调节（0–100%，可试听示例音）、清除本地数据与关于信息。
 - **全局音效**：纯 Web Audio API 实时合成的 16 个原创命名音效（点击、移动、得分、撞击、翻转、配对、消除、胜利、失败等），无任何外部音频文件或 CDN；首次用户手势后才创建/恢复 AudioContext，设置变更实时生效，内置同音效节流与并发声部上限，不支持的环境安全静默降级。全部 11 款游戏均已接入事件音效（核心与设置 UI 已完成）。
 - **成就系统**：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），成就页展示总进度、分组筛选与各成就进度/解锁时间；解锁时全局 Toast 提示；全部 11 款游戏已通过统一事件接口上报里程碑。
+- **PWA 与离线游玩**：提供 Web App Manifest（standalone、主题色、原创 192/512 与 maskable 图标、apple-touch-icon）与手写 Service Worker（无新依赖）。生产构建自动生成带内容 hash 版本号的预缓存清单，首次访问后即可离线打开大厅、游玩全部 11 款游戏（含懒加载 chunk 与 Phaser）、刷新任意路由；新增构建版本后旧缓存自动清理。
 - **本地数据**：最高分、设置（主题/音效/音量）、收藏、最近游玩、成就与游玩统计保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
 - **响应式与主题**：支持桌面端、手机竖屏/横屏；深色 / 浅色 / 跟随系统主题；游戏页面支持全屏。
 - **MVP 游戏**：
@@ -45,8 +46,9 @@ pnpm dev        # http://localhost:5173/mini-games/
 pnpm test       # Vitest 单元测试
 pnpm typecheck  # TypeScript 严格检查
 pnpm lint       # ESLint
-pnpm build      # 类型检查 + 生产构建（输出 dist/）
-pnpm preview    # 本地预览生产构建
+pnpm build      # 类型检查 + 生产构建（输出 dist/，含 dist/sw.js 与预缓存清单）
+pnpm preview    # 本地预览生产构建（PWA/离线需在 preview 或部署环境验证）
+pnpm icons      # 重新生成 public/icons/ 下的原创 PNG 图标
 pnpm format     # Prettier 格式化
 ```
 
@@ -72,7 +74,14 @@ src/
 │   ├── categories.ts # 分类元数据
 │   └── registry.ts   # 游戏注册表
 ├── pages/        # LobbyPage / GamePage / AchievementsPage / NotFoundPage
+├── pwa/          # 预缓存清单/版本哈希纯函数、SW 源码生成、Vite 构建插件、生产环境注册
 └── styles/       # Tailwind 主题变量与游戏样式
+public/
+├── manifest.webmanifest # Web App Manifest（相对路径，兼容任意 BASE_PATH）
+├── icons/        # 原创 PNG 图标（192/512、maskable、apple-touch-icon）
+└── favicon.svg
+scripts/
+└── generate-icons.mjs   # 纯 Node 图标生成脚本（pnpm icons）
 docs/
 └── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
 ```
@@ -95,6 +104,14 @@ docs/
 构建使用相对仓库名的 `BASE_PATH`（默认 `/mini-games/`）。若仓库是 `<user>.github.io` 用户站点，请在 workflow 的 Build 步骤中将 `BASE_PATH` 改为 `/`。
 
 路由使用 `HashRouter`（`/#/`、`/#/games/snake`、`/#/achievements`），刷新任意页面都不会 404。
+
+## PWA 与离线支持
+
+- **构建产物**：`pnpm build` 会在 `dist/` 生成 `manifest.webmanifest`、`icons/*.png` 与 `sw.js`。Vite 构建插件在所有资源（含 public/ 与懒加载游戏 chunk、Phaser chunk）输出后扫描 `dist/`，把除 `sw.js`、source map 与点文件外的全部文件写入 `sw.js` 的预缓存清单，缓存版本号取自这些文件的路径与内容 SHA-256。
+- **图标**：`public/icons/` 下的 PNG 由 `scripts/generate-icons.mjs` 用纯 Node 生成（192/512 常规、192/512 maskable、180 apple-touch-icon），与 `favicon.svg` 保持同一套深色圆角底 + 紫青渐变手柄视觉；修改图标后运行 `pnpm icons` 并提交产物。
+- **缓存与更新**：预缓存资源 cache-first；页面导航网络优先、断网回退缓存的 `index.html`；同源其他 GET 请求 stale-while-revalidate。安装时 `skipWaiting`，激活时清理旧版本 `mini-games-precache-*` / `mini-games-runtime-*` 缓存并 `clients.claim`；已被控制页面在检测到新构建接管后刷新一次加载新版本。每次发布新构建都会因内容变化生成新版本号，无需手动改版本。
+- **路径兼容**：Manifest 使用 `./` 相对地址，Service Worker 以 `import.meta.env.BASE_URL` 注册脚本与 scope，SW 内部按 `self.registration.scope` 解析预缓存路径，因此可部署在 `/mini-games/` 或 `/` 等任意子路径。
+- **开发模式**：`pnpm dev` 不生成/注册 Service Worker，也不产生缓存；Service Worker 仅在 HTTPS 或 localhost 的生产构建（`pnpm preview` / GitHub Pages）中生效。首次访问后即可离线使用；要测试离线可先打开一次页面，再在开发者工具中切到 Offline 并刷新。
 
 ## 许可
 

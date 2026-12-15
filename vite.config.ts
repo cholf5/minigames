@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { pwaPlugin } from './src/pwa/buildPlugin';
 
 // GitHub Pages serves project sites from /<repository-name>/.
 // Set BASE_PATH in CI (derived from the repository name); local dev can leave it unset.
@@ -8,7 +9,7 @@ const basePath = process.env.BASE_PATH ?? '/mini-games/';
 
 export default defineConfig({
   base: basePath,
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), pwaPlugin()],
   server: {
     host: true,
     port: 5173,
