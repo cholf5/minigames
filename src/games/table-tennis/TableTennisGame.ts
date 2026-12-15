@@ -1,5 +1,7 @@
+import { achievements } from '../../core';
 import type { GameModule } from '../../core/GameModule';
 import { storage } from '../../core/Storage';
+import { tableTennisMatchWonEvent } from '../milestoneEvents';
 import {
   COURT_LENGTH,
   COURT_WIDTH,
@@ -418,6 +420,8 @@ export class TableTennisGame implements GameModule {
         }
         case 'game-over': {
           announce = true;
+          const milestone = tableTennisMatchWonEvent(event.winner, this.difficulty);
+          if (milestone) achievements.reportGameEvent(milestone);
           this.stats = recordMatchResult(this.stats, event.winner);
           this.stats = updateLongestRally(this.stats, event.matchLongestRally);
           store.set(STATS_KEY, this.stats);

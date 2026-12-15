@@ -1,5 +1,7 @@
 import type { GameModule } from '../../core/GameModule';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { tetrisLinesClearedEvent } from '../milestoneEvents';
 import {
   BOARD_COLS,
   BOARD_ROWS,
@@ -299,8 +301,10 @@ export class TetrisGame implements GameModule {
       store.set('high-score', this.highScore);
     }
     if (this.engine.lines > this.previousLines) {
+      const event = tetrisLinesClearedEvent(this.previousLines, this.engine.lines);
       this.flashUntil = performance.now() + 120;
       this.previousLines = this.engine.lines;
+      if (event) achievements.reportGameEvent(event);
     }
   }
 

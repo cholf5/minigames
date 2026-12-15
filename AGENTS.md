@@ -78,6 +78,7 @@ interface GameMetadata {
 - Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
 - Achievements: `achievements` singleton (`src/core/Achievements.ts`) assesses platform achievements on `recordPlay(gameId)` (called by `GamePage` when a game starts running) and on favorites changes. Settings clear calls `achievements.reset()`, which also clears toasts.
 - Games report milestones with `import { achievements } from '../../core'; achievements.reportGameEvent(event)` using the typed `GameEvent` union in `src/core/achievements/types.ts` (validated at runtime; unknown/malformed events are ignored). Thresholds and matching live in `src/core/achievements/definitions.ts`; adding an achievement = add a definition + icon key in `AchievementIcon.tsx` + matcher, with tests.
+- Milestone trigger mapping lives in pure `src/games/milestoneEvents.ts` (wired in each game's UI/Game layer, not inside pure `engine.ts` modules) and is unit-tested in `src/games/milestoneEvents.test.ts`.
 
 ## Asset & input rules
 

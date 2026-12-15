@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { sudokuCompletedEvent } from '../milestoneEvents';
 import type { PauseController } from './SudokuGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -201,6 +203,7 @@ export function SudokuApp({ controller }: { controller: PauseController }) {
   }, [clockRunning]);
 
   const finishGame = useCallback((target: SudokuEngine, now: number) => {
+    achievements.reportGameEvent(sudokuCompletedEvent(target.difficulty.id));
     const timeMs = target.elapsed(now);
     const evaluation = evaluateBest(bestRef.current, target.difficulty.id, timeMs);
     bestRef.current = evaluation.best;

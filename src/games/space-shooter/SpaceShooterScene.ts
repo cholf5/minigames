@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { achievements } from '../../core';
+import { spaceShooterWaveReachedEvent } from '../milestoneEvents';
 import {
   MAX_FRAME_DT,
   START_LIVES,
@@ -593,6 +595,7 @@ export class SpaceShooterScene extends Phaser.Scene {
       );
     }
     if (events.waveStarted) {
+      achievements.reportGameEvent(spaceShooterWaveReachedEvent(events.waveStarted));
       this.showBanner(`第 ${events.waveStarted} 波`, '敌机来袭', '#67e8f9');
     }
   }

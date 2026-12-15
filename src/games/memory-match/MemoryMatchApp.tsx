@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { memoryMatchCompletedEvent } from '../milestoneEvents';
 import type { PauseController } from './MemoryMatchGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -232,6 +234,7 @@ export function MemoryMatchApp({ controller }: { controller: PauseController }) 
 
     if (outcome.kind === 'match') {
       if (outcome.won) {
+        achievements.reportGameEvent(memoryMatchCompletedEvent(difficulty));
         const timeMs = outcome.elapsedMs;
         const evaluation = evaluateRun(bestRef.current[difficulty], {
           moves: engine.moves,

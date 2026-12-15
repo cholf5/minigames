@@ -27,12 +27,12 @@
 
 ### v1.2 — 平台能力（进行中）
 
-- **成就系统**（进行中，第一阶段已完成）：
+- **成就系统**（已完成）：
   - 核心成就模块（`src/core/Achievements.ts`、`src/core/achievements/`）：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），持久化到 `mini-games:achievements`，含损坏数据清洗降级、解锁去重与首次时间、订阅/快照接口、解锁通知。
   - 统一游戏事件接口 `reportGameEvent(event)`（typed discriminated union）已定义并带测试；`recordPlay(gameId)` 已在 GamePage 接入，收藏变化自动评估平台成就。
   - 成就页面 `#/achievements`、导航栏入口（桌面与移动端）、全局解锁 Toast（可叠加/关闭/aria-live/reduced-motion）；清除本地数据时同步重置。
   - 第一步 Issue：[#18](https://github.com/cholf5/minigames/issues/18)（已完成）。
-  - 第二步（待开始）：11 款游戏里程碑上报接入，[#19](https://github.com/cholf5/minigames/issues/19)。
+  - 第二步（已完成）：11 款游戏里程碑上报接入（Snake、扫雷、俄罗斯方块、2048、砖块爆破、五子棋、记忆翻牌、数独、乒乓球、星际防线、连连看），通过 `src/games/milestoneEvents.ts` 纯映射在既有状态跳转点上报并带单测；[#19](https://github.com/cholf5/minigames/issues/19)（已完成）。
 - 其他候选能力（待评估）：全局音效设置、PWA/离线支持。见 [#5](https://github.com/cholf5/minigames/issues/5)
 
 ### 后续候选：v1.3 — 游戏扩充

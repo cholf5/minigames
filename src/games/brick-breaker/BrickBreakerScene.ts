@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { achievements } from '../../core';
+import { brickBreakerGameWonEvent } from '../milestoneEvents';
 import {
   LEVELS,
   LEVEL_COUNT,
@@ -399,6 +401,7 @@ export class BrickBreakerScene extends Phaser.Scene {
       if (result.won) {
         this.levelClearTimer = 0;
         this.cameras.main.shake(140, 0.003);
+        achievements.reportGameEvent(brickBreakerGameWonEvent());
       } else {
         this.levelClearTimer = LEVEL_CLEAR_DELAY;
       }

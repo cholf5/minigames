@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { linkMatchCompletedEvent } from '../milestoneEvents';
 import type { PauseController } from './LinkMatchGame';
 import {
   DEFAULT_DIFFICULTY,
@@ -418,6 +420,7 @@ export function LinkMatchApp({ controller }: { controller: PauseController }) {
 
     if (outcome.won) {
       const def = engine.difficulty;
+      achievements.reportGameEvent(linkMatchCompletedEvent(def.id));
       const evaluation = evaluateTimeBest(bestRef.current[def.id], outcome.elapsedMs);
       const nextBest: BestTimes = { ...bestRef.current, [def.id]: evaluation.bestTimeMs };
       bestRef.current = nextBest;

@@ -5,7 +5,9 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { gomokuAiMatchWonEvent } from '../milestoneEvents';
 import { DIFFICULTIES, chooseMove } from './ai';
 import {
   BLACK,
@@ -266,12 +268,14 @@ export function GomokuApp() {
       if (mode !== 'ai') return;
       const result = classifyAiResult(nextStatus, nextWinner, humanColor);
       if (!result) return;
+      const milestone = gomokuAiMatchWonEvent(result, difficulty);
+      if (milestone) achievements.reportGameEvent(milestone);
       const next = recordResult(statsRef.current, result);
       statsRef.current = next;
       setStats(next);
       store.set('stats', next);
     },
-    [mode, humanColor],
+    [mode, difficulty, humanColor],
   );
 
   // AI turn: the thinking indicator is derived from state; compute and place after a short delay.

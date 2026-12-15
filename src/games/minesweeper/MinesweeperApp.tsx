@@ -7,7 +7,9 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { minesweeperGameWonEvent } from '../milestoneEvents';
 import {
   DIFFICULTIES,
   chordCell,
@@ -151,6 +153,7 @@ export function MinesweeperApp() {
           setBestTimes(updated);
           store.set('best-times', updated);
         }
+        achievements.reportGameEvent(minesweeperGameWonEvent(next.difficulty));
       }
       setGame(next);
     },

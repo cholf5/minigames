@@ -5,7 +5,9 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { achievements } from '../../core';
 import { storage } from '../../core/Storage';
+import { tile2048ReachedEvent } from '../milestoneEvents';
 import { Game2048Engine, SIZE, type Direction } from './engine';
 
 const store = storage.game('2048');
@@ -202,6 +204,8 @@ export function Game2048App() {
     (direction: Direction) => {
       const outcome = engine.move(direction);
       if (!outcome) return;
+      const milestone = tile2048ReachedEvent(outcome.merged.map((tile) => tile.value));
+      if (milestone) achievements.reportGameEvent(milestone);
       if (engine.score > bestRef.current) {
         bestRef.current = engine.score;
         setBest(engine.score);

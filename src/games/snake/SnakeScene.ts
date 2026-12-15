@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { achievements } from '../../core';
+import { snakeScoreEvent } from '../milestoneEvents';
 import { SnakeEngine, type Direction, type Point, type SnakeState } from './engine';
 
 const FONT_FAMILY = 'system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -245,6 +247,7 @@ export class SnakeScene extends Phaser.Scene {
 
   private onEat(): void {
     const state = this.engine.state;
+    achievements.reportGameEvent(snakeScoreEvent(state.score));
     this.scoreValue.setText(String(state.score));
     if (state.score > this.highScore) {
       this.highScore = state.score;
