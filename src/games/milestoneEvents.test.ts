@@ -4,16 +4,20 @@ import { Storage } from '../core/Storage';
 import { MemoryStorage } from '../test/helpers';
 import {
   brickBreakerGameWonEvent,
+  connectFourMatchWonEvent,
   gomokuAiMatchWonEvent,
   linkMatchCompletedEvent,
   memoryMatchCompletedEvent,
   minesweeperGameWonEvent,
+  neonDodgeWaveReachedEvent,
   snakeScoreEvent,
+  sokobanLevelCompletedEvent,
   spaceShooterWaveReachedEvent,
   sudokuCompletedEvent,
   tableTennisMatchWonEvent,
   tetrisLinesClearedEvent,
   tile2048ReachedEvent,
+  whackAMoleRoundFinishedEvent,
 } from './milestoneEvents';
 
 describe('game milestone event mapping', () => {
@@ -130,7 +134,54 @@ describe('game milestone event mapping', () => {
     expect(matchedAchievementIds(linkMatchCompletedEvent('hard'))).toEqual(['link-match-hard']);
   });
 
-  it('unlocks all 11 game achievements through a real Achievements instance', () => {
+  it('sokoban matches clearing a level within the optimal step count', () => {
+    expect(matchedAchievementIds(sokobanLevelCompletedEvent('level-1', 3, 2))).toEqual([]);
+    expect(matchedAchievementIds(sokobanLevelCompletedEvent('level-1', 2, 2))).toEqual([
+      'sokoban-par-clear',
+    ]);
+    expect(matchedAchievementIds(sokobanLevelCompletedEvent('level-5', 10, 14))).toEqual([
+      'sokoban-par-clear',
+    ]);
+  });
+
+  it('whack-a-mole matches a round score of at least 400', () => {
+    expect(matchedAchievementIds(whackAMoleRoundFinishedEvent(399, 'easy'))).toEqual([]);
+    expect(matchedAchievementIds(whackAMoleRoundFinishedEvent(400, 'normal'))).toEqual([
+      'whack-a-mole-score-400',
+    ]);
+    expect(matchedAchievementIds(whackAMoleRoundFinishedEvent(1230, 'hard'))).toEqual([
+      'whack-a-mole-score-400',
+    ]);
+  });
+
+  it('connect-four reports only human AI wins and matches hard AI wins', () => {
+    expect(connectFourMatchWonEvent('ai', false, 'hard')).toBeNull();
+    expect(connectFourMatchWonEvent('pvp', true, 'hard')).toBeNull();
+    const normalWin = connectFourMatchWonEvent('ai', true, 'normal');
+    expect(normalWin).toEqual({
+      gameId: 'connect-four',
+      type: 'match-won',
+      opponent: 'ai',
+      difficulty: 'normal',
+    });
+    expect(normalWin && matchedAchievementIds(normalWin)).toEqual([]);
+    const hardWin = connectFourMatchWonEvent('ai', true, 'hard');
+    expect(hardWin).toEqual({
+      gameId: 'connect-four',
+      type: 'match-won',
+      opponent: 'ai',
+      difficulty: 'hard',
+    });
+    expect(hardWin && matchedAchievementIds(hardWin)).toEqual(['connect-four-hard-ai']);
+  });
+
+  it('neon-dodge matches reaching wave 3 with the actual wave number', () => {
+    expect(matchedAchievementIds(neonDodgeWaveReachedEvent(2))).toEqual([]);
+    expect(matchedAchievementIds(neonDodgeWaveReachedEvent(3))).toEqual(['neon-dodge-wave-3']);
+    expect(matchedAchievementIds(neonDodgeWaveReachedEvent(4))).toEqual(['neon-dodge-wave-3']);
+  });
+
+  it('unlocks all 15 game achievements through a real Achievements instance', () => {
     const catalog = [
       'snake',
       'minesweeper',
@@ -143,6 +194,10 @@ describe('game milestone event mapping', () => {
       'table-tennis',
       'space-shooter',
       'link-match',
+      'sokoban',
+      'whack-a-mole',
+      'connect-four',
+      'neon-dodge',
     ].map((id) => ({ id, category: ['arcade'] }));
     const achievements = new Achievements({
       storage: new Storage(new MemoryStorage()),
@@ -164,6 +219,10 @@ describe('game milestone event mapping', () => {
       tableTennisMatchWonEvent('player', 'hard')!,
       spaceShooterWaveReachedEvent(5),
       linkMatchCompletedEvent('hard'),
+      sokobanLevelCompletedEvent('level-1', 2, 2),
+      whackAMoleRoundFinishedEvent(400, 'hard'),
+      connectFourMatchWonEvent('ai', true, 'hard')!,
+      neonDodgeWaveReachedEvent(3),
     ];
     const unlocked: string[] = [];
     for (const event of events) {
@@ -181,6 +240,10 @@ describe('game milestone event mapping', () => {
       'table-tennis-hard-win',
       'space-shooter-wave-5',
       'link-match-hard',
+      'sokoban-par-clear',
+      'whack-a-mole-score-400',
+      'connect-four-hard-ai',
+      'neon-dodge-wave-3',
     ]);
     // Re-reporting is deduplicated and unlocks nothing further.
     for (const event of events) {

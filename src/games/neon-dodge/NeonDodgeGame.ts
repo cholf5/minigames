@@ -1,6 +1,7 @@
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import type { GameModule } from '../../core/GameModule';
 import { storage } from '../../core/Storage';
+import { neonDodgeWaveReachedEvent } from '../milestoneEvents';
 import { neonDodgeControlCue, neonDodgeEventCues } from '../soundCues';
 import { NeonDodgeEngine, type NeonEvent, type RunSummary } from './engine';
 import {
@@ -436,6 +437,7 @@ export class NeonDodgeGame implements GameModule {
           announce = true;
           this.bannerText = `第 ${event.stage} 波`;
           this.bannerMs = BANNER_MS;
+          achievements.reportGameEvent(neonDodgeWaveReachedEvent(event.stage));
           break;
         }
         case 'hit': {

@@ -6,8 +6,9 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
+import { connectFourMatchWonEvent } from '../milestoneEvents';
 import { connectFourControlCue, connectFourDropCue } from '../soundCues';
 import { DIFFICULTIES, chooseColumn } from './ai';
 import {
@@ -334,8 +335,10 @@ export function ConnectFourApp() {
       statsRef.current = next;
       setStats(next);
       store.set('stats', next);
+      const milestone = connectFourMatchWonEvent(mode, result === 'win', difficulty);
+      if (milestone) achievements.reportGameEvent(milestone);
     },
-    [mode, humanColor],
+    [mode, humanColor, difficulty],
   );
 
   // AI turn: the thinking indicator derives from state; compute after a short delay.

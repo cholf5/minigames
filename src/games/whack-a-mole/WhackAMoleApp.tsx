@@ -5,8 +5,9 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
+import { whackAMoleRoundFinishedEvent } from '../milestoneEvents';
 import {
   whackBombCue,
   whackControlCue,
@@ -159,6 +160,9 @@ export function WhackAMoleApp({ controller }: { controller: PauseController }) {
     setBestScores(nextBest);
     store.set(BEST_KEY, nextBest);
     setResult({ result: runResult, best: evaluation.best, isNewBest: evaluation.isNewBest });
+    achievements.reportGameEvent(
+      whackAMoleRoundFinishedEvent(runResult.score, runResult.difficulty),
+    );
   }, []);
 
   const handleEngineEvents = useCallback(

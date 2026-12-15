@@ -10,6 +10,7 @@ export type MinesweeperDifficulty = 'beginner' | 'intermediate' | 'expert';
 export type SudokuDifficulty = Difficulty3 | 'expert';
 export type GomokuOutcome = 'win' | 'loss' | 'draw';
 export type TableTennisWinner = 'player' | 'ai';
+export type ConnectFourMode = 'ai' | 'pvp';
 
 export function snakeScoreEvent(score: number): GameEvent {
   return { gameId: 'snake', type: 'score', score };
@@ -72,4 +73,27 @@ export function spaceShooterWaveReachedEvent(wave: number): GameEvent {
 
 export function linkMatchCompletedEvent(difficulty: Difficulty3): GameEvent {
   return { gameId: 'link-match', type: 'completed', difficulty };
+}
+
+/** Reports a cleared Sokoban level together with its optimal step count. */
+export function sokobanLevelCompletedEvent(levelId: string, steps: number, par: number): GameEvent {
+  return { gameId: 'sokoban', type: 'level-completed', levelId, steps, par };
+}
+
+export function whackAMoleRoundFinishedEvent(score: number, difficulty: Difficulty3): GameEvent {
+  return { gameId: 'whack-a-mole', type: 'round-finished', score, difficulty };
+}
+
+/** Only a human win against the computer reports a match event. */
+export function connectFourMatchWonEvent(
+  mode: ConnectFourMode,
+  humanWon: boolean,
+  difficulty: Difficulty3,
+): GameEvent | null {
+  if (mode !== 'ai' || !humanWon) return null;
+  return { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty };
+}
+
+export function neonDodgeWaveReachedEvent(wave: number): GameEvent {
+  return { gameId: 'neon-dodge', type: 'wave-reached', wave };
 }

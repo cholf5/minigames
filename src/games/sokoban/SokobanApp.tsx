@@ -7,8 +7,9 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { sound } from '../../core';
+import { achievements, sound } from '../../core';
 import { storage } from '../../core/Storage';
+import { sokobanLevelCompletedEvent } from '../milestoneEvents';
 import { sokobanControlCue, sokobanMoveCue } from '../soundCues';
 import {
   SokobanEngine,
@@ -218,6 +219,9 @@ export function SokobanApp() {
           newBest: clear.newBest,
           hasNext: nextLevelId(SOKOBAN_LEVEL_IDS, levelId) !== null,
         });
+        achievements.reportGameEvent(
+          sokobanLevelCompletedEvent(levelId, engine.steps, levelDef.par),
+        );
       }
       setTick((value) => value + 1);
     },

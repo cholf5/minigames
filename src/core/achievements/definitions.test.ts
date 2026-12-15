@@ -26,14 +26,18 @@ const ICON_KEYS = new Set([
   'paddle',
   'rocket',
   'link',
+  'sokoban',
+  'mole',
+  'connect4',
+  'neon',
 ]);
 
 describe('achievement definitions', () => {
-  it('defines 17 achievements: 6 platform and 11 game milestones', () => {
-    expect(ACHIEVEMENTS).toHaveLength(17);
+  it('defines 21 achievements: 6 platform and 15 game milestones', () => {
+    expect(ACHIEVEMENTS).toHaveLength(21);
     expect(ACHIEVEMENTS.filter((item) => item.group === 'platform')).toHaveLength(6);
-    expect(ACHIEVEMENTS.filter((item) => item.group === 'game')).toHaveLength(11);
-    expect(ACHIEVEMENTS_BY_ID.size).toBe(17);
+    expect(ACHIEVEMENTS.filter((item) => item.group === 'game')).toHaveLength(15);
+    expect(ACHIEVEMENTS_BY_ID.size).toBe(21);
   });
 
   it('has unique stable ids and complete fields', () => {
@@ -59,15 +63,14 @@ describe('achievement definitions', () => {
     }
   });
 
-  it('covers the 11 milestone games exactly once with registered games', () => {
-    // Games added after v1.2 may ship without a dedicated milestone; every milestone
-    // game must still be registered and each game has at most one milestone.
+  it('covers the 15 milestone games exactly once with registered games', () => {
+    // Every milestone game must be registered and each game has at most one milestone.
     const gameIds = ACHIEVEMENTS.filter((item) => item.group === 'game').map(
       (item) => item.gameId ?? '',
     );
     const registeredIds = new Set(gameRegistry.getAll().map((game) => game.id));
-    expect(gameIds).toHaveLength(11);
-    expect(new Set(gameIds).size).toBe(11);
+    expect(gameIds).toHaveLength(15);
+    expect(new Set(gameIds).size).toBe(15);
     for (const id of gameIds) expect(registeredIds.has(id)).toBe(true);
   });
 
@@ -107,6 +110,47 @@ describe('achievement definitions', () => {
       gameId: 'brick-breaker',
       type: 'game-won',
     });
+    expect(
+      normalizeGameEvent({
+        gameId: 'sokoban',
+        type: 'level-completed',
+        levelId: 'level-1',
+        steps: 2,
+        par: 2,
+      }),
+    ).toEqual({
+      gameId: 'sokoban',
+      type: 'level-completed',
+      levelId: 'level-1',
+      steps: 2,
+      par: 2,
+    });
+    expect(
+      normalizeGameEvent({
+        gameId: 'whack-a-mole',
+        type: 'round-finished',
+        score: 420,
+        difficulty: 'hard',
+      }),
+    ).toEqual({
+      gameId: 'whack-a-mole',
+      type: 'round-finished',
+      score: 420,
+      difficulty: 'hard',
+    });
+    expect(
+      normalizeGameEvent({
+        gameId: 'connect-four',
+        type: 'match-won',
+        opponent: 'ai',
+        difficulty: 'hard',
+      }),
+    ).toEqual({ gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'hard' });
+    expect(normalizeGameEvent({ gameId: 'neon-dodge', type: 'wave-reached', wave: 3 })).toEqual({
+      gameId: 'neon-dodge',
+      type: 'wave-reached',
+      wave: 3,
+    });
 
     const invalid: unknown[] = [
       null,
@@ -126,6 +170,16 @@ describe('achievement definitions', () => {
       { gameId: 'sudoku', type: 'completed', difficulty: 'nightmare' },
       { gameId: 'link-match', type: 'game-won' },
       { gameId: '2048', type: 'tile-reached' },
+      { gameId: 'sokoban', type: 'level-completed', levelId: '', steps: 2, par: 2 },
+      { gameId: 'sokoban', type: 'level-completed', levelId: 'level-1', steps: 0, par: 2 },
+      { gameId: 'sokoban', type: 'level-completed', levelId: 'level-1', steps: 2, par: 0 },
+      { gameId: 'sokoban', type: 'level-completed', levelId: 'level-1', steps: 2 },
+      { gameId: 'whack-a-mole', type: 'round-finished', score: 420, difficulty: 'expert' },
+      { gameId: 'whack-a-mole', type: 'round-finished', score: '420', difficulty: 'hard' },
+      { gameId: 'connect-four', type: 'match-won', opponent: 'robot' },
+      { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'expert' },
+      { gameId: 'neon-dodge', type: 'wave-reached' },
+      { gameId: 'neon-dodge', type: 'stage-up', wave: 3 },
     ];
     for (const event of invalid) {
       expect(normalizeGameEvent(event)).toBeNull();

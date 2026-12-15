@@ -178,9 +178,41 @@ const GAME_ACHIEVEMENTS: readonly AchievementDefinition[] = [
     icon: 'link',
     gameId: 'link-match',
   },
+  {
+    id: 'sokoban-par-clear',
+    name: '推箱入微',
+    description: '用最优步数完成任意一个推箱子关卡。',
+    group: 'game',
+    icon: 'sokoban',
+    gameId: 'sokoban',
+  },
+  {
+    id: 'whack-a-mole-score-400',
+    name: '地鼠克星',
+    description: '在打地鼠中单局得分达到 400。',
+    group: 'game',
+    icon: 'mole',
+    gameId: 'whack-a-mole',
+  },
+  {
+    id: 'connect-four-hard-ai',
+    name: '连珠妙手',
+    description: '在四子棋中击败困难 AI。',
+    group: 'game',
+    icon: 'connect4',
+    gameId: 'connect-four',
+  },
+  {
+    id: 'neon-dodge-wave-3',
+    name: '霓虹行者',
+    description: '在霓虹躲避中到达第 3 波。',
+    group: 'game',
+    icon: 'neon',
+    gameId: 'neon-dodge',
+  },
 ];
 
-/** All 19 achievements: 6 platform + 11 game milestones. */
+/** All 21 achievements: 6 platform + 15 game milestones. */
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   ...PLATFORM_ACHIEVEMENTS,
   ...GAME_ACHIEVEMENTS,
@@ -266,6 +298,38 @@ export function normalizeGameEvent(raw: unknown): GameEvent | null {
       return type === 'wave-reached' && isFiniteNumber(raw.wave)
         ? { gameId, type, wave: raw.wave }
         : null;
+    case 'sokoban':
+      return type === 'level-completed' &&
+        typeof raw.levelId === 'string' &&
+        raw.levelId.length > 0 &&
+        isFiniteNumber(raw.steps) &&
+        raw.steps >= 1 &&
+        isFiniteNumber(raw.par) &&
+        raw.par >= 1
+        ? { gameId, type, levelId: raw.levelId, steps: raw.steps, par: raw.par }
+        : null;
+    case 'whack-a-mole':
+      return type === 'round-finished' &&
+        isFiniteNumber(raw.score) &&
+        isOneOf(raw.difficulty, DIFFICULTY_3)
+        ? { gameId, type, score: raw.score, difficulty: raw.difficulty as Difficulty3 }
+        : null;
+    case 'connect-four': {
+      if (type !== 'match-won') return null;
+      if (raw.opponent !== 'ai' && raw.opponent !== 'pvp') return null;
+      if (raw.difficulty === undefined) return { gameId, type, opponent: raw.opponent };
+      if (!isOneOf(raw.difficulty, DIFFICULTY_3)) return null;
+      return {
+        gameId,
+        type,
+        opponent: raw.opponent,
+        difficulty: raw.difficulty as Difficulty3,
+      };
+    }
+    case 'neon-dodge':
+      return type === 'wave-reached' && isFiniteNumber(raw.wave)
+        ? { gameId, type, wave: raw.wave }
+        : null;
     default:
       return null;
   }
@@ -302,6 +366,20 @@ export function matchedAchievementIds(event: GameEvent): string[] {
       return event.type === 'wave-reached' && event.wave >= 5 ? ['space-shooter-wave-5'] : [];
     case 'link-match':
       return event.type === 'completed' && event.difficulty === 'hard' ? ['link-match-hard'] : [];
+    case 'sokoban':
+      return event.type === 'level-completed' && event.steps <= event.par
+        ? ['sokoban-par-clear']
+        : [];
+    case 'whack-a-mole':
+      return event.type === 'round-finished' && event.score >= 400
+        ? ['whack-a-mole-score-400']
+        : [];
+    case 'connect-four':
+      return event.type === 'match-won' && event.opponent === 'ai' && event.difficulty === 'hard'
+        ? ['connect-four-hard-ai']
+        : [];
+    case 'neon-dodge':
+      return event.type === 'wave-reached' && event.wave >= 3 ? ['neon-dodge-wave-3'] : [];
     default:
       return [];
   }

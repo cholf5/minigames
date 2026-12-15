@@ -189,6 +189,49 @@ function iconShape(icon: AchievementIconKey) {
           <path d="M6.8 12h.8M16.4 12h.8" strokeWidth="1.6" />
         </>
       );
+    case 'sokoban':
+      return (
+        <>
+          <rect x="4" y="4" width="16" height="16" rx="2.2" />
+          <path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16" strokeWidth="1.1" opacity="0.55" />
+          <path d="m8.2 12.4 2.5 2.5 5.1-5.3" strokeWidth="1.7" />
+        </>
+      );
+    case 'mole':
+      return (
+        <>
+          <path d="M4.2 15.8c0-4.5 3.5-8.1 7.8-8.1s7.8 3.6 7.8 8.1v1.4H4.2v-1.4Z" />
+          <circle cx="9.1" cy="12.4" r="1.15" fill="currentColor" stroke="none" />
+          <circle cx="14.9" cy="12.4" r="1.15" fill="currentColor" stroke="none" />
+          <path d="M12 13.6v1.5" strokeWidth="1.4" />
+          <path d="M2.5 19.6h19" strokeWidth="1.6" />
+          <path d="M7.2 19.6l-.7 1.8M16.8 19.6l.7 1.8" strokeWidth="1.2" />
+        </>
+      );
+    case 'connect4':
+      return (
+        <>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+          <circle cx="7.2" cy="16.4" r="1.7" fill="currentColor" stroke="none" />
+          <circle cx="10.4" cy="13.2" r="1.7" fill="currentColor" stroke="none" />
+          <circle cx="13.6" cy="10" r="1.7" fill="currentColor" stroke="none" />
+          <circle cx="16.8" cy="6.8" r="1.7" fill="currentColor" stroke="none" />
+          <circle cx="7.2" cy="8.2" r="1.1" opacity="0.55" />
+          <circle cx="16.8" cy="16.4" r="1.1" opacity="0.55" />
+        </>
+      );
+    case 'neon':
+      return (
+        <>
+          <path d="M3.2 19.4c3.6-.9 5.2-3.2 6.8-6.2 1.6-3 3.9-4.6 8.1-5.4" opacity="0.6" />
+          <circle cx="15.9" cy="8.2" r="3.1" />
+          <path
+            d="M15.9 3.4v1.5M20.7 8.2h-1.5M19 5.1l-1.1 1.1M19 11.3l-1.1-1.1"
+            strokeWidth="1.3"
+          />
+          <path d="M3.4 20.1 2 21.5" strokeWidth="1.3" />
+        </>
+      );
     default:
       return null;
   }

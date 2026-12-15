@@ -49,11 +49,11 @@ function makeWorld(options: { catalog?: readonly CatalogGame[]; categories?: str
 }
 
 describe('Achievements', () => {
-  it('starts empty with all 17 achievements locked', () => {
+  it('starts empty with all 21 achievements locked', () => {
     const { achievements } = makeWorld();
     const snapshot = achievements.getSnapshot();
     expect(snapshot.unlockedCount).toBe(0);
-    expect(snapshot.totalCount).toBe(17);
+    expect(snapshot.totalCount).toBe(21);
     expect(snapshot.totalPlays).toBe(0);
     expect(snapshot.playedGameIds).toEqual([]);
     expect(snapshot.favoriteCount).toBe(0);
@@ -320,6 +320,45 @@ describe('Achievements', () => {
         ],
         hit: { gameId: 'link-match', type: 'completed', difficulty: 'hard' },
       },
+      {
+        id: 'sokoban-par-clear',
+        below: [
+          {
+            gameId: 'sokoban',
+            type: 'level-completed',
+            levelId: 'level-1',
+            steps: 3,
+            par: 2,
+          },
+        ],
+        hit: {
+          gameId: 'sokoban',
+          type: 'level-completed',
+          levelId: 'level-1',
+          steps: 2,
+          par: 2,
+        },
+      },
+      {
+        id: 'whack-a-mole-score-400',
+        below: [{ gameId: 'whack-a-mole', type: 'round-finished', score: 399, difficulty: 'hard' }],
+        hit: { gameId: 'whack-a-mole', type: 'round-finished', score: 400, difficulty: 'hard' },
+      },
+      {
+        id: 'connect-four-hard-ai',
+        below: [
+          { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'easy' },
+          { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'normal' },
+          { gameId: 'connect-four', type: 'match-won', opponent: 'pvp', difficulty: 'hard' },
+          { gameId: 'connect-four', type: 'match-won', opponent: 'pvp' },
+        ],
+        hit: { gameId: 'connect-four', type: 'match-won', opponent: 'ai', difficulty: 'hard' },
+      },
+      {
+        id: 'neon-dodge-wave-3',
+        below: [{ gameId: 'neon-dodge', type: 'wave-reached', wave: 2 }],
+        hit: { gameId: 'neon-dodge', type: 'wave-reached', wave: 3 },
+      },
     ];
 
     for (const testCase of cases) {
@@ -350,6 +389,10 @@ describe('Achievements', () => {
       { gameId: 'gomoku', type: 'match-won', opponent: 'ai', difficulty: 'legendary' },
       { gameId: 'unknown-game', type: 'score', score: 999 },
       { gameId: 'snake', type: 'completed', difficulty: 'hard' },
+      { gameId: 'sokoban', type: 'level-completed', levelId: '', steps: 2, par: 2 },
+      { gameId: 'whack-a-mole', type: 'round-finished', score: 400, difficulty: 'expert' },
+      { gameId: 'connect-four', type: 'match-won', opponent: 'robot' },
+      { gameId: 'neon-dodge', type: 'wave-reached', wave: Number.NaN },
     ];
     for (const event of bad) {
       expect(() => achievements.reportGameEvent(event as GameEvent)).not.toThrow();

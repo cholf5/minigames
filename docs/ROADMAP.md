@@ -28,11 +28,12 @@
 ### v1.2 — 平台能力（已完成）
 
 - **成就系统**（已完成）：
-  - 核心成就模块（`src/core/Achievements.ts`、`src/core/achievements/`）：17 个原创新成就（6 个平台成就 + 11 个游戏里程碑），持久化到 `mini-games:achievements`，含损坏数据清洗降级、解锁去重与首次时间、订阅/快照接口、解锁通知。
+  - 核心成就模块（`src/core/Achievements.ts`、`src/core/achievements/`）：21 个原创新成就（6 个平台成就 + 15 个游戏里程碑），持久化到 `mini-games:achievements`，含损坏数据清洗降级、解锁去重与首次时间、订阅/快照接口、解锁通知。
   - 统一游戏事件接口 `reportGameEvent(event)`（typed discriminated union）已定义并带测试；`recordPlay(gameId)` 已在 GamePage 接入，收藏变化自动评估平台成就。
   - 成就页面 `#/achievements`、导航栏入口（桌面与移动端）、全局解锁 Toast（可叠加/关闭/aria-live/reduced-motion）；清除本地数据时同步重置。
   - 第一步 Issue：[#18](https://github.com/cholf5/minigames/issues/18)（已完成）。
   - 第二步（已完成）：11 款游戏里程碑上报接入（Snake、扫雷、俄罗斯方块、2048、砖块爆破、五子棋、记忆翻牌、数独、乒乓球、星际防线、连连看），通过 `src/games/milestoneEvents.ts` 纯映射在既有状态跳转点上报并带单测；[#19](https://github.com/cholf5/minigames/issues/19)（已完成）。
+  - 第三步（已完成，第三批 4 款补齐）：新增推箱子（最优步数过关）、打地鼠（单局 400 分）、四子棋（击败困难 AI）、霓虹躲避（到达第 3 波）4 个游戏里程碑，成就总数 17 → 21；沿用统一事件接口与纯映射上报，新增事件校验/匹配与单测；[#29](https://github.com/cholf5/minigames/issues/29)（已完成）。
 - **全局音效**（已完成）：
   - 第一步（已完成）：核心音效模块 `src/core/Sound.ts` + `src/core/sound/cues.ts`（16 个原创命名 cue：`click`、`select`、`move`、`tick`、`score`、`hit`、`bounce`、`flip`、`match`、`error`、`clear`、`powerup`、`shoot`、`wave`、`win`、`lose`，纯 Web Audio API 实时合成，无外部音频文件/CDN/新依赖；懒创建 AudioContext、应用根组件首次 pointerdown/keydown 解锁、主增益平滑跟随设置、同 cue 节流 40ms、并发声部上限 12、失败安全降级）；全局设置新增 `soundEnabled`（默认开）与 `volume`（0–1，默认 0.7），兼容旧版设置并清洗非法值，提供稳定 `subscribe`/`getSnapshot`；设置中心新增「音效」区域（开关、音量滑条、关闭时禁用、试听示例音、清除数据恢复默认）；应用入口首次交互解锁音频；含单元测试。见 [#21](https://github.com/cholf5/minigames/issues/21)（已完成）。
   - 第二步（已完成，见 [#22](https://github.com/cholf5/minigames/issues/22)）：游戏接入（两批，共 11 款）——各游戏仅在 UI/游戏层调用类型安全的命名 cue `sound.play(cueId)`，不自行创建 AudioContext、不引入外部音频资源。
@@ -67,6 +68,7 @@
   - **四子棋**（已完成，第三批）：Canvas 2D + React + 纯规则引擎 + AI，7 列 × 6 行标准棋盘、重力落子、列满判定、横 / 竖 / 两条斜线四连检测与获胜连线坐标、平局、悔棋与回退；三档电脑难度（简单随机择优并偶尔漏防、普通三层搜索、困难六层 alpha-beta 搜索与节点限制），思考状态可见且不长时间阻塞 UI；点击 / 触摸 / 键盘（← → 选列，Enter / 空格落子）落子，棋子下落动画、最后一手标记、悬停 / 键盘选中列预览与列满无效反馈；四连高亮与胜负遮罩（再来一局 / 查看棋盘）、平局处理；人机悔棋回退到玩家上一步并可取消思考中的 AI 落子，双人回退一步；模式 / 难度 / 先后手设置与胜负平战绩（`mini-games:connect-four:stats`）本地持久化；原创立体红黄棋子、棋盘孔位与光影、深浅主题可读、`prefers-reduced-motion` 降级；`src/games/soundCues.ts` 补充四子棋事件 → cue 纯映射与单测；桌面与手机 390 / 320 宽及横屏自适应。见 [#27](https://github.com/cholf5/minigames/issues/27)
   - **霓虹躲避**（已完成，第三批）：Canvas 2D + 纯规则引擎，720×720 原创霓虹竞技场生存躲避；直线弹幕按通道生成保证可躲，追踪光球、扫射激光、旋转刀轮与带安全缺口的冲击环分波次解锁（每 18 秒一波，最高 9 波，生成间隔、速度与弹量逐波提升，激光 / 刀轮 / 冲击环带预警）；3 条命、受击短暂无敌并清空场上障碍；生存每秒 +12、擦弹 +6，连击每 4 层提升得分倍率（最高 ×5），能量球 +40 分 / 能量 +25（满 100 自动获得护盾），护盾道具 +80 分 / 3.5 秒护盾；得分、存活时间、波次、擦弹、最大连击与最高分（`mini-games:neon-dodge:high-score`）本地持久化，开始 / 暂停冻结 / 结算 / 重开与刷新后最高分保留；键盘方向键 / WASD、鼠标移动与触摸拖动（跟手不跳、不滚屏），桌面与手机竖屏 / 横屏自适应（短横屏采用侧栏 HUD，方形逻辑场地等比缩放居中，帧间隔钳制 + 8ms 子步进防穿透）；原创深色网格背景、发光玩家与拖尾、多色霓虹弹幕 / 激光 / 刀轮 / 冲击环、粒子、受击闪屏与轻震、护盾 / 能量球视觉、HUD 与开始 / 结算遮罩，`prefers-reduced-motion` 降级；`src/games/soundCues.ts` 补充霓虹躲避事件 → cue 纯映射与单测。见 [#28](https://github.com/cholf5/minigames/issues/28)
 - v1.3 游戏扩充第三批 4 款（推箱子、打地鼠、四子棋、霓虹躲避）已全部完成。
+- **第三批成就补齐**（已完成）：为推箱子、打地鼠、四子棋、霓虹躲避各补 1 个专属里程碑（最优步数过关、单局 400 分、击败困难 AI、到达第 3 波），成就总数 17 → 21，全部 15 款游戏均有里程碑；成就页与 Toast 自动展示，原有 17 个成就 id/行为不变。见 [#29](https://github.com/cholf5/minigames/issues/29)。
 
 ### 持续质量项
 

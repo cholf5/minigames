@@ -18,7 +18,11 @@ export type AchievementIconKey =
   | 'sudoku'
   | 'paddle'
   | 'rocket'
-  | 'link';
+  | 'link'
+  | 'sokoban'
+  | 'mole'
+  | 'connect4'
+  | 'neon';
 
 /** Catalog entry needed to evaluate platform achievements (matches `GameMetadata`). */
 export interface CatalogGame {
@@ -86,7 +90,27 @@ export type GameEvent =
   | { gameId: 'sudoku'; type: 'completed'; difficulty: Difficulty3 | 'expert' }
   | { gameId: 'table-tennis'; type: 'match-won'; difficulty: Difficulty3 }
   | { gameId: 'space-shooter'; type: 'wave-reached'; wave: number }
-  | { gameId: 'link-match'; type: 'completed'; difficulty: Difficulty3 };
+  | { gameId: 'link-match'; type: 'completed'; difficulty: Difficulty3 }
+  | {
+      gameId: 'sokoban';
+      type: 'level-completed';
+      levelId: string;
+      steps: number;
+      par: number;
+    }
+  | {
+      gameId: 'whack-a-mole';
+      type: 'round-finished';
+      score: number;
+      difficulty: Difficulty3;
+    }
+  | {
+      gameId: 'connect-four';
+      type: 'match-won';
+      opponent: 'ai' | 'pvp';
+      difficulty?: Difficulty3;
+    }
+  | { gameId: 'neon-dodge'; type: 'wave-reached'; wave: number };
 
 export interface StoredStats {
   totalPlays: number;
