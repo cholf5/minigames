@@ -1,5 +1,6 @@
 import { GameRegistry } from '../core/GameRegistry';
 import { metadata as game2048Metadata } from './2048/metadata';
+import { metadata as brickBreakerMetadata } from './brick-breaker/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { metadata as snakeMetadata } from './snake/metadata';
 import { metadata as tetrisMetadata } from './tetris/metadata';
@@ -24,5 +25,9 @@ export const gameRegistry = new GameRegistry([
   {
     metadata: game2048Metadata,
     load: () => import('./2048').then((module) => module.createGame),
+  },
+  {
+    metadata: brickBreakerMetadata,
+    load: () => import('./brick-breaker').then((module) => module.createGame),
   },
 ]);

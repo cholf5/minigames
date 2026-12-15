@@ -16,6 +16,7 @@
   - **Tetris**（Canvas 2D）：7-bag 随机、SRS 旋转与踢墙、幽灵落点、下一个预览、锁定延迟、等级加速、触屏按钮。
 - **v1.3 新游戏**：
   - **2048**（React + 纯规则引擎）：方向键 / WASD / 触摸滑动，相同数字合并计分、最高分本地保存、合成 2048 后可继续挑战、无路可走时结束并可重开。
+  - **砖块爆破**（Phaser 3 + 纯规则引擎）：鼠标 / 触摸拖动与键盘控制挡板，多段血量彩色砖块、3 个原创关卡逐关加速、3 条生命、最高分本地保存，支持暂停 / 继续与胜负重开。
 
 ## 技术栈
 
@@ -53,6 +54,7 @@ src/
 │   ├── minesweeper/  # React 实现
 │   ├── tetris/       # Canvas 2D + 纯规则引擎
 │   ├── 2048/         # React + 纯规则引擎
+│   ├── brick-breaker/ # Phaser 3 + 纯规则引擎
 │   ├── categories.ts # 分类元数据
 │   └── registry.ts   # 游戏注册表
 ├── pages/        # LobbyPage / GamePage / NotFoundPage

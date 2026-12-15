@@ -414,6 +414,28 @@
   }
 }
 
+/* ---------- Brick Breaker (打砖块) ---------- */
+.brick-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: radial-gradient(120% 90% at 50% 0%, #0c1730 0%, #070b14 72%);
+}
+
+.brick-phaser-host {
+  position: absolute;
+  inset: 0;
+}
+
+.brick-phaser-host canvas {
+  display: block;
+  touch-action: none;
+}
+
 /* ---------- Scrollbars (subtle) ---------- */
 * {
   scrollbar-width: thin;
