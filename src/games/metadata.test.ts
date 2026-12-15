@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, getCategory, isCategoryId } from './categories';
+import { metadata as game2048Metadata } from './2048/metadata';
 import { metadata as minesweeperMetadata } from './minesweeper/metadata';
 import { gameRegistry } from './registry';
 import { metadata as snakeMetadata } from './snake/metadata';
@@ -8,17 +9,19 @@ import { metadata as tetrisMetadata } from './tetris/metadata';
 describe('built-in game metadata', () => {
   const games = gameRegistry.getAll();
 
-  it('registers the three MVP games', () => {
-    expect(games.map((game) => game.id)).toEqual(['snake', 'minesweeper', 'tetris']);
+  it('registers the built-in games', () => {
+    expect(games.map((game) => game.id)).toEqual(['snake', 'minesweeper', 'tetris', '2048']);
     expect(gameRegistry.has('snake')).toBe(true);
     expect(gameRegistry.has('minesweeper')).toBe(true);
     expect(gameRegistry.has('tetris')).toBe(true);
+    expect(gameRegistry.has('2048')).toBe(true);
   });
 
   it('matches the metadata exported by each game entry', () => {
     expect(gameRegistry.get('snake')).toBe(snakeMetadata);
     expect(gameRegistry.get('minesweeper')).toBe(minesweeperMetadata);
     expect(gameRegistry.get('tetris')).toBe(tetrisMetadata);
+    expect(gameRegistry.get('2048')).toBe(game2048Metadata);
   });
 
   it('satisfies metadata rules', () => {

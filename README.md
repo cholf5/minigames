@@ -14,6 +14,8 @@
   - **Snake**（Phaser 3）：键盘 / 滑动 / 虚拟方向键，速度随长度提升，最高分保存。
   - **Minesweeper**（React）：初级 / 中级 / 高级，首次点击安全、洪水展开、插旗、数字和弦、最佳用时。
   - **Tetris**（Canvas 2D）：7-bag 随机、SRS 旋转与踢墙、幽灵落点、下一个预览、锁定延迟、等级加速、触屏按钮。
+- **v1.3 新游戏**：
+  - **2048**（React + 纯规则引擎）：方向键 / WASD / 触摸滑动，相同数字合并计分、最高分本地保存、合成 2048 后可继续挑战、无路可走时结束并可重开。
 
 ## 技术栈
 
@@ -50,6 +52,7 @@ src/
 │   ├── snake/        # Phaser 3 实现
 │   ├── minesweeper/  # React 实现
 │   ├── tetris/       # Canvas 2D + 纯规则引擎
+│   ├── 2048/         # React + 纯规则引擎
 │   ├── categories.ts # 分类元数据
 │   └── registry.ts   # 游戏注册表
 ├── pages/        # LobbyPage / GamePage / NotFoundPage
