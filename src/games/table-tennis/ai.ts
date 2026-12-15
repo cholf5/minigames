@@ -15,9 +15,9 @@ export interface AiConfig {
 }
 
 export const AI_CONFIGS: Record<Difficulty, AiConfig> = {
-  easy: { reactionMs: 330, maxSpeed: 310, errorRange: 115, prediction: false, deadZone: 14 },
-  normal: { reactionMs: 160, maxSpeed: 470, errorRange: 52, prediction: true, deadZone: 8 },
-  hard: { reactionMs: 60, maxSpeed: 700, errorRange: 14, prediction: true, deadZone: 4 },
+  easy: { reactionMs: 330, maxSpeed: 310, errorRange: 200, prediction: false, deadZone: 14 },
+  normal: { reactionMs: 160, maxSpeed: 470, errorRange: 150, prediction: true, deadZone: 8 },
+  hard: { reactionMs: 60, maxSpeed: 700, errorRange: 110, prediction: true, deadZone: 4 },
 };
 
 export interface AiBallState {
@@ -75,6 +75,8 @@ export class AiController {
   private config: AiConfig;
   private target: number;
   private reactionTimer = 0;
+  /** Aim error committed for the current incoming shot; resampled on the next approach. */
+  private shotError: number | null = null;
   private readonly random: () => number;
 
   constructor(difficulty: Difficulty, random: () => number, courtWidth = 600) {
@@ -86,11 +88,13 @@ export class AiController {
   setDifficulty(difficulty: Difficulty): void {
     this.config = AI_CONFIGS[difficulty];
     this.reactionTimer = 0;
+    this.shotError = null;
   }
 
   reset(centreAcross: number): void {
     this.target = centreAcross;
     this.reactionTimer = 0;
+    this.shotError = null;
   }
 
   getTarget(): number {
@@ -129,17 +133,25 @@ export class AiController {
 
   private chooseTarget(input: AiInput, min: number, max: number): number {
     const { ball, courtWidth, interceptAlong, serving } = input;
-    if (serving) return courtWidth / 2;
-    let base: number;
-    if (ball.vAlong > 0 && ball.along <= interceptAlong) {
-      base = this.config.prediction
-        ? predictAcrossAt(ball, interceptAlong, courtWidth)
-        : ball.across + ball.vAcross * 0.05;
-    } else {
-      // Ball is heading away (or already behind): drift back toward the middle, shadowing it slightly.
-      base = courtWidth / 2 + (ball.across - courtWidth / 2) * 0.2;
+    if (serving) {
+      this.shotError = null;
+      return courtWidth / 2;
     }
-    const error = (this.random() * 2 - 1) * this.config.errorRange;
-    return clamp(base + error, min, max);
+    const approaching = ball.vAlong > 0 && ball.along <= interceptAlong;
+    if (!approaching) {
+      // Ball is heading away (or already behind): drift back toward the middle, shadowing it slightly,
+      // and wait for the next incoming shot to commit a fresh aim error.
+      this.shotError = null;
+      const base = courtWidth / 2 + (ball.across - courtWidth / 2) * 0.2;
+      const error = (this.random() * 2 - 1) * this.config.errorRange;
+      return clamp(base + error, min, max);
+    }
+    if (this.shotError === null) {
+      this.shotError = (this.random() * 2 - 1) * this.config.errorRange;
+    }
+    const base = this.config.prediction
+      ? predictAcrossAt(ball, interceptAlong, courtWidth)
+      : ball.across + ball.vAcross * 0.05;
+    return clamp(base + this.shotError, min, max);
   }
 }

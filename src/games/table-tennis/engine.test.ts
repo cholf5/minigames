@@ -49,6 +49,44 @@ function advance(engine: TableTennisEngine, ms: number, step = 4): void {
   }
 }
 
+/** Plays a full match with a paddle that tracks every incoming ball and angles returns away from the AI. */
+function playPerfectMatch(difficulty: Difficulty, seed: number): TableTennisEngine {
+  const engine = new TableTennisEngine({ random: mulberry32(seed), difficulty });
+  let elapsed = 0;
+  while (engine.status !== 'gameover' && elapsed < 180000) {
+    if (engine.ball.vAlong < 0) {
+      // Track the incoming ball with a slight edge bias to angle returns away from the AI.
+      const offset = engine.ball.across > COURT_WIDTH / 2 ? -50 : 50;
+      engine.setPlayerAcross(engine.ball.across + offset);
+    }
+    engine.update(16);
+    elapsed += 16;
+  }
+  return engine;
+}
+
+/** Plays a match with a speed-limited player that reacts to the ball 110ms late. */
+function playLaggedMatch(difficulty: Difficulty, seed: number): TableTennisEngine {
+  const engine = new TableTennisEngine({ random: mulberry32(seed), difficulty });
+  let elapsed = 0;
+  const queue: Array<{ t: number; across: number }> = [];
+  let paddle = COURT_WIDTH / 2;
+  while (engine.status !== 'gameover' && elapsed < 180000) {
+    const ball = engine.ball;
+    queue.push({ t: elapsed, across: ball.across + (ball.across > COURT_WIDTH / 2 ? -50 : 50) });
+    while (queue.length > 0 && queue[0]!.t < elapsed - 110) queue.shift();
+    if (ball.vAlong < 0) {
+      const diff = queue[0]!.across - paddle;
+      const step = PLAYER_PADDLE_SPEED * 0.016;
+      paddle += Math.sign(diff) * Math.min(Math.abs(diff), step);
+      engine.setPlayerAcross(paddle);
+    }
+    engine.update(16);
+    elapsed += 16;
+  }
+  return engine;
+}
+
 function hitPlayerPaddle(
   engine: TableTennisEngine,
   acrossOffset = 0,
@@ -520,22 +558,47 @@ describe('scoring, serves and game over', () => {
     expect(a.playerAcross).toBe(b.playerAcross);
   });
 
-  it('can play a complete match to a winner with a perfect player', () => {
-    const engine = new TableTennisEngine({ random: mulberry32(7), difficulty: 'easy' });
-    let elapsed = 0;
-    while (engine.status !== 'gameover' && elapsed < 180000) {
-      if (engine.ball.vAlong < 0) {
-        // Track the incoming ball with a slight edge bias to angle returns away from the AI.
-        const offset = engine.ball.across > COURT_WIDTH / 2 ? -50 : 50;
-        engine.setPlayerAcross(engine.ball.across + offset);
-      }
-      engine.update(16);
-      elapsed += 16;
+  it('can play a complete match to a winner with a perfect player on every difficulty', () => {
+    for (const difficulty of ['easy', 'normal', 'hard'] as Difficulty[]) {
+      const engine = playPerfectMatch(difficulty, 7);
+      expect(engine.status, difficulty).toBe('gameover');
+      expect(engine.winner, difficulty).toBe('player');
+      expect(engine.score.player, difficulty).toBe(engine.winningScore);
+      expect(engine.matchLongestRally, difficulty).toBeGreaterThan(0);
     }
-    expect(engine.status).toBe('gameover');
-    expect(engine.winner).toBe('player');
-    expect(engine.score.player).toBe(engine.winningScore);
-    expect(engine.matchLongestRally).toBeGreaterThan(0);
+  });
+
+  it('returns more balls on harder difficulties while remaining beatable by a perfect player', () => {
+    const averageLongest = (difficulty: Difficulty): number => {
+      let total = 0;
+      for (let seed = 1; seed <= 5; seed += 1) {
+        total += playPerfectMatch(difficulty, seed).matchLongestRally;
+      }
+      return total / 5;
+    };
+    const easy = averageLongest('easy');
+    const normal = averageLongest('normal');
+    const hard = averageLongest('hard');
+    expect(easy).toBeLessThan(normal);
+    expect(normal).toBeLessThan(hard);
+    expect(hard).toBeGreaterThan(3);
+  });
+
+  it('keeps all difficulties beatable by a lagging player with player win rate dropping on hard', () => {
+    const wins = (difficulty: Difficulty): number => {
+      let total = 0;
+      for (let seed = 1; seed <= 10; seed += 1) {
+        if (playLaggedMatch(difficulty, seed).winner === 'player') total += 1;
+      }
+      return total;
+    };
+    const easy = wins('easy');
+    const normal = wins('normal');
+    const hard = wins('hard');
+    expect(easy).toBe(10);
+    expect(normal).toBeGreaterThanOrEqual(8);
+    expect(hard).toBeGreaterThan(0);
+    expect(normal - hard).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -609,6 +672,28 @@ describe('AI paddle decision making', () => {
     expect(targetFor('easy', 1)).toBeCloseTo(300 + AI_CONFIGS.easy.errorRange, 5);
     expect(targetFor('hard', 1)).toBeCloseTo(300 + AI_CONFIGS.hard.errorRange, 5);
     expect(targetFor('easy', 1) - 300).toBeGreaterThan(targetFor('hard', 1) - 300);
+  });
+
+  it('commits one aim error per incoming shot and resamples on the next approach', () => {
+    const values = [0, 1, 1];
+    let calls = 0;
+    const controller = new AiController('hard', () => values[calls++]!, COURT_WIDTH);
+    const incoming = baseInput();
+    const step = AI_CONFIGS.hard.reactionMs + 1;
+    controller.update(step, incoming);
+    expect(calls).toBe(1);
+    expect(controller.getTarget()).toBeCloseTo(300 - AI_CONFIGS.hard.errorRange, 5);
+    // Further target refreshes during the same approach keep the committed error.
+    controller.update(step, incoming);
+    expect(calls).toBe(1);
+    expect(controller.getTarget()).toBeCloseTo(300 - AI_CONFIGS.hard.errorRange, 5);
+    // Ball heads away: the shot ends and the next approach draws a fresh error.
+    const away = baseInput({ ball: { ...baseInput().ball, vAlong: -520 } });
+    controller.update(step, away);
+    expect(calls).toBe(2);
+    controller.update(step, incoming);
+    expect(calls).toBe(3);
+    expect(controller.getTarget()).toBeCloseTo(300 + AI_CONFIGS.hard.errorRange, 5);
   });
 
   it('moves faster on harder difficulties', () => {
