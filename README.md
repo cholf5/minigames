@@ -13,6 +13,7 @@
 - **PWA 与离线游玩**：提供 Web App Manifest（standalone、主题色、原创 192/512 与 maskable 图标、apple-touch-icon）与手写 Service Worker（无新依赖）。生产构建自动生成带内容 hash 版本号的预缓存清单，首次访问后即可离线打开大厅、游玩全部 15 款游戏（含懒加载 chunk 与 Phaser）、刷新任意路由；新增构建版本后旧缓存自动清理。
 - **本地数据**：最高分、设置（主题/音效/音量）、收藏、最近游玩、成就与游玩统计保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
 - **响应式与主题**：支持桌面端、手机竖屏/横屏；深色 / 浅色 / 跟随系统主题；游戏页面支持全屏。
+- **工程效率工具**：`pnpm new:game` 生成 React / Canvas / Phaser 三种可玩脚手架（含原创封面、纯引擎与单测）并自动登记注册表与 metadata 测试；`pnpm run doctor` 静态体检元数据、资源、生命周期、注册表与引擎纯度，CI 在构建前执行。
 - **MVP 游戏**：
   - **Snake**（Phaser 3）：键盘 / 滑动 / 虚拟方向键，速度随长度提升，最高分保存。
   - **Minesweeper**（React）：初级 / 中级 / 高级，首次点击安全、洪水展开、插旗、数字和弦、最佳用时。
@@ -53,6 +54,8 @@ pnpm lint       # ESLint
 pnpm build      # 类型检查 + 生产构建（输出 dist/，含 dist/sw.js 与预缓存清单）
 pnpm preview    # 本地预览生产构建（PWA/离线需在 preview 或部署环境验证）
 pnpm icons      # 重新生成 public/icons/ 下的原创 PNG 图标
+pnpm new:game   # 生成新游戏脚手架并自动注册，如 pnpm new:game star-catcher --type canvas
+pnpm run doctor # 游戏体检：元数据 / 资源 / 注册表 / 引擎纯度静态检查
 pnpm format     # Prettier 格式化
 ```
 
@@ -89,7 +92,10 @@ public/
 ├── icons/        # 原创 PNG 图标（192/512、maskable、apple-touch-icon）
 └── favicon.svg
 scripts/
-└── generate-icons.mjs   # 纯 Node 图标生成脚本（pnpm icons）
+├── generate-icons.mjs   # 纯 Node 图标生成脚本（pnpm icons）
+├── new-game.mjs         # 游戏脚手架（pnpm new:game）
+├── doctor.mjs           # 游戏体检（pnpm run doctor）
+└── lib/                 # 生成器 / doctor 的可测辅助模块与单测 fixture
 docs/
 ├── ROADMAP.md    # 路线图与 GitHub Issues 跟踪
 └── QA.md         # 质量验证报告（回归/全屏/触屏/兼容性）与手工检查清单
@@ -97,12 +103,18 @@ docs/
 
 ## 新增游戏
 
-1. 在 `src/games/<id>/` 创建目录：`metadata.ts`、`cover.svg`、`index.ts`（导出 `metadata` 与 `createGame`）以及游戏实现与规则引擎。
-2. 在 `src/games/registry.ts` 增加一条注册记录。
-3. 补充规则测试，运行 `pnpm test && pnpm lint && pnpm typecheck && pnpm build`。
-4. 启动 `pnpm dev` 实际游玩验证，并检查切换游戏后无残留资源。
+推荐使用脚手架：
 
-详细规范见 [AGENTS.md](./AGENTS.md)。
+```bash
+pnpm new:game star-catcher --name "星之追逐" --type canvas --category action,casual
+```
+
+1. 生成器创建 `src/games/<id>/`：`metadata.ts`、`cover.svg`、`index.ts`、纯规则 `engine.ts` + `engine.test.ts`、`styles.css` 与可玩的 `GameModule`（React 含 `App.tsx`，Phaser 含 Scene），并自动在 `registry.ts` 注册动态 import、同步 `metadata.test.ts`。
+2. 替换示例规则与界面，在游戏层接入 `sound.play`、`achievements.reportGameEvent`、`storage.game`；不要在纯引擎文件中访问 DOM 或平台能力。
+3. 运行 `pnpm test && pnpm lint && pnpm typecheck && pnpm build && pnpm run doctor`。
+4. 启动 `pnpm dev` 实际游玩验证，并检查切换游戏后无残留资源；最后更新 README 与 ROADMAP。
+
+手工创建时同样需要补齐上述文件、一条懒加载注册项与 metadata 测试断言。详细规范见 [AGENTS.md](./AGENTS.md)。
 
 ## 部署到 GitHub Pages
 

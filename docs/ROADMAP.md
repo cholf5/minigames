@@ -70,6 +70,12 @@
 - v1.3 游戏扩充第三批 4 款（推箱子、打地鼠、四子棋、霓虹躲避）已全部完成。
 - **第三批成就补齐**（已完成）：为推箱子、打地鼠、四子棋、霓虹躲避各补 1 个专属里程碑（最优步数过关、单局 400 分、击败困难 AI、到达第 3 波），成就总数 17 → 21，全部 15 款游戏均有里程碑；成就页与 Toast 自动展示，原有 17 个成就 id/行为不变。见 [#29](https://github.com/cholf5/minigames/issues/29)。
 
+### v1.4 — 工程效率工具（已完成）
+
+- **`pnpm new:game <id>` 游戏脚手架**（已完成）：纯 Node ESM（`scripts/new-game.mjs` + `scripts/lib/`，无新依赖）。支持 `--name`、`--description`、`--type react|canvas|phaser`、`--category`、`--help`；生成 `metadata.ts`、原创封面 `cover.svg`、`index.ts`、纯规则 `engine.ts` + `engine.test.ts`、`styles.css` 与可玩的 GameModule（React 含 `App.tsx`，Phaser 含 Scene）。三类模板均支持暂停 / 继续、键盘与触控、深浅主题和移动端布局；Phaser 模板复用 `phaserLifecycle` 的创建 / 销毁约定并启用 RESIZE、noAudio 与动态加载。生成器自动在 `registry.ts` 追加动态 import、同步 `metadata.test.ts` 的 id 列表与断言；写入采用暂存目录 + 文本备份回滚，已存在的 id / 目录直接拒绝。附 16 项生成器单测（参数校验、三类模板、注册表文本更新、失败回滚）。
+- **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当前 15 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
+- 新增 24 项工具单测（`scripts/*.test.mjs`），三类脚手架均在仓库中实际生成、通过 `pnpm test` / `lint` / `typecheck` / `build` / `pnpm run doctor` 后在浏览器中验证挂载与键盘操作，随后清理，未提交临时游戏。见 [#30](https://github.com/cholf5/minigames/issues/30)（已完成）。
+
 ### 持续质量项
 
 质量报告与手工检查清单见 [docs/QA.md](./QA.md)。

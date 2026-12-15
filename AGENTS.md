@@ -19,9 +19,13 @@ pnpm typecheck    # tsc --noEmit
 pnpm build        # tsc --noEmit && vite build -> dist/
 pnpm preview      # serve dist/ locally
 pnpm format       # Prettier write
+pnpm new:game <id> # scaffold a game folder + register it
+pnpm run doctor   # static health check for every game
 ```
 
 pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package.json` allows it. Do not remove.
+
+`pnpm doctor` is pnpm's own built-in diagnostic command and takes precedence over package scripts; this project's game check is therefore `pnpm run doctor` (the `doctor` script in `package.json`).
 
 ## Solution shape
 
@@ -33,7 +37,7 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 - `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
 - `src/pwa/` — PWA support: `precache.ts` (precache path filtering + content-derived cache version hash), `swSource.ts` (generated service worker + cache naming), `buildPlugin.ts` (Vite build plugin emitting `dist/sw.js`), `register.ts` (production-only registration).
 - `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
-- `public/` — favicon, `manifest.webmanifest`, generated PNG icons in `public/icons/`, static assets. `scripts/generate-icons.mjs` — pure-Node icon generator (`pnpm icons`). `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
+- `public/` — favicon, `manifest.webmanifest`, generated PNG icons in `public/icons/`, static assets. `scripts/generate-icons.mjs` — pure-Node icon generator (`pnpm icons`); `scripts/new-game.mjs` + `scripts/lib/new-game/` — game scaffold; `scripts/doctor.mjs` + `scripts/lib/doctor.mjs` — game health check. `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
 
 ## Contracts
 
@@ -120,10 +124,25 @@ interface GameMetadata {
 
 ## Testing conventions
 
-- Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG).
+- Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG). Tooling tests live in `scripts/**/*.test.mjs` and use temp fixtures.
 - Cover: registry, metadata validity, storage isolation/corruption, recent plays, favorites, settings/theme resolution, library filtering, GameManager lifecycle/errors/races/resource cleanup, game rule engines (snake, minesweeper, tetris), and PWA (`src/pwa/*.test.ts`: precache filtering/version hashing, cache cleanup, SW source, build plugin output, registration/update reload, manifest/icon validation).
 - For UI/runtime changes, also run the app (`pnpm dev` or `pnpm preview`) and play each affected game; unit tests do not exercise Phaser/Canvas/React rendering.
 - `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` must pass before committing.
+
+## Developer tooling
+
+- **`pnpm new:game <id>`** — scaffolds `src/games/<id>/` and updates `registry.ts` + `metadata.test.ts`.
+  - Options: `--name`, `--description`, `--type react|canvas|phaser` (default `react`), `--category a,b`, `--help`.
+  - Generates `metadata.ts`, `index.ts`, original `cover.svg`, pure `engine.ts` + `engine.test.ts`, `styles.css`, and a playable GameModule implementation (`App.tsx` for React, scene for Phaser). All templates support pause/resume, keyboard/touch input, theme tokens and mobile layouts; Phaser uses `phaserLifecycle`, `RESIZE`, `noAudio: true` and lazy loading.
+  - Refuses existing directories/ids and rolls back both text files if writing fails; the generated code must pass `pnpm run doctor` and all checks out of the box.
+  - Never commit the generated demo unchanged: replace the demo rules, wire sound/achievements/storage, then update README/ROADMAP.
+- **`pnpm run doctor`** — static check for every game (CI runs it before Build; non-zero exit on errors):
+  - required files (`metadata.ts`, `index.ts`, `cover.svg`, at least one test), id consistency, metadata rules, valid categories, cover `viewBox`;
+  - registry uses dynamic imports, entries and folders match one-to-one, `metadata.test.ts` id list agrees;
+  - no external URLs / remote fonts / CDNs / external audio, no direct `localStorage`, no self-created `AudioContext`;
+  - no `sound.play`, `achievements.*`, `document` or `window` in pure `engine.ts` files;
+  - Phaser only in registered game folders that follow the `phaserLifecycle` / `RESIZE` / `noAudio` / `parent` conventions.
+  - Reports include file paths and line numbers. Game code stays untouched by the doctor; fix the violation or the scanner rule with tests (`scripts/*.test.mjs`).
 
 ## GitHub Pages deploy
 
@@ -135,8 +154,8 @@ interface GameMetadata {
 ## Adding a game (standard flow)
 
 1. Read this file and one existing game (`src/games/tetris/` for Canvas/engine+tests, `src/games/minesweeper/` for React, `src/games/snake/` for Phaser).
-2. Create `src/games/<id>/`: `metadata.ts` (+ `cover.svg`), `index.ts`, implementation and `engine.ts` if there is game logic. Keep all resources inside the folder.
-3. Register one entry in `src/games/registry.ts`; do not modify lobby/core logic or other games.
-4. Add engine tests in `src/games/<id>/engine.test.ts`; `src/games/metadata.test.ts` validates metadata automatically (update its expected id list). Game assets and lazy chunks are precached automatically by the PWA build plugin.
-5. Run `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`.
-6. Start `pnpm dev`, open the game, verify play/restart/pause/exit/mobile controls, then switch to another game and back to confirm cleanup (no console errors, no leftover canvas/timers).
+2. Run `pnpm new:game <id> --name "<中文名>" --description "<描述>" --type react|canvas|phaser --category a,b`. It creates the folder, original cover, engine + tests, playable module, and updates `registry.ts` + `metadata.test.ts` atomically. (Manual route: create the same files and add one lazy registry entry plus the metadata-test id/assertions yourself.)
+3. Replace the demo engine and UI with the real rules; keep shared resources inside the folder and add sound/achievements/storage in the game layer per the contracts above.
+4. Run `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm run doctor`.
+5. Start `pnpm dev`, open the game, verify play/restart/pause/exit/mobile controls, then switch to another game and back to confirm cleanup (no console errors, no leftover canvas/timers).
+6. Update `README.md` and `docs/ROADMAP.md`; game assets and lazy chunks are precached automatically by the PWA build plugin.
