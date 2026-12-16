@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="色彩牌对战">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2b23"/>
+      <stop offset="0.55" stop-color="#0b201b"/>
+      <stop offset="1" stop-color="#131129"/>
+    </linearGradient>
+    <radialGradient id="table" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1b5b46" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0d3428" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7b86"/>
+      <stop offset="1" stop-color="#c92240"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset="1" stop-color="#e0a112"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79eda9"/>
+      <stop offset="1" stop-color="#14934f"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#86b8ff"/>
+      <stop offset="1" stop-color="#2455c9"/>
+    </linearGradient>
+    <linearGradient id="darkcard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26314f"/>
+      <stop offset="1" stop-color="#0d1324"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <ellipse cx="452" cy="186" rx="240" ry="150" fill="url(#table)"/>
+  <circle cx="80" cy="330" r="140" fill="#f4c430" opacity="0.05"/>
+  <circle cx="610" cy="40" r="130" fill="#4f8ef7" opacity="0.07"/>
+
+  <!-- fanned cards -->
+  <g filter="url(#soft)" font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">
+    <g transform="translate(430 172) rotate(-22)">
+      <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#blue)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <rect x="-41" y="-61" width="82" height="122" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.3"/>
+      <path d="M-14 16 h24 a12 12 0 0 0 0 -24 h-12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 8 l10 -16 10 16 z" fill="#ffffff" transform="translate(-19 -2)"/>
+      <text x="-34" y="-38" fill="#ffffff" font-size="17" font-weight="800">⇄</text>
+      <text x="18" y="52" fill="#ffffff" font-size="17" font-weight="800" transform="rotate(180)">⇄</text>
+    </g>
+    <g transform="translate(392 168) rotate(-10)">
+      <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#green)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <rect x="-41" y="-61" width="82" height="122" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="0" y="12" fill="#ffffff" font-size="40" font-weight="900" text-anchor="middle">+2</text>
+      <text x="-35" y="-36" fill="#ffffff" font-size="16" font-weight="800">+2</text>
+      <text x="35" y="50" fill="#ffffff" font-size="16" font-weight="800" text-anchor="end">+2</text>
+    </g>
+    <g transform="translate(478 168) rotate(9)">
+      <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#yellow)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <rect x="-41" y="-61" width="82" height="122" rx="8" fill="none" stroke="#3b2a06" stroke-opacity="0.25"/>
+      <circle cx="0" cy="0" r="22" fill="none" stroke="#3b2a06" stroke-width="6"/>
+      <line x1="-15" y1="15" x2="15" y2="-15" stroke="#3b2a06" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(524 176) rotate(20)">
+      <rect x="-48" y="-68" width="96" height="136" rx="12" fill="url(#red)" stroke="#ffffff" stroke-opacity="0.5"/>
+      <rect x="-41" y="-61" width="82" height="122" rx="8" fill="none" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="0" y="16" fill="#ffffff" font-size="54" font-weight="900" text-anchor="middle">7</text>
+      <text x="-34" y="-37" fill="#ffffff" font-size="17" font-weight="800">7</text>
+      <text x="34" y="51" fill="#ffffff" font-size="17" font-weight="800" text-anchor="end">7</text>
+    </g>
+    <g transform="translate(566 190) rotate(31)">
+      <rect x="-46" y="-65" width="92" height="130" rx="12" fill="url(#darkcard)" stroke="#ffffff" stroke-opacity="0.45"/>
+      <circle cx="0" cy="-4" r="27" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"/>
+      <path d="M0 -31 A27 27 0 0 1 27 -4 L0 -4 Z" fill="#ef4b5f"/>
+      <path d="M27 -4 A27 27 0 0 1 0 23 L0 -4 Z" fill="#35c777"/>
+      <path d="M0 23 A27 27 0 0 1 -27 -4 L0 -4 Z" fill="#4f8ef7"/>
+      <path d="M-27 -4 A27 27 0 0 1 0 -31 L0 -4 Z" fill="#f5c542"/>
+      <circle cx="0" cy="-4" r="9" fill="#0d1324"/>
+      <text x="0" y="48" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">+4</text>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="'PingFang SC','Microsoft YaHei',system-ui,sans-serif">
+    <rect x="38" y="40" width="128" height="34" rx="17" fill="#0a1a16" fill-opacity="0.7" stroke="#f5c542" stroke-opacity="0.45"/>
+    <text x="54" y="62" fill="#f7d774" font-size="12" font-weight="800" letter-spacing="2">CARD · DUEL</text>
+    <text x="36" y="128" fill="#f8fafc" font-size="42" font-weight="900" letter-spacing="1">色彩牌对战</text>
+    <text x="40" y="156" fill="#8fb8aa" font-size="12" font-weight="700" letter-spacing="2.2">MATCH · SHED · TAKE THE TURN</text>
+
+    <g transform="translate(40 182)">
+      <rect x="0" y="0" width="100" height="32" rx="10" fill="#0c221c" stroke="#35c777" stroke-opacity="0.4"/>
+      <text x="14" y="21" fill="#8eeab3" font-size="11" font-weight="800" letter-spacing="1">108 张牌</text>
+      <rect x="108" y="0" width="100" height="32" rx="10" fill="#0c221c" stroke="#4f8ef7" stroke-opacity="0.4"/>
+      <text x="122" y="21" fill="#9cc4ff" font-size="11" font-weight="800" letter-spacing="1">三档 AI</text>
+      <rect x="216" y="0" width="100" height="32" rx="10" fill="#0c221c" stroke="#f5c542" stroke-opacity="0.4"/>
+      <text x="230" y="21" fill="#f7d774" font-size="11" font-weight="800" letter-spacing="1">胜负记录</text>
+    </g>
+
+    <g transform="translate(40 246)">
+      <circle cx="8" cy="8" r="7" fill="#ef4b5f"/>
+      <circle cx="30" cy="8" r="7" fill="#f5c542"/>
+      <circle cx="52" cy="8" r="7" fill="#35c777"/>
+      <circle cx="74" cy="8" r="7" fill="#4f8ef7"/>
+      <text x="92" y="13" fill="#7d9e92" font-size="11" font-weight="700" letter-spacing="1">COLOR CARDS</text>
+    </g>
+  </g>
+</svg>
