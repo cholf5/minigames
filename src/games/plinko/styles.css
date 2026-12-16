@@ -1,0 +1,208 @@
+/* 落球挑战 — carnival plinko cabinet, Canvas surface + floating toolbar. */
+.pl-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background-color: #05040d;
+  background-image:
+    radial-gradient(ellipse 72% 52% at 16% 2%, rgba(245, 158, 11, 0.1), transparent 64%),
+    radial-gradient(ellipse 68% 58% at 92% 96%, rgba(167, 139, 250, 0.1), transparent 64%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.pl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pl-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.pl-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fde68a;
+  white-space: nowrap;
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+}
+
+.pl-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.pl-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(148, 163, 184, 0.9);
+  white-space: nowrap;
+}
+
+.pl-btn {
+  appearance: none;
+  margin: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(14, 10, 26, 0.74);
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.pl-btn:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fff7ed;
+}
+
+.pl-btn:active {
+  transform: scale(0.96);
+}
+
+.pl-btn:focus-visible {
+  outline: 2px solid #fcd34d;
+  outline-offset: 2px;
+}
+
+.pl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.pl-btn-primary {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.3), rgba(190, 80, 30, 0.32));
+  color: #fff7ed;
+}
+
+.pl-btn-primary:hover {
+  border-color: rgba(253, 230, 138, 0.7);
+}
+
+.pl-btn-icon {
+  width: 32px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.pl-auto-on {
+  border-color: rgba(253, 230, 138, 0.65);
+  background: linear-gradient(180deg, rgba(244, 114, 182, 0.24), rgba(245, 158, 11, 0.28));
+  color: #fef3c7;
+  box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.25);
+}
+
+.pl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .pl-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .pl-toolbar {
+    height: 38px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .pl-brand {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .pl-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .pl-btn-icon {
+    width: 29px;
+    padding: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .pl-toolbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .pl-btn {
+    min-height: 34px;
+    min-width: 44px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .pl-btn-icon {
+    min-width: 40px;
+    width: 40px;
+    padding: 0;
+  }
+
+  .pl-canvas {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-btn {
+    transition: none;
+  }
+}
