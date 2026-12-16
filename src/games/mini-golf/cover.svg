@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="迷你高尔夫封面：林间球场上的球洞旗杆、沙坑与池塘，白球正在拉杆瞄准">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05110c"/>
+      <stop offset="0.55" stop-color="#082018"/>
+      <stop offset="1" stop-color="#0b3021"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.8" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#5eead4" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#05110c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="0.1" cy="0.92" r="0.55">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#56975c"/>
+      <stop offset="0.55" stop-color="#377641"/>
+      <stop offset="1" stop-color="#225a37"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e4bb"/>
+      <stop offset="1" stop-color="#cdb37b"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f8fa6"/>
+      <stop offset="1" stop-color="#164a63"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b96a2"/>
+      <stop offset="0.6" stop-color="#5b6672"/>
+      <stop offset="1" stop-color="#39434e"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef6a60"/>
+      <stop offset="1" stop-color="#a83a36"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.58" stop-color="#b7f7d8"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.34" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f6f3e6"/>
+      <stop offset="1" stop-color="#cbc3aa"/>
+    </radialGradient>
+    <pattern id="stripes" width="38" height="38" patternUnits="userSpaceOnUse">
+      <rect width="19" height="38" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="210%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#04150c" flood-opacity="0.5"/>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#lamp)"/>
+  <rect width="640" height="360" fill="url(#coral)"/>
+
+  <!-- fairway -->
+  <g filter="url(#shadow)">
+    <rect x="296" y="38" width="314" height="286" rx="30" fill="#173f28"/>
+    <rect x="304" y="46" width="298" height="270" rx="25" fill="url(#green)"/>
+  </g>
+  <rect x="305" y="47" width="296" height="268" rx="24" fill="url(#stripes)"/>
+
+  <!-- mowing arcs -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="10">
+    <ellipse cx="452" cy="194" rx="132" ry="106"/>
+    <ellipse cx="452" cy="194" rx="94" ry="72"/>
+    <ellipse cx="452" cy="194" rx="58" ry="40"/>
+  </g>
+
+  <!-- pond -->
+  <g>
+    <ellipse cx="498" cy="196" rx="64" ry="40" fill="#0d3244" opacity="0.5" filter="url(#soft)"/>
+    <ellipse cx="494" cy="192" rx="60" ry="36" fill="url(#water)" stroke="#a6e1ef" stroke-opacity="0.35" stroke-width="2"/>
+    <g fill="none" stroke="#dcf6ff" stroke-opacity="0.3" stroke-width="1.8">
+      <path d="M448 184 q12 -6 24 0 t24 0 t24 0 t18 0"/>
+      <path d="M452 198 q12 -6 24 0 t24 0 t24 0 t16 0"/>
+      <path d="M460 212 q12 -6 24 0 t24 0 t18 0"/>
+    </g>
+    <g fill="#ffffff" fill-opacity="0.28">
+      <circle cx="462" cy="178" r="1.6"/>
+      <circle cx="518" cy="204" r="1.4"/>
+      <circle cx="478" cy="210" r="1.2"/>
+    </g>
+  </g>
+
+  <!-- sand trap -->
+  <ellipse cx="528" cy="132" rx="52" ry="30" fill="url(#sand)" stroke="#b39760" stroke-width="2"/>
+  <g fill="#8a6d3c" fill-opacity="0.3">
+    <circle cx="510" cy="126" r="1.5"/>
+    <circle cx="528" cy="140" r="1.3"/>
+    <circle cx="542" cy="122" r="1.2"/>
+    <circle cx="520" cy="146" r="1.1"/>
+    <circle cx="548" cy="138" r="1.4"/>
+  </g>
+
+  <!-- stone wall -->
+  <g filter="url(#shadow)">
+    <rect x="352" y="96" width="24" height="86" rx="7" fill="url(#stone)"/>
+  </g>
+  <g stroke="#1c242c" stroke-opacity="0.4" stroke-width="1.6">
+    <path d="M352 120 H376"/>
+    <path d="M352 144 H376"/>
+    <path d="M364 96 V120"/>
+    <path d="M357 120 V144"/>
+    <path d="M364 144 V182"/>
+  </g>
+  <rect x="354" y="98" width="20" height="3" fill="#ffffff" fill-opacity="0.18"/>
+
+  <!-- round boulder -->
+  <g filter="url(#shadow)">
+    <circle cx="548" cy="236" r="20" fill="url(#stone)"/>
+  </g>
+  <circle cx="548" cy="236" r="20" fill="none" stroke="#1c242c" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="541" cy="229" r="5" fill="#ffffff" fill-opacity="0.2"/>
+
+  <!-- cup and flag -->
+  <ellipse cx="568" cy="112" rx="24" ry="10" fill="#04110a" opacity="0.7"/>
+  <circle cx="566" cy="108" r="15" fill="#06160e" stroke="#e8f4e1" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M564 106 V40" stroke="#2a1f18" stroke-opacity="0.35" stroke-width="4"/>
+  <path d="M562 106 V40" stroke="#f2ead7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M563 40 L608 52 L563 70 Z" fill="url(#flag)" stroke="#7c2a27" stroke-opacity="0.6" stroke-width="1.2"/>
+  <circle cx="578" cy="55" r="4" fill="#f7efd9"/>
+  <circle cx="562" cy="40" r="3" fill="#fbbf24"/>
+
+  <!-- aim and ball -->
+  <path d="M348 262 C 392 232, 440 196, 512 148" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/>
+  <path d="M510 152 L 508 166 L 520 158 Z" fill="#ffffff" fill-opacity="0.7"/>
+  <path d="M338 274 L 314 306" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <circle cx="312" cy="309" r="7" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="1.8"/>
+  <g filter="url(#glow)">
+    <ellipse cx="346" cy="270" rx="17" ry="13" fill="#04150c" opacity="0.55"/>
+    <circle cx="343" cy="266" r="17" fill="url(#ball)" stroke="#a79f86" stroke-opacity="0.6" stroke-width="1.3"/>
+    <circle cx="337" cy="260" r="4.6" fill="#ffffff" fill-opacity="0.85"/>
+    <g fill="#4c4736" fill-opacity="0.12">
+      <circle cx="350" cy="264" r="1.6"/>
+      <circle cx="352" cy="271" r="1.4"/>
+      <circle cx="345" cy="274" r="1.5"/>
+    </g>
+  </g>
+
+  <!-- copy -->
+  <text x="46" y="86" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="3.2">MINI GOLF · 9 HOLES</text>
+  <text x="40" y="152" fill="url(#title)" font-size="47" font-weight="900" letter-spacing="-1.2">迷你高尔夫</text>
+  <text x="46" y="184" fill="#cbd5e1" font-size="15" font-weight="600" letter-spacing="2.2">拉杆 · 推杆 · 逐洞争杆</text>
+
+  <g font-size="12" font-weight="700">
+    <rect x="46" y="212" width="64" height="26" rx="13" fill="#5eead4" fill-opacity="0.12" stroke="#5eead4" stroke-opacity="0.42"/>
+    <text x="78" y="230" text-anchor="middle" fill="#b8fff2">9 洞</text>
+    <rect x="118" y="212" width="88" height="26" rx="13" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.42"/>
+    <text x="162" y="230" text-anchor="middle" fill="#fde68a">标准杆 30</text>
+    <rect x="214" y="212" width="78" height="26" rx="13" fill="#fb7185" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.42"/>
+    <text x="253" y="230" text-anchor="middle" fill="#fecdd3">落水罚杆</text>
+  </g>
+
+  <text x="46" y="276" fill="#8fa0bd" font-size="12" font-weight="600" letter-spacing="0.4">拖拽拉杆瞄准 · 松手推杆</text>
+  <g filter="url(#glow)">
+    <text x="46" y="310" fill="#fbbf24" font-size="16" font-weight="900" letter-spacing="3">BIRDIE!</text>
+  </g>
+</svg>
