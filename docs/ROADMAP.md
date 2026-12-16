@@ -48,7 +48,7 @@
   - 实测（`pnpm preview` + 无头 Chrome）：SW 在 `/mini-games/` 作用域激活并预缓存全部资源，manifest 无错误解析；停掉服务后离线刷新大厅、封面图正常，离线进入并运行 Snake（Phaser）与 2048（React），离线解锁成就并写入本地记录，离线刷新 `#/achievements` 与 `#/games/snake` 不白屏；恢复网络后正常；新增构建产物重新构建后新 SW 接管且旧缓存被清理；`pnpm dev` 下无 SW 注册、无缓存。
 - Issue [#5](https://github.com/cholf5/minigames/issues/5) 的成就系统、全局音效设置与 PWA/离线支持均已交付并关闭。
 
-### 后续候选：v1.3 — 游戏扩充
+### v1.3 — 游戏扩充（已完成，新增 16 款）
 
 - 新增经典小游戏（独立目录、注册表登记、规则引擎测试、按需加载）。见 [#6](https://github.com/cholf5/minigames/issues/6)
 - **2048**（已完成，第一批）：4×4 棋盘方向键 / WASD / 触摸滑动合并、合并计分、最高分本地持久化、达到 2048 弹出胜利提示并可继续挑战、无可行移动时结束并可重开、响应式布局。见 [#10](https://github.com/cholf5/minigames/issues/10)
@@ -80,7 +80,7 @@
 ### v1.4 — 工程效率工具（已完成）
 
 - **`pnpm new:game <id>` 游戏脚手架**（已完成）：纯 Node ESM（`scripts/new-game.mjs` + `scripts/lib/`，无新依赖）。支持 `--name`、`--description`、`--type react|canvas|phaser`、`--category`、`--help`；生成 `metadata.ts`、原创封面 `cover.svg`、`index.ts`、纯规则 `engine.ts` + `engine.test.ts`、`styles.css` 与可玩的 GameModule（React 含 `App.tsx`，Phaser 含 Scene）。三类模板均支持暂停 / 继续、键盘与触控、深浅主题和移动端布局；Phaser 模板复用 `phaserLifecycle` 的创建 / 销毁约定并启用 RESIZE、noAudio 与动态加载。生成器自动在 `registry.ts` 追加动态 import、同步 `metadata.test.ts` 的 id 列表与断言；写入采用暂存目录 + 文本备份回滚，已存在的 id / 目录直接拒绝。附 16 项生成器单测（参数校验、三类模板、注册表文本更新、失败回滚）。
-- **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当前 19 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
+- **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当时 19 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
 - 新增 24 项工具单测（`scripts/*.test.mjs`），三类脚手架均在仓库中实际生成、通过 `pnpm test` / `lint` / `typecheck` / `build` / `pnpm run doctor` 后在浏览器中验证挂载与键盘操作，随后清理，未提交临时游戏。见 [#30](https://github.com/cholf5/minigames/issues/30)（已完成）。
 
 ### v1.5 — 战绩分享（已完成）
@@ -93,15 +93,38 @@
   - UI：`ShareCardDialog` 预览 / 下载 / 分享 / 关闭，支持 Escape、遮罩点击、焦点陷阱与恢复、背景滚动锁定、移动端底部抽屉；成就页总进度区新增「生成分享图」，游戏页 `GameInfo`（桌面侧栏与移动端说明抽屉）新增「生成挑战卡」，按钮在 UI 层播放点击音效。
   - 验证：`pnpm test`（705 项，含 15 项分享 / 图标单测）、`lint`、`typecheck`、`build`、`pnpm run doctor` 全部通过；无头 Chrome 实测成就卡与挑战卡 PNG 均为 1080 宽、magic number 正确、像素非空白，0 解锁与 9 枚解锁两种状态正常，2048（React）与 Snake（Phaser）分享入口正常，Web Share 不支持时按钮隐藏，320 / 390 / 1280 宽无横向溢出，Escape / 遮罩 / 关闭按钮、焦点恢复与滚动锁定正常，关闭后对象 URL 已释放，正常流程控制台无报错。
 
-### v2.0 — 100 款游戏（进行中）
+### v2.0 — 100 款游戏（进行中，52/100）
 
-目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款（还需 81 款）。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
+目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款。**当前进度 52/100**（还需 48 款），50 款里程碑已在 wave 13 结束时达成，wave 14 正在合入。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
 
 - **自动发现游戏注册**（已完成，见 [#37](https://github.com/cholf5/minigames/issues/37)）：`src/games/registry.ts` 改为 Vite `import.meta.glob` 自动发现——`./*/metadata.ts` 以 `{ eager: true }` 静态导入轻量元数据，`./*/index.ts` 保持懒加载，每款游戏仍是独立 chunk，大厅主包不含 Phaser 与游戏实现；`src/games/discoverGames.ts` 负责目录名 / metadata.id 一致性、重复 id、缺失 index.ts 等校验并按 id 稳定排序；`GameRegistry` 与 `gameRegistry` API 不变，原有 19 款游戏无需改动。
 - **通用 metadata 测试**（已完成）：`src/games/metadata.test.ts` 不再硬编码 id 列表，改为遍历同一组 glob，校验目录名与 id 一致、registry 与各 `metadata.ts` 为同一对象、`metadata.ts` / `index.ts` 一一对应、id 正则、name、description ≥ 10、thumbnail、controls、分类合法且去重、至少一个 featured、顺序稳定且无重复。
 - **并行安全的新增游戏约定**（已完成）：游戏目录即注册，新增游戏只新增 `src/games/<id>/`，不修改 `registry.ts`、`metadata.test.ts`、`src/styles/index.css`、`src/games/soundCues.ts`、`src/core/`、`README.md`、`docs/ROADMAP.md` 等共享文件。游戏目录内自带 CSS（由游戏代码 import）、局部辅助模块、资源与可选音效映射；音效直接调用 16 个全局 cue；专属成就里程碑可选，平台成就按自动发现的注册表计算。
 - **工具链同步**（已完成）：`pnpm new:game` 只生成游戏目录、不再改写注册表与测试，写入失败仅回滚该目录；`pnpm run doctor` 改为检查自动发现约定（registry 两个 glob、无硬编码游戏 id、metadata 测试保持通用）、目录 / id / 必要文件 / 元数据 / 封面，并允许游戏目录内 CSS 与本地音效调用，同时保留外部资源禁令与 `engine.ts` 纯度规则。
-- **验证**（已完成）：`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm run doctor` 全部通过（doctor 19 款游戏 0 错误 0 警告）；生产构建仍为每款游戏独立 chunk，大厅主包不含 Phaser / 游戏实现；用 `pnpm new:game` 生成临时游戏，仅新增目录即在大厅出现并可懒加载游玩，验证后删除且未改动共享文件；现有 19 款游戏在大厅加载、卡片展示、进入游玩与控制台无报错。
+- **验证**（已完成）：`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm run doctor` 全部通过（doctor 当时 19 款游戏 0 错误 0 警告）；生产构建仍为每款游戏独立 chunk，大厅主包不含 Phaser / 游戏实现；用 `pnpm new:game` 生成临时游戏，仅新增目录即在大厅出现并可懒加载游玩，验证后删除且未改动共享文件；当时 19 款游戏在大厅加载、卡片展示、进入游玩与控制台无报错。
+
+#### 游戏扩建进度
+
+| 阶段 | 新增 | 游戏 | 累计 |
+| --- | ---: | --- | ---: |
+| 平台起点 | 3 | Snake、Minesweeper、Tetris | 3 |
+| v1.3 第一批 | 4 | 2048、砖块爆破、五子棋、记忆翻牌 | 7 |
+| v1.3 第二批 | 4 | 数独、乒乓球、星际防线、连连看 | 11 |
+| v1.3 第三批 | 4 | 推箱子、打地鼠、四子棋、霓虹躲避 | 15 |
+| v1.3 第四批 | 4 | 纸牌接龙、数织、晶核守卫、星尘快跑 | 19 |
+| wave 5 | 4 | 黑白棋、飞镖挑战、云间穿行、彩液分类 | 23 |
+| wave 6 | 4 | 声光记忆、滑块拼图、桌上冰球、迷雾迷宫 | 27 |
+| wave 7 | 3 | 24 点、色彩牌对战、保龄球 | 30 |
+| wave 8 | 3 | 空当接龙、词语寻宝、彩泡消消 | 33 |
+| wave 9 | 3 | 数桥、猜词挑战、街道穿越 | 36 |
+| wave 10 | 4 | 拼图大师、台球挑战、落球挑战、节奏点击 | 40 |
+| wave 11 | 2 | 井字棋、六角扫雷 | 42 |
+| wave 12 | 4 | 蜘蛛纸牌、投篮挑战、找不同、跳棋 | 46 |
+| wave 13 | 4 | 字母重组、宝石三消、打字竞速、射箭挑战 | 50 |
+| wave 14（进行中） | 2 | 数回、反应挑战 | 52 |
+
+- 每波按 4 款并行开发；部分波次实际合入少于 4 款，累计以本表为准。彩液分类与自动发现机制同期合入，归入 wave 5 阶段统计。
+- **后续计划**：继续按每波 4 款并行扩建至 100 款，每款游戏只新增自己的 `src/games/<id>/` 目录，由 `pnpm new:game` 脚手架创建并由 `pnpm run doctor` 校验自动发现约定。50 款阶段已完成一次平台打磨与文档同步（自动发现、doctor 检查、README / AGENTS.md / ROADMAP / [docs/GAMES.md](./GAMES.md)）；后续每 10 款左右集中同步一次游戏目录与进度，游戏专属里程碑按需补齐，不阻塞扩建。需求与进度继续通过文件顶部的 GitHub Issues 入口跟踪。
 
 ### 持续质量项
 
