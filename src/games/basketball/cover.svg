@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="投篮挑战封面：霓虹街球场上的篮球与篮筐">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset="0.58" stop-color="#0a1d2e"/>
+      <stop offset="1" stop-color="#07111c"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="382" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d2b35"/>
+      <stop offset="1" stop-color="#061019"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0" cy="0" r="1" gradientTransform="translate(238 304) rotate(48) scale(86)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#ffc078"/>
+      <stop offset="0.5" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#9a3412"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(572 246) rotate(90) scale(150 220)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dff6ff" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientTransform="translate(400 240) rotate(90) scale(330 250)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.6" stop-color="#02060c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#wall)"/>
+
+  <!-- painted wall shapes -->
+  <circle cx="118" cy="104" r="110" stroke="#5eead4" stroke-opacity="0.14" stroke-width="14"/>
+  <circle cx="118" cy="104" r="62" stroke="#5eead4" stroke-opacity="0.1" stroke-width="4"/>
+  <path d="M-20 300 C 120 210, 214 350, 356 268" stroke="#fb7185" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round"/>
+  <path d="M40 390 L 186 166 L 232 166 L 86 390 Z" fill="#fbbf24" fill-opacity="0.05"/>
+  <path d="M640 0 L 800 0 L 800 210 L 704 340 Z" fill="#5eead4" fill-opacity="0.04"/>
+  <g stroke="#9fb7cf" stroke-opacity="0.08" stroke-width="1.5">
+    <path d="M20 30 H780"/>
+    <path d="M20 76 H780"/>
+    <path d="M20 122 H780"/>
+    <path d="M20 168 H780"/>
+    <path d="M20 214 H780"/>
+    <path d="M20 260 H780"/>
+    <path d="M20 306 H780"/>
+    <path d="M20 352 H780"/>
+    <path d="M110 8 V382"/>
+    <path d="M280 8 V382"/>
+    <path d="M450 8 V382"/>
+    <path d="M620 8 V382"/>
+  </g>
+
+  <!-- court floor -->
+  <path d="M0 382 H800 V500 H0 Z" fill="url(#floor)"/>
+  <path d="M0 382 H800" stroke="#5eead4" stroke-opacity="0.36" stroke-width="3"/>
+  <path d="M0 388 H800" stroke="#0b3944" stroke-opacity="0.8" stroke-width="10"/>
+  <path d="M412 382 V500" stroke="#5eead4" stroke-opacity="0.32" stroke-width="3"/>
+  <path d="M412 382 C 330 404, 292 470, 286 500" stroke="#5eead4" stroke-opacity="0.24" stroke-width="3"/>
+  <path d="M520 500 C 540 438, 600 408, 680 402" stroke="#e8f2ff" stroke-opacity="0.09" stroke-width="2"/>
+  <path d="M92 500 C 116 448, 176 420, 252 414" stroke="#e8f2ff" stroke-opacity="0.07" stroke-width="2"/>
+  <ellipse cx="576" cy="474" rx="148" ry="14" fill="#5eead4" fill-opacity="0.06"/>
+
+  <!-- hoop glow -->
+  <rect x="402" y="56" width="320" height="380" fill="url(#glow)"/>
+
+  <!-- support -->
+  <path d="M724 278 V448" stroke="#1e3446" stroke-width="18" stroke-linecap="round"/>
+  <path d="M724 448 L 700 494 H 760 L 736 448 Z" fill="#152838"/>
+  <path d="M724 290 L 632 246" stroke="#1e3446" stroke-width="12" stroke-linecap="round"/>
+  <path d="M728 284 V120" stroke="#5eead4" stroke-opacity="0.18" stroke-width="3"/>
+
+  <!-- backboard -->
+  <rect x="608" y="92" width="16" height="202" rx="6" fill="url(#board)" stroke="#bfe9ff" stroke-opacity="0.42" stroke-width="2"/>
+  <rect x="611" y="106" width="5" height="158" fill="#5eead4" fill-opacity="0.42"/>
+  <path d="M608 230 H 596 V 268 H 608" stroke="#bfe9ff" stroke-opacity="0.5" stroke-width="3"/>
+
+  <!-- rim -->
+  <path d="M548 268 H 612" stroke="#f97316" stroke-width="9" stroke-linecap="round"/>
+  <path d="M552 264 H 608" stroke="#ffc078" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="548" cy="268" r="5" fill="#fb923c"/>
+
+  <!-- net -->
+  <g stroke="#e8f2ff" stroke-opacity="0.5" stroke-width="2">
+    <path d="M552 272 L 576 352"/>
+    <path d="M566 272 L 582 352"/>
+    <path d="M580 272 L 590 352"/>
+    <path d="M594 272 L 598 352"/>
+    <path d="M606 272 L 606 352"/>
+    <path d="M552 300 L 606 300"/>
+    <path d="M560 326 L 601 326"/>
+    <path d="M570 348 L 595 348"/>
+  </g>
+
+  <!-- ball shadow -->
+  <ellipse cx="264" cy="414" rx="78" ry="14" fill="#02060c" fill-opacity="0.5"/>
+
+  <!-- basketball -->
+  <circle cx="264" cy="330" r="68" fill="url(#ball)"/>
+  <g stroke="#6b210c" stroke-opacity="0.9" stroke-width="4" stroke-linecap="round">
+    <path d="M264 262 C 224 296, 224 364, 264 398"/>
+    <path d="M264 262 C 304 296, 304 364, 264 398"/>
+    <path d="M198 318 C 232 344, 296 344, 330 318"/>
+    <path d="M198 346 C 234 322, 294 322, 330 346"/>
+  </g>
+  <ellipse cx="240" cy="300" rx="22" ry="14" fill="#ffd7ad" fill-opacity="0.32" transform="rotate(-30 240 300)"/>
+
+  <!-- sparks -->
+  <g fill="#fbbf24">
+    <circle cx="512" cy="240" r="4" fill-opacity="0.9"/>
+    <circle cx="536" cy="214" r="2.5" fill-opacity="0.7"/>
+    <circle cx="598" cy="222" r="3" fill-opacity="0.8"/>
+    <circle cx="620" cy="252" r="2" fill-opacity="0.6"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="470" cy="286" r="3" fill-opacity="0.7"/>
+    <circle cx="656" cy="300" r="2.5" fill-opacity="0.5"/>
+  </g>
+
+  <rect width="800" height="500" fill="url(#vignette)"/>
+</svg>
