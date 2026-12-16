@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="果切达人封面：深色水果摊上切开的西瓜、橙子、柠檬与蜜桃">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="0" x2="620" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1723"/>
+      <stop offset="0.55" stop-color="#0a1620"/>
+      <stop offset="1" stop-color="#0e2022"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="0" cy="0" r="1" gradientTransform="translate(486 224) rotate(90) scale(260 210)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coolGlow" cx="0" cy="0" r="1" gradientTransform="translate(78 34) rotate(45) scale(220)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="40" y1="0" x2="290" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fecdd3"/>
+      <stop offset="0.55" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="rind" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8bd67a"/>
+      <stop offset="0.5" stop-color="#3f9c4a"/>
+      <stop offset="1" stop-color="#1d6b36"/>
+    </linearGradient>
+    <radialGradient id="melonFlesh" cx="0.5" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#ff94a4"/>
+      <stop offset="0.65" stop-color="#ff6b81"/>
+      <stop offset="1" stop-color="#d9435d"/>
+    </radialGradient>
+    <radialGradient id="orangeFlesh" cx="0.45" cy="0.4" r="0.8">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.7" stop-color="#ffc247"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <radialGradient id="orangeSkin" cx="0.35" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffc46b"/>
+      <stop offset="0.6" stop-color="#f6942e"/>
+      <stop offset="1" stop-color="#b65d10"/>
+    </radialGradient>
+    <radialGradient id="peachSkin" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#ffbccb"/>
+      <stop offset="0.55" stop-color="#f97f9a"/>
+      <stop offset="1" stop-color="#c94f6d"/>
+    </radialGradient>
+    <radialGradient id="lemonSkin" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#fff08a"/>
+      <stop offset="0.6" stop-color="#f2cf3a"/>
+      <stop offset="1" stop-color="#bd9410"/>
+    </radialGradient>
+    <linearGradient id="slash" x1="250" y1="322" x2="612" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.7" stop-color="#ffe9ef" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" y1="316" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14241f"/>
+      <stop offset="1" stop-color="#0a1512"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientTransform="translate(320 180) rotate(90) scale(350 230)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.55" stop-color="#02060c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060c" stop-opacity="0.7"/>
+    </radialGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="drop" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#warmGlow)"/>
+  <rect width="640" height="360" fill="url(#coolGlow)"/>
+
+  <!-- faint stall backdrop -->
+  <circle cx="498" cy="188" r="138" stroke="#fbbf24" stroke-opacity="0.09" stroke-width="18"/>
+  <circle cx="498" cy="188" r="96" stroke="#fda4af" stroke-opacity="0.07" stroke-width="2"/>
+  <path d="M-20 250 C 110 196, 210 292, 330 232" stroke="#fda4af" stroke-opacity="0.1" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1.4">
+    <path d="M20 34 H620"/>
+    <path d="M20 76 H620"/>
+    <path d="M20 118 H620"/>
+    <path d="M20 160 H620"/>
+    <path d="M20 202 H620"/>
+    <path d="M20 244 H620"/>
+    <path d="M20 286 H620"/>
+  </g>
+
+  <!-- copy -->
+  <text x="40" y="58" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="3">FRUIT SLICE · 60 SECONDS</text>
+  <text x="36" y="118" fill="url(#title)" font-size="52" font-weight="900" letter-spacing="-1">果切达人</text>
+  <text x="40" y="148" fill="#e2e8f0" font-size="14" font-weight="600" letter-spacing="1.5">滑出刀光 · 一刀多切 · 连击叠倍率</text>
+
+  <g font-size="11" font-weight="700">
+    <rect x="40" y="170" width="84" height="26" rx="13" fill="#fb7185" fill-opacity="0.14" stroke="#fb7185" stroke-opacity="0.5"/>
+    <text x="82" y="188" text-anchor="middle" fill="#fecdd3">60 秒</text>
+    <rect x="132" y="170" width="88" height="26" rx="13" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.45"/>
+    <text x="176" y="188" text-anchor="middle" fill="#fde68a">3 条命</text>
+    <rect x="228" y="170" width="104" height="26" rx="13" fill="#5eead4" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="280" y="188" text-anchor="middle" fill="#ccfbf1">一刀多切</text>
+  </g>
+
+  <!-- cutting board -->
+  <path d="M0 316 H640 V360 H0 Z" fill="url(#board)"/>
+  <path d="M0 316 H640" stroke="#fbbf24" stroke-opacity="0.2"/>
+  <g stroke="#5b4631" stroke-opacity="0.5" stroke-width="1.2">
+    <path d="M30 330 C 160 322, 300 338, 470 328 S 600 334, 630 328"/>
+    <path d="M40 346 C 190 340, 330 350, 520 344"/>
+  </g>
+
+  <!-- watermelon slice, the hero -->
+  <g transform="translate(462 208) rotate(-14)" filter="url(#drop)">
+    <path d="M-104 0 A 104 104 0 0 1 104 0 Z" fill="url(#rind)"/>
+    <path d="M-92 0 A 92 92 0 0 1 92 0 Z" fill="url(#melonFlesh)"/>
+    <path d="M-92 0 A 92 92 0 0 1 92 0" stroke="#ffe4e6" stroke-opacity="0.35" stroke-width="2"/>
+    <g fill="#2b1a20">
+      <ellipse cx="-34" cy="-36" rx="5" ry="8.4" transform="rotate(-24 -34 -36)"/>
+      <ellipse cx="4" cy="-58" rx="5" ry="8.4" transform="rotate(6 4 -58)"/>
+      <ellipse cx="42" cy="-32" rx="5" ry="8.4" transform="rotate(26 42 -32)"/>
+      <ellipse cx="-8" cy="-20" rx="4.4" ry="7.4" transform="rotate(-10 -8 -20)"/>
+      <ellipse cx="26" cy="-12" rx="4.4" ry="7.4" transform="rotate(18 26 -12)"/>
+      <ellipse cx="-52" cy="-14" rx="4.4" ry="7.4" transform="rotate(-36 -52 -14)"/>
+    </g>
+    <path d="M-78 -8 A 80 80 0 0 1 78 -8" stroke="#ffffff" stroke-opacity="0.14" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- orange half -->
+  <g transform="translate(578 128)" filter="url(#drop)">
+    <circle r="49" fill="url(#orangeSkin)"/>
+    <circle r="41" fill="url(#orangeFlesh)"/>
+    <g stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2">
+      <path d="M0 -37 V37"/>
+      <path d="M-32 -19 L32 19"/>
+      <path d="M-32 19 L32 -19"/>
+      <path d="M-37 0 H37"/>
+    </g>
+    <circle r="7" fill="#fff3cf" fill-opacity="0.85"/>
+    <circle cx="-17" cy="-20" r="10" fill="#ffffff" fill-opacity="0.2"/>
+  </g>
+
+  <!-- lemon -->
+  <g transform="translate(560 272) rotate(-18)" filter="url(#drop)">
+    <ellipse rx="46" ry="31" fill="url(#lemonSkin)"/>
+    <path d="M-46 0 Q -56 -8 -58 0 Q -56 8 -46 0 Z" fill="#f2cf3a"/>
+    <path d="M46 0 Q 56 -8 58 0 Q 56 8 46 0 Z" fill="#f2cf3a"/>
+    <ellipse cx="-12" cy="-9" rx="20" ry="10" fill="#ffffff" fill-opacity="0.22"/>
+  </g>
+
+  <!-- peach -->
+  <g transform="translate(376 116)" filter="url(#drop)">
+    <circle r="34" fill="url(#peachSkin)"/>
+    <path d="M0 -32 C 10 -14, 10 14, 0 32" stroke="#c94f6d" stroke-opacity="0.45" stroke-width="3"/>
+    <ellipse cx="-12" cy="-13" rx="12" ry="8" fill="#ffffff" fill-opacity="0.2"/>
+    <path d="M2 -33 C 12 -45, 26 -45, 30 -39 C 20 -30, 8 -28, 2 -33 Z" fill="#5fbf6a"/>
+    <path d="M2 -33 C 2 -40, 4 -44, 8 -46" stroke="#7c4a1e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- apple -->
+  <g transform="translate(520 322) scale(0.82)" filter="url(#drop)">
+    <circle r="30" fill="#e5484d"/>
+    <circle cx="8" cy="8" r="20" fill="#9f1d26" fill-opacity="0.4"/>
+    <ellipse cx="-10" cy="-12" rx="10" ry="6" fill="#ffffff" fill-opacity="0.25"/>
+    <path d="M0 -28 C 2 -36, 5 -39, 8 -42" stroke="#7c4a1e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M4 -34 C 14 -46, 28 -46, 32 -40 C 22 -31, 10 -29, 4 -34 Z" fill="#5fbf6a"/>
+  </g>
+
+  <!-- knife slash -->
+  <g filter="url(#softGlow)">
+    <path d="M248 328 C 354 270, 470 178, 604 84" stroke="url(#slash)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M286 314 C 386 260, 486 180, 586 104" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="330" cy="286" r="3" fill-opacity="0.75"/>
+    <circle cx="472" cy="190" r="2.2" fill-opacity="0.6"/>
+    <circle cx="560" cy="122" r="3.4" fill-opacity="0.8"/>
+    <path d="M392 250 L 398 238 L 404 250 L 416 256 L 404 262 L 398 274 L 392 262 L 380 256 Z" fill="#fde68a" fill-opacity="0.9"/>
+  </g>
+
+  <rect width="640" height="360" fill="url(#vignette)"/>
+
+  <text x="40" y="336" fill="#cbd5e1" font-size="10.5" font-weight="600" letter-spacing="0.4">苹果 · 橙子 · 柠檬 · 西瓜 · 蜜桃 — 小心混进来的炸弹</text>
+  <text x="606" y="336" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="600">漏果 / 炸弹 -1 命</text>
+</svg>
