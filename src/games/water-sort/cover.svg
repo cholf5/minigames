@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="彩液分类">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c19"/>
+      <stop offset="0.5" stop-color="#0d1530"/>
+      <stop offset="1" stop-color="#0a1024"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="0.45" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2ecff" stop-opacity="0.22"/>
+      <stop offset="0.3" stop-color="#e2ecff" stop-opacity="0.06"/>
+      <stop offset="0.72" stop-color="#0b1326" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#0b1326" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <clipPath id="tubeA"><rect x="352" y="92" width="46" height="196" rx="12"/></clipPath>
+    <clipPath id="tubeB"><rect x="416" y="62" width="46" height="226" rx="12"/></clipPath>
+    <clipPath id="tubeC"><rect x="480" y="112" width="46" height="176" rx="12"/></clipPath>
+    <clipPath id="tubeD"><rect x="544" y="82" width="46" height="206" rx="12"/></clipPath>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="96" cy="42" r="150" fill="#7c3aed" opacity="0.24"/>
+  <circle cx="596" cy="330" r="170" fill="#0ea5e9" opacity="0.18"/>
+  <circle cx="330" cy="330" r="110" fill="#f43f5e" opacity="0.1"/>
+  <circle cx="470" cy="26" r="90" fill="#22d3ee" opacity="0.1"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="48" y="152" font-size="56" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">彩液分类</text>
+    <text x="50" y="190" font-size="15" letter-spacing="5" fill="#93a6c4">WATER SORT</text>
+    <text x="50" y="224" font-size="17" fill="#c3d0e6">选管 · 倒液 · 让每支试管只剩一种颜色</text>
+  </g>
+
+  <g>
+    <rect x="352" y="92" width="46" height="196" rx="12" fill="url(#glass)" stroke="#c4d6f0" stroke-opacity="0.42" stroke-width="2"/>
+    <g clip-path="url(#tubeA)">
+      <rect x="352" y="238" width="46" height="50" fill="#f43f5e"/>
+      <rect x="352" y="212" width="46" height="26" fill="#facc15"/>
+      <rect x="352" y="188" width="46" height="24" fill="#22d3ee"/>
+      <rect x="352" y="164" width="46" height="24" fill="#a78bfa"/>
+      <rect x="352" y="256" width="46" height="32" fill="#000" opacity="0.18"/>
+    </g>
+    <ellipse cx="375" cy="94" rx="23" ry="5.5" fill="#e6f0ff" fill-opacity="0.16" stroke="#c4d6f0" stroke-opacity="0.5"/>
+    <rect x="359" y="106" width="5" height="164" rx="2.5" fill="#ffffff" opacity="0.16"/>
+    <circle cx="386" cy="252" r="2.4" fill="#ffffff" opacity="0.28"/>
+    <circle cx="381" cy="272" r="1.6" fill="#ffffff" opacity="0.22"/>
+
+    <rect x="416" y="62" width="46" height="226" rx="12" fill="url(#glass)" stroke="#c4d6f0" stroke-opacity="0.42" stroke-width="2"/>
+    <g clip-path="url(#tubeB)">
+      <rect x="416" y="238" width="46" height="50" fill="#4ade80"/>
+      <rect x="416" y="204" width="46" height="34" fill="#60a5fa"/>
+      <rect x="416" y="170" width="46" height="34" fill="#fb923c"/>
+      <rect x="416" y="136" width="46" height="34" fill="#4ade80"/>
+      <rect x="416" y="102" width="46" height="34" fill="#f43f5e"/>
+      <rect x="416" y="252" width="46" height="36" fill="#000" opacity="0.18"/>
+    </g>
+    <ellipse cx="439" cy="64" rx="23" ry="5.5" fill="#e6f0ff" fill-opacity="0.16" stroke="#c4d6f0" stroke-opacity="0.5"/>
+    <rect x="423" y="76" width="5" height="194" rx="2.5" fill="#ffffff" opacity="0.16"/>
+    <circle cx="450" cy="180" r="2.2" fill="#ffffff" opacity="0.26"/>
+
+    <rect x="480" y="112" width="46" height="176" rx="12" fill="url(#glass)" stroke="#c4d6f0" stroke-opacity="0.42" stroke-width="2"/>
+    <g clip-path="url(#tubeC)">
+      <rect x="480" y="242" width="46" height="46" fill="#e879f9"/>
+      <rect x="480" y="198" width="46" height="44" fill="#94a3b8"/>
+      <rect x="480" y="154" width="46" height="44" fill="#a3e635"/>
+      <rect x="480" y="256" width="46" height="32" fill="#000" opacity="0.18"/>
+    </g>
+    <ellipse cx="503" cy="114" rx="23" ry="5.5" fill="#e6f0ff" fill-opacity="0.16" stroke="#c4d6f0" stroke-opacity="0.5"/>
+    <rect x="487" y="126" width="5" height="144" rx="2.5" fill="#ffffff" opacity="0.16"/>
+
+    <rect x="544" y="82" width="46" height="206" rx="12" fill="url(#glass)" stroke="#c4d6f0" stroke-opacity="0.42" stroke-width="2"/>
+    <g clip-path="url(#tubeD)">
+      <rect x="544" y="234" width="46" height="54" fill="#60a5fa"/>
+      <rect x="544" y="180" width="46" height="54" fill="#facc15"/>
+      <rect x="544" y="126" width="46" height="54" fill="#22d3ee"/>
+      <rect x="544" y="248" width="46" height="40" fill="#000" opacity="0.18"/>
+    </g>
+    <ellipse cx="567" cy="84" rx="23" ry="5.5" fill="#e6f0ff" fill-opacity="0.16" stroke="#c4d6f0" stroke-opacity="0.5"/>
+    <rect x="551" y="96" width="5" height="174" rx="2.5" fill="#ffffff" opacity="0.16"/>
+    <circle cx="578" cy="210" r="2.2" fill="#ffffff" opacity="0.24"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M368 318 q22 10 44 0" stroke="#a78bfa" stroke-width="3" filter="url(#glow)"/>
+    <path d="M430 322 q24 -12 48 0" stroke="#22d3ee" stroke-width="3" filter="url(#glow)"/>
+    <path d="M498 320 q20 10 42 0" stroke="#4ade80" stroke-width="2.5" filter="url(#glow)"/>
+  </g>
+  <circle cx="352" cy="318" r="4" fill="#f43f5e" opacity="0.85"/>
+  <circle cx="542" cy="320" r="3.4" fill="#facc15" opacity="0.85"/>
+</svg>
