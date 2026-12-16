@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="蜘蛛纸牌">
+  <defs>
+    <radialGradient id="sp-bg" cx="0.5" cy="-0.05" r="1.1">
+      <stop offset="0" stop-color="#1a5346"/>
+      <stop offset="0.55" stop-color="#0a2b24"/>
+      <stop offset="1" stop-color="#04130f"/>
+    </radialGradient>
+    <linearGradient id="sp-card" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="0.66" stop-color="#f6edda"/>
+      <stop offset="1" stop-color="#e8dabb"/>
+    </linearGradient>
+    <linearGradient id="sp-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.5" stop-color="#f4c15d"/>
+      <stop offset="1" stop-color="#e09b16"/>
+    </linearGradient>
+    <linearGradient id="sp-title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7d9"/>
+      <stop offset="0.55" stop-color="#f4c15d"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="sp-weave" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="none"/>
+      <path d="M0 7 H14 M7 0 V14" stroke="#bdf7e5" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <pattern id="sp-back" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="12" height="12" fill="#0b241f"/>
+      <path d="M0 6 H12 M6 0 V12" stroke="#f4c15d" stroke-opacity="0.14" stroke-width="1.4"/>
+    </pattern>
+    <filter id="sp-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="sp-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sp-bg)"/>
+  <rect width="640" height="360" fill="url(#sp-weave)"/>
+  <ellipse cx="500" cy="286" rx="180" ry="74" fill="#5eead4" opacity="0.07" filter="url(#sp-soft)"/>
+
+  <!-- spider web, top-left -->
+  <g opacity="0.17" stroke="#c8f9e9" fill="none" stroke-width="1">
+    <path d="M34 16 L182 48"/>
+    <path d="M34 16 L166 96"/>
+    <path d="M34 16 L124 136"/>
+    <path d="M34 16 L68 158"/>
+    <path d="M34 16 L10 122"/>
+    <path d="M30 16 L30 152"/>
+    <path d="M62 38 Q108 52 132 92"/>
+    <path d="M48 62 Q90 78 106 118"/>
+    <path d="M40 92 Q68 104 82 138"/>
+  </g>
+
+  <g filter="url(#sp-shadow)">
+    <!-- back card: J of diamonds -->
+    <g transform="translate(356 92) rotate(-11 66 93)">
+      <rect width="132" height="186" rx="12" fill="url(#sp-card)" stroke="#0a2a25" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="12" y="28" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#b4233a">J</text>
+      <text x="12" y="45" font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#b4233a">♦</text>
+      <text x="66" y="130" font-family="system-ui, 'Segoe UI', sans-serif" font-size="78" fill="#b4233a" opacity="0.14" text-anchor="middle">♦</text>
+    </g>
+
+    <!-- middle card: Q of hearts -->
+    <g transform="translate(388 78) rotate(-1 66 93)">
+      <rect width="132" height="186" rx="12" fill="url(#sp-card)" stroke="#0a2a25" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="12" y="28" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#b4233a">Q</text>
+      <text x="12" y="45" font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#b4233a">♥</text>
+      <text x="66" y="130" font-family="system-ui, 'Segoe UI', sans-serif" font-size="78" fill="#b4233a" opacity="0.14" text-anchor="middle">♥</text>
+    </g>
+
+    <!-- front card: K of spades -->
+    <g transform="translate(420 92) rotate(9 66 93)">
+      <rect width="132" height="186" rx="12" fill="url(#sp-card)" stroke="#0a2a25" stroke-opacity="0.55" stroke-width="1.4"/>
+      <text x="12" y="28" font-family="system-ui, 'Segoe UI', sans-serif" font-size="18" font-weight="800" fill="#1d2a37">K</text>
+      <text x="12" y="45" font-family="system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#1d2a37">♠</text>
+      <text x="66" y="130" font-family="system-ui, 'Segoe UI', sans-serif" font-size="78" fill="#1d2a37" opacity="0.14" text-anchor="middle">♠</text>
+    </g>
+
+    <!-- small face-down stock card peeking behind -->
+    <g transform="translate(552 150) rotate(16 32 48)">
+      <rect width="64" height="92" rx="7" fill="url(#sp-back)" stroke="#f4c15d" stroke-opacity="0.35" stroke-width="1.2"/>
+      <rect x="4" y="4" width="56" height="84" rx="5" fill="none" stroke="#f4c15d" stroke-opacity="0.22"/>
+    </g>
+  </g>
+
+  <!-- title -->
+  <g>
+    <text x="48" y="156" font-family="system-ui, 'Segoe UI', sans-serif" font-size="54" font-weight="900" letter-spacing="7" fill="url(#sp-title)">SPIDER</text>
+    <text x="50" y="186" font-family="system-ui, 'Segoe UI', sans-serif" font-size="17" font-weight="700" letter-spacing="9" fill="#9cc3b6">SOLITAIRE</text>
+    <text x="50" y="216" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" letter-spacing="3" fill="#c8e9dd" opacity="0.72">蜘蛛纸牌 · 十列 · 八组</text>
+    <rect x="50" y="234" width="208" height="1" fill="#5eead4" opacity="0.26"/>
+    <g fill="#f4c15d" opacity="0.72">
+      <rect x="50" y="252" width="7" height="7" rx="1.6" transform="rotate(45 53.5 255.5)"/>
+      <rect x="64" y="252" width="7" height="7" rx="1.6" transform="rotate(45 67.5 255.5)"/>
+      <rect x="78" y="252" width="7" height="7" rx="1.6" transform="rotate(45 81.5 255.5)"/>
+      <rect x="92" y="252" width="7" height="7" rx="1.6" transform="rotate(45 95.5 255.5)"/>
+    </g>
+    <g fill="#f4c15d" opacity="0.24">
+      <rect x="50" y="270" width="7" height="7" rx="1.6" transform="rotate(45 53.5 273.5)"/>
+      <rect x="64" y="270" width="7" height="7" rx="1.6" transform="rotate(45 67.5 273.5)"/>
+      <rect x="78" y="270" width="7" height="7" rx="1.6" transform="rotate(45 81.5 273.5)"/>
+      <rect x="92" y="270" width="7" height="7" rx="1.6" transform="rotate(45 95.5 273.5)"/>
+    </g>
+    <text x="50" y="312" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" letter-spacing="2.4" fill="#7fae9f">ONE SUIT · TWO SUITS · FOUR SUITS</text>
+  </g>
+</svg>
