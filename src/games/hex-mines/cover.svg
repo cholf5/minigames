@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="六角扫雷">
+  <defs>
+    <linearGradient id="hmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c18"/>
+      <stop offset="0.5" stop-color="#0c1730"/>
+      <stop offset="1" stop-color="#060b16"/>
+    </linearGradient>
+    <linearGradient id="hmTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe8b5"/>
+      <stop offset="0.55" stop-color="#f4b860"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="hmCell" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#233451"/>
+      <stop offset="1" stop-color="#101b30"/>
+    </linearGradient>
+    <linearGradient id="hmCellOpen" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#0d1830"/>
+      <stop offset="1" stop-color="#070d1b"/>
+    </linearGradient>
+    <linearGradient id="hmFlagCell" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3b2a1b"/>
+      <stop offset="1" stop-color="#20150f"/>
+    </linearGradient>
+    <linearGradient id="hmMineCell" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#4a1524"/>
+      <stop offset="1" stop-color="#240a12"/>
+    </linearGradient>
+    <radialGradient id="hmGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f4b860" stop-opacity="0.4"/>
+      <stop offset="0.65" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hmSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <pattern id="hmDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+    <symbol id="hmHex" viewBox="-45 -38.97 90 77.94">
+      <polygon points="45,0 22.5,38.97 -22.5,38.97 -45,0 -22.5,-38.97 22.5,-38.97"/>
+    </symbol>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#hmBg)"/>
+  <rect width="640" height="360" fill="url(#hmDots)"/>
+  <circle cx="88" cy="30" r="160" fill="#f4b860" opacity="0.17"/>
+  <circle cx="592" cy="344" r="180" fill="#0ea5e9" opacity="0.14"/>
+  <circle cx="470" cy="176" r="168" fill="#a78bfa" opacity="0.06"/>
+
+  <g opacity="0.16" fill="none" stroke="#7dd3fc" stroke-width="1.4">
+    <use href="#hmHex" x="34" y="254" width="90" height="77.94"/>
+    <use href="#hmHex" x="98" y="198" width="90" height="77.94"/>
+    <use href="#hmHex" x="40" y="142" width="90" height="77.94"/>
+    <use href="#hmHex" x="560" y="44" width="70" height="60.62"/>
+    <use href="#hmHex" x="514" y="104" width="70" height="60.62"/>
+  </g>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="50" y="112" font-size="13" letter-spacing="6" fill="#9fb4d8">HEX MINES</text>
+    <text x="48" y="172" font-size="57" font-weight="800" letter-spacing="5" fill="url(#hmTitle)">六角扫雷</text>
+    <text x="51" y="209" font-size="16" letter-spacing="1.5" fill="#c9d6ea">蜂窝棋盘 · 数字推理 · 避开地雷</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="49" y="240" width="88" height="26" rx="13" fill="#f4b860" fill-opacity="0.1" stroke="#f4b860" stroke-opacity="0.38"/>
+      <text x="93" y="257" fill="#f3cf93">首点安全</text>
+      <rect x="145" y="240" width="88" height="26" rx="13" fill="#f4b860" fill-opacity="0.1" stroke="#f4b860" stroke-opacity="0.38"/>
+      <text x="189" y="257" fill="#f3cf93">三档蜂巢</text>
+      <rect x="241" y="240" width="88" height="26" rx="13" fill="#f4b860" fill-opacity="0.1" stroke="#f4b860" stroke-opacity="0.38"/>
+      <text x="285" y="257" fill="#f3cf93">长按插旗</text>
+    </g>
+  </g>
+
+  <g transform="translate(468 178)">
+    <circle cx="0" cy="0" r="128" fill="url(#hmGlow)" filter="url(#hmSoft)"/>
+
+    <g transform="translate(-75 0)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmCellOpen)" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="0" y="10" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#7dd3fc">3</text>
+    </g>
+    <g transform="translate(75 0)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmFlagCell)" stroke="#f4b860" stroke-opacity="0.7" stroke-width="2"/>
+      <path d="M-3 24V-19" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0-17h19l-5 8 5 8H0z" fill="#fbbf24"/>
+    </g>
+    <g transform="translate(-37.5 -64.95)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmCellOpen)" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="0" y="10" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#86efac">1</text>
+    </g>
+    <g transform="translate(37.5 -64.95)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmCellOpen)" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="0" y="10" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#d8b4fe">2</text>
+    </g>
+    <g transform="translate(-37.5 64.95)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmCell)" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="2"/>
+      <circle cx="0" cy="0" r="7" fill="#7dd3fc" opacity="0.16"/>
+    </g>
+    <g transform="translate(37.5 64.95)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmCellOpen)" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2"/>
+      <text x="0" y="10" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#fca5a5">1</text>
+    </g>
+
+    <g transform="translate(0 0)">
+      <use href="#hmHex" x="-45" y="-38.97" width="90" height="77.94" fill="url(#hmMineCell)" stroke="#fb7185" stroke-opacity="0.8" stroke-width="2.5"/>
+      <g stroke="#fda4af" stroke-width="3.4" stroke-linecap="round">
+        <path d="M0-19V19M-19 0H19M-13.4-13.4L13.4 13.4M13.4-13.4L-13.4 13.4"/>
+      </g>
+      <circle cx="0" cy="0" r="10" fill="#fda4af"/>
+      <circle cx="-3.4" cy="-3.4" r="2.6" fill="#7f1d1d" opacity="0.7"/>
+    </g>
+  </g>
+</svg>
