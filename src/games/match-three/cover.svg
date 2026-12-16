@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="宝石三消">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a17"/>
+      <stop offset="0.55" stop-color="#0a1226"/>
+      <stop offset="1" stop-color="#0d0b24"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.45" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="0.5" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="0.5" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="amethyst" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="0.5" stop-color="#9333ea"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="diamond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f9ff"/>
+      <stop offset="0.5" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16233f"/>
+      <stop offset="1" stop-color="#0a1224"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+
+    <g id="g-ruby">
+      <polygon points="32,4 45,9 57,21 63,34 57,47 45,59 32,64 19,59 7,47 1,34 7,21 19,9" fill="url(#ruby)"/>
+      <polygon points="32,12 48,24 56,34 48,46 32,56 16,46 8,34 16,24" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.4"/>
+      <path d="M32 4 L32 64 M1 34 L63 34" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+      <path d="M19 9 L26 32 L19 59" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M45 9 L38 32 L45 59" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M14 18 L30 14 L24 32 Z" fill="url(#shine)" opacity="0.75"/>
+      <circle cx="44" cy="48" r="4" fill="#ffffff" opacity="0.35"/>
+    </g>
+
+    <g id="g-amber">
+      <polygon points="32,3 52,12 62,32 55,53 32,64 9,53 2,32 12,12" fill="url(#amber)"/>
+      <polygon points="32,12 48,19 55,33 49,48 32,56 15,48 9,33 16,19" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.4"/>
+      <path d="M32 3 L32 64 M2 32 L62 32" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.1"/>
+      <path d="M16 15 L25 32 L16 56" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <path d="M48 15 L39 32 L48 56" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <path d="M14 16 L31 11 L25 30 Z" fill="url(#shine)" opacity="0.7"/>
+      <circle cx="43" cy="46" r="3.6" fill="#ffffff" opacity="0.32"/>
+    </g>
+
+    <g id="g-emerald">
+      <polygon points="16,5 48,5 61,17 61,47 48,59 16,59 3,47 3,17" fill="url(#emerald)"/>
+      <polygon points="20,12 44,12 54,21 54,43 44,52 20,52 10,43 10,21" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.4"/>
+      <path d="M16 5 L20 12 M48 5 L44 12 M61 17 L54 21 M61 47 L54 43 M48 59 L44 52 M16 59 L20 52 M3 47 L10 43 M3 17 L10 21" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M20 14 L44 14 L38 30 L26 30 Z" fill="url(#shine)" opacity="0.55"/>
+      <path d="M32 30 L32 52 M10 21 L54 21" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+      <circle cx="43" cy="45" r="3.4" fill="#ffffff" opacity="0.3"/>
+    </g>
+
+    <g id="g-sapphire">
+      <circle cx="32" cy="32" r="29" fill="url(#sapphire)"/>
+      <circle cx="32" cy="32" r="23" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.4"/>
+      <path d="M32 3 L32 61 M3 32 L61 32" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.1"/>
+      <path d="M12 12 L32 32 L12 52 M52 12 L32 32 L52 52" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M13 15 C20 8 31 7 38 10 L29 29 Z" fill="url(#shine)" opacity="0.75"/>
+      <circle cx="43" cy="46" r="4" fill="#ffffff" opacity="0.3"/>
+    </g>
+
+    <g id="g-amethyst">
+      <polygon points="32,2 58,16 54,50 32,63 10,50 6,16" fill="url(#amethyst)"/>
+      <polygon points="32,12 50,21 47,46 32,55 17,46 14,21" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.4"/>
+      <path d="M32 2 L32 63 M6 16 L58 16 M10 50 L54 50" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1.1"/>
+      <path d="M14 17 L31 12 L25 34 Z" fill="url(#shine)" opacity="0.72"/>
+      <circle cx="42" cy="45" r="3.4" fill="#ffffff" opacity="0.32"/>
+    </g>
+
+    <g id="g-diamond">
+      <polygon points="21,4 43,4 60,21 60,43 43,60 21,60 4,43 4,21" fill="url(#diamond)"/>
+      <polygon points="23,11 41,11 53,23 53,41 41,53 23,53 11,41 11,23" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.4"/>
+      <path d="M21 4 L23 11 M43 4 L41 11 M60 21 L53 23 M60 43 L53 41 M43 60 L41 53 M21 60 L23 53 M4 43 L11 41 M4 21 L11 23" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
+      <path d="M15 12 L32 8 L26 30 Z" fill="url(#shine)" opacity="0.85"/>
+      <circle cx="40" cy="42" r="4" fill="#ffffff" opacity="0.4"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="110" cy="40" r="170" fill="#38bdf8" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="590" cy="330" r="170" fill="#a855f7" opacity="0.18" filter="url(#soft)"/>
+  <circle cx="560" cy="30" r="100" fill="#f59e0b" opacity="0.12" filter="url(#soft)"/>
+
+  <!-- Board fragment -->
+  <g transform="translate(352 52) rotate(2 112 112)">
+    <rect x="-28" y="-28" width="280" height="280" rx="30" fill="#060d1c" stroke="#818cf8" stroke-opacity="0.28" stroke-width="1.5"/>
+    <rect x="-20" y="-20" width="264" height="264" rx="24" fill="#0a1328" stroke="#22d3ee" stroke-opacity="0.12"/>
+    <g fill="url(#cell)" stroke="#ffffff" stroke-opacity="0.05">
+      <rect x="0" y="0" width="64" height="64" rx="14"/>
+      <rect x="64" y="64" width="64" height="64" rx="14"/>
+      <rect x="128" y="0" width="64" height="64" rx="14"/>
+      <rect x="0" y="128" width="64" height="64" rx="14"/>
+      <rect x="128" y="128" width="64" height="64" rx="14"/>
+      <rect x="64" y="192" width="64" height="64" rx="14"/>
+      <rect x="192" y="64" width="64" height="64" rx="14"/>
+      <rect x="192" y="192" width="64" height="64" rx="14"/>
+    </g>
+
+    <!-- three highlighted gems in a row -->
+    <g transform="translate(0 64)" filter="url(#glow)">
+      <circle cx="32" cy="32" r="30" fill="#fbbf24" opacity="0.18"/>
+      <use href="#g-ruby" transform="scale(1)"/>
+      <use href="#g-ruby" transform="translate(64 0)"/>
+      <use href="#g-ruby" transform="translate(128 0)"/>
+      <rect x="8" y="28" width="112" height="9" rx="4.5" fill="url(#beam)" opacity="0.85"/>
+    </g>
+
+    <!-- other gems -->
+    <use href="#g-sapphire" transform="translate(64 0)"/>
+    <use href="#g-emerald" transform="translate(128 64)"/>
+    <use href="#g-amber" transform="translate(64 128)"/>
+    <use href="#g-amethyst" transform="translate(192 128)"/>
+    <use href="#g-diamond" transform="translate(192 0)"/>
+    <use href="#g-emerald" transform="translate(0 0)"/>
+    <use href="#g-sapphire" transform="translate(128 128)"/>
+    <use href="#g-amber" transform="translate(192 192)"/>
+    <use href="#g-amethyst" transform="translate(0 192)"/>
+    <use href="#g-diamond" transform="translate(64 192)"/>
+    <use href="#g-ruby" transform="translate(128 192)"/>
+
+    <!-- bomb special on the last cell -->
+    <g transform="translate(192 64)">
+      <use href="#g-amber" opacity="0.95"/>
+      <circle cx="32" cy="32" r="23" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 5" opacity="0.85"/>
+      <path d="M32 9 L36 27 L54 32 L36 37 L32 55 L28 37 L10 32 L28 27 Z" fill="#fffbe6" opacity="0.9"/>
+    </g>
+
+    <!-- selection ring on the emerald -->
+    <rect x="130" y="66" width="60" height="60" rx="18" fill="none" stroke="#fde047" stroke-width="2.6" stroke-dasharray="7 5" opacity="0.95"/>
+  </g>
+
+  <!-- Left title -->
+  <g font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="38" y="44" width="176" height="34" rx="17" fill="#0a1328" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="56" y="67" fill="#a5f3fc" font-size="13" font-weight="700" letter-spacing="2.4">GEM MATCH · 3</text>
+
+    <text x="38" y="166" fill="url(#title)" font-size="64" font-weight="900" letter-spacing="-2">宝石三消</text>
+    <text x="42" y="198" fill="#93a4c8" font-size="14" font-weight="600" letter-spacing="2.4">SWAP · MATCH · CASCADE</text>
+
+    <g transform="translate(40 226)">
+      <rect x="0" y="0" width="118" height="38" rx="13" fill="#0a1328" stroke="#818cf8" stroke-opacity="0.35"/>
+      <text x="14" y="17" fill="#a5b4fc" font-size="10" font-weight="700" letter-spacing="1.6">MOVES</text>
+      <text x="104" y="30" fill="#f8fafc" font-size="17" font-weight="800" text-anchor="end">30</text>
+
+      <rect x="128" y="0" width="128" height="38" rx="13" fill="#0a1328" stroke="#fbbf24" stroke-opacity="0.38"/>
+      <text x="142" y="17" fill="#fcd34d" font-size="10" font-weight="700" letter-spacing="1.6">TARGET</text>
+      <text x="242" y="30" fill="#f8fafc" font-size="17" font-weight="800" text-anchor="end">3000</text>
+
+      <rect x="266" y="0" width="118" height="38" rx="13" fill="#0a1328" stroke="#34d399" stroke-opacity="0.35"/>
+      <text x="280" y="17" fill="#6ee7b7" font-size="10" font-weight="700" letter-spacing="1.6">CHAIN</text>
+      <text x="370" y="30" fill="#f8fafc" font-size="17" font-weight="800" text-anchor="end">×3</text>
+    </g>
+
+    <g transform="translate(40 286)">
+      <circle cx="7" cy="7" r="7" fill="#fde047" opacity="0.9"/>
+      <text x="20" y="12" fill="#cbd5f5" font-size="12" font-weight="600">4 连生成特殊宝石 · 5 连引爆炸弹</text>
+    </g>
+  </g>
+</svg>
