@@ -11,6 +11,29 @@ const CATEGORIES = `export const CATEGORIES = [
 ];
 `;
 
+const REGISTRY = `import { GameRegistry } from '../core/GameRegistry';
+import { buildDiscoveredEntries } from './discoverGames';
+
+const metadataModules = import.meta.glob('./*/metadata.ts', { eager: true });
+const gameLoaders = import.meta.glob('./*/index.ts');
+
+export const gameRegistry = new GameRegistry(
+  buildDiscoveredEntries(metadataModules, gameLoaders),
+);
+`;
+
+const METADATA_TEST = `import { describe, expect, it } from 'vitest';
+import { gameRegistry } from './registry';
+
+const metadataModules = import.meta.glob('./*/metadata.ts', { eager: true });
+
+describe('games', () => {
+  it('discovers every game folder', () => {
+    expect(gameRegistry.getAll().length).toBe(Object.keys(metadataModules).length);
+  });
+});
+`;
+
 const roots = [];
 
 afterEach(() => {
@@ -93,70 +116,42 @@ describe('${id} engine', () => {
   );
 }
 
-function writeRegistry(ids, { staticImport = false } = {}) {
-  const imports = ids
-    .map((id) => `import { metadata as ${camel(id)}Metadata } from './${id}/metadata';`)
-    .join('\n');
-  const entries = ids
-    .map(
-      (id) => `  {
-    metadata: ${camel(id)}Metadata,
-    load: () => import('./${id}').then((module) => module.createGame),
-  },`,
-    )
-    .join('\n');
-  const staticLine = staticImport
-    ? "\nimport { createGame as staticCreateGame } from './good-game';\nvoid staticCreateGame;"
-    : '';
-  write(
-    'src/games/registry.ts',
-    `import { GameRegistry } from '../core/GameRegistry';
-${imports}
-${staticLine}
+function writeRegistry({ staticImport = false, hardcoded = false, noGlob = false } = {}) {
+  let source = noGlob
+    ? `import { GameRegistry } from '../core/GameRegistry';
+import { metadata as goodGameMetadata } from './good-game/metadata';
+
 export const gameRegistry = new GameRegistry([
-${entries}
+  {
+    metadata: goodGameMetadata,
+    load: () => import('./good-game').then((module) => module.createGame),
+  },
 ]);
-`,
-  );
+`
+    : REGISTRY;
+  if (staticImport) {
+    source +=
+      "\nimport { createGame as staticCreateGame } from './good-game';\nvoid staticCreateGame;\n";
+  }
+  if (hardcoded) {
+    source += "\nconst hardcoded = () => import('./good-game');\nvoid hardcoded;\n";
+  }
+  write('src/games/registry.ts', source);
 }
 
-function writeMetadataTest(ids) {
-  const imports = ids
-    .map((id) => `import { metadata as ${camel(id)}Metadata } from './${id}/metadata';`)
-    .join('\n');
-  const list = ids.map((id) => `      '${id}',`).join('\n');
-  const has = ids.map((id) => `    expect(gameRegistry.has('${id}')).toBe(true);`).join('\n');
-  const get = ids
-    .map((id) => `    expect(gameRegistry.get('${id}')).toBe(${camel(id)}Metadata);`)
-    .join('\n');
+function writeMetadataTest({ hardcoded = false } = {}) {
   write(
     'src/games/metadata.test.ts',
-    `import { describe, expect, it } from 'vitest';
-import { gameRegistry } from './registry';
-${imports}
-
-describe('games', () => {
-  it('registers ids', () => {
-    expect(games.map((game) => game.id)).toEqual([
-${list}
-    ]);
-${has}
-  });
-
-  it('keeps metadata identity', () => {
-${get}
+    hardcoded
+      ? `${METADATA_TEST}
+describe('bad', () => {
+  it('hardcodes ids', () => {
+    expect(gameRegistry.has('good-game')).toBe(true);
   });
 });
-`,
+`
+      : METADATA_TEST,
   );
-}
-
-function camel(id) {
-  const pascal = id
-    .split('-')
-    .map((part) => part[0].toUpperCase() + part.slice(1))
-    .join('');
-  return pascal[0].toLowerCase() + pascal.slice(1);
 }
 
 function allEntries(report) {
@@ -173,8 +168,8 @@ function messages(report) {
 
 function setupValid(root) {
   writeGame(root, 'good-game');
-  writeRegistry(['good-game']);
-  writeMetadataTest(['good-game']);
+  writeRegistry();
+  writeMetadataTest();
 }
 
 describe('stripComments / stripSvgNoise', () => {
@@ -198,9 +193,20 @@ describe('stripComments / stripSvgNoise', () => {
 });
 
 describe('runDoctor', () => {
-  it('passes a clean fixture', () => {
+  it('passes a clean fixture with local CSS and global sound cues', () => {
     const root = makeRoot();
     setupValid(root);
+    write('src/games/good-game/styles.css', `.board { color: #fff; }\n`);
+    write(
+      'src/games/good-game/Game.ts',
+      `import { sound } from '../../core';
+import './styles.css';
+
+export function click(): void {
+  sound.play('click');
+}
+`,
+    );
     const report = runDoctor({ root });
     expect(report.errors).toBe(0);
     expect(report.warnings).toBe(0);
@@ -224,8 +230,8 @@ export const metadata: GameMetadata = {
 };
 `,
     });
-    writeRegistry(['good-game']);
-    writeMetadataTest(['good-game']);
+    writeRegistry();
+    writeMetadataTest();
     write(
       'src/games/good-game/Game.ts',
       `const url = 'https://example.com/lib.js';
@@ -272,27 +278,33 @@ export const values = [url, saved, audio, clip];
     expect(formatReport(report)).toContain('体检未通过');
   });
 
-  it('reports missing files, unregistered dirs and static imports', () => {
+  it('reports missing files and hardcoded registration', () => {
     const root = makeRoot();
     setupValid(root);
     mkdirSync(join(root, 'src/games/orphan'), { recursive: true });
     write('src/games/orphan/metadata.ts', `export const metadata = { id: 'orphan' };\n`);
-    writeRegistry(['good-game'], { staticImport: true });
+    writeRegistry({ staticImport: true });
+    writeMetadataTest({ hardcoded: true });
 
     const report = runDoctor({ root });
     const text = messages(report);
     expect(text).toContain('缺少必要文件');
-    expect(text).toContain('未注册');
-    expect(text).toContain('不得静态 import');
-    expect(text).toContain('orphan');
+    expect(allEntries(report).some((entry) => entry.file?.startsWith('src/games/orphan'))).toBe(
+      true,
+    );
+    expect(text).toContain('不应硬编码游戏 "good-game"');
   });
 
-  it('reports metadata.test drift', () => {
+  it('reports a registry that no longer auto-discovers games', () => {
     const root = makeRoot();
     setupValid(root);
-    writeMetadataTest(['good-game', 'ghost-game']);
+    writeRegistry({ noGlob: true });
+
     const report = runDoctor({ root });
-    expect(messages(report)).toContain('未注册的 id');
+    const text = messages(report);
+    expect(text).toContain('自动发现游戏元数据');
+    expect(text).toContain('懒加载游戏实现');
+    expect(text).toContain('不应硬编码游戏 "good-game"');
   });
 
   it('reports Phaser scope and convention violations', () => {
@@ -337,8 +349,8 @@ export function create(parent: HTMLElement): void {
 }
 `,
     );
-    writeRegistry(['good-game', 'phaser-game']);
-    writeMetadataTest(['good-game', 'phaser-game']);
+    writeRegistry();
+    writeMetadataTest();
 
     const report = runDoctor({ root });
     expect(report.errors).toBe(0);

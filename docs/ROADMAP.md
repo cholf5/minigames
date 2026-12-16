@@ -93,6 +93,16 @@
   - UI：`ShareCardDialog` 预览 / 下载 / 分享 / 关闭，支持 Escape、遮罩点击、焦点陷阱与恢复、背景滚动锁定、移动端底部抽屉；成就页总进度区新增「生成分享图」，游戏页 `GameInfo`（桌面侧栏与移动端说明抽屉）新增「生成挑战卡」，按钮在 UI 层播放点击音效。
   - 验证：`pnpm test`（705 项，含 15 项分享 / 图标单测）、`lint`、`typecheck`、`build`、`pnpm run doctor` 全部通过；无头 Chrome 实测成就卡与挑战卡 PNG 均为 1080 宽、magic number 正确、像素非空白，0 解锁与 9 枚解锁两种状态正常，2048（React）与 Snake（Phaser）分享入口正常，Web Share 不支持时按钮隐藏，320 / 390 / 1280 宽无横向溢出，Escape / 遮罩 / 关闭按钮、焦点恢复与滚动锁定正常，关闭后对象 URL 已释放，正常流程控制台无报错。
 
+### v2.0 — 100 款游戏（进行中）
+
+目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款（还需 81 款）。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
+
+- **自动发现游戏注册**（已完成，见 [#37](https://github.com/cholf5/minigames/issues/37)）：`src/games/registry.ts` 改为 Vite `import.meta.glob` 自动发现——`./*/metadata.ts` 以 `{ eager: true }` 静态导入轻量元数据，`./*/index.ts` 保持懒加载，每款游戏仍是独立 chunk，大厅主包不含 Phaser 与游戏实现；`src/games/discoverGames.ts` 负责目录名 / metadata.id 一致性、重复 id、缺失 index.ts 等校验并按 id 稳定排序；`GameRegistry` 与 `gameRegistry` API 不变，原有 19 款游戏无需改动。
+- **通用 metadata 测试**（已完成）：`src/games/metadata.test.ts` 不再硬编码 id 列表，改为遍历同一组 glob，校验目录名与 id 一致、registry 与各 `metadata.ts` 为同一对象、`metadata.ts` / `index.ts` 一一对应、id 正则、name、description ≥ 10、thumbnail、controls、分类合法且去重、至少一个 featured、顺序稳定且无重复。
+- **并行安全的新增游戏约定**（已完成）：游戏目录即注册，新增游戏只新增 `src/games/<id>/`，不修改 `registry.ts`、`metadata.test.ts`、`src/styles/index.css`、`src/games/soundCues.ts`、`src/core/`、`README.md`、`docs/ROADMAP.md` 等共享文件。游戏目录内自带 CSS（由游戏代码 import）、局部辅助模块、资源与可选音效映射；音效直接调用 16 个全局 cue；专属成就里程碑可选，平台成就按自动发现的注册表计算。
+- **工具链同步**（已完成）：`pnpm new:game` 只生成游戏目录、不再改写注册表与测试，写入失败仅回滚该目录；`pnpm run doctor` 改为检查自动发现约定（registry 两个 glob、无硬编码游戏 id、metadata 测试保持通用）、目录 / id / 必要文件 / 元数据 / 封面，并允许游戏目录内 CSS 与本地音效调用，同时保留外部资源禁令与 `engine.ts` 纯度规则。
+- **验证**（已完成）：`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm run doctor` 全部通过（doctor 19 款游戏 0 错误 0 警告）；生产构建仍为每款游戏独立 chunk，大厅主包不含 Phaser / 游戏实现；用 `pnpm new:game` 生成临时游戏，仅新增目录即在大厅出现并可懒加载游玩，验证后删除且未改动共享文件；现有 19 款游戏在大厅加载、卡片展示、进入游玩与控制台无报错。
+
 ### 持续质量项
 
 质量报告与手工检查清单见 [docs/QA.md](./QA.md)。

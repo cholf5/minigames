@@ -9,9 +9,8 @@ import { join, relative } from 'node:path';
 import {
   GAME_ID_PATTERN,
   lineAt,
+  listGameDirectories,
   parseCategoryIds,
-  parseExpectedIds,
-  parseRegistry,
   readProjectText,
 } from './project.mjs';
 
@@ -448,124 +447,107 @@ function validCategoriesFor(root) {
   return categories;
 }
 
-function checkRegistry({ root, gameDirs }) {
-  const entries = [];
+const AUTO_METADATA_GLOB_RE =
+  /import\.meta\.glob(?:\s*<[^>]*>)?\(\s*['"]\.\/\*\/metadata\.ts['"]\s*,\s*\{[^}]*\beager\s*:\s*true[^}]*\}\s*\)/;
+const AUTO_INDEX_GLOB_RE = /import\.meta\.glob(?:\s*<[^>]*>)?\(\s*['"]\.\/\*\/index\.ts['"]/;
+const GAME_PATH_REF_RE = /['"`]\.\/([a-z0-9-]+)(?:[/'"`]|$)/g;
+
+/**
+ * The registry must stay a pure auto-discovery file: two globs, no per-game imports or
+ * registration entries. Any reference to a concrete game folder is drift from the
+ * parallel-safe convention, because that would make two developers edit this file.
+ */
+function checkDiscovery({ root, gameDirs }) {
   const displayPath = 'src/games/registry.ts';
   let source;
-  let registry;
   try {
     source = readProjectText(root, displayPath);
-    registry = parseRegistry(source);
   } catch (errorValue) {
     return [error(`无法读取 registry.ts：${errorValue.message}`, displayPath)];
   }
+  const clean = stripComments(source);
+  const entries = [];
 
-  const importIds = registry.imports.map((item) => item.id);
-  const registeredIds = registry.entries.map((item) => item.id);
-  const importSet = new Set(importIds);
-  const entrySet = new Set(registeredIds);
-
-  if (importSet.size !== importIds.length) {
-    entries.push(error('registry.ts 存在重复的 metadata import', displayPath));
-  }
-  if (entrySet.size !== registeredIds.length) {
-    entries.push(error('registry.ts 存在重复的注册项', displayPath));
-  }
-  for (const id of [...importSet, ...entrySet]) {
-    if (!GAME_ID_PATTERN.test(id)) {
-      entries.push(error(`注册表 id "${id}" 不合法`, displayPath));
-    }
-  }
-
-  for (const dynamicImport of registry.entries) {
-    if (!importSet.has(dynamicImport.id)) {
-      entries.push(
-        error(
-          `注册项 "${dynamicImport.id}" 缺少对应 metadata import`,
-          displayPath,
-          lineAt(source, dynamicImport.index),
-        ),
-      );
-    }
-  }
-  for (const metadataImport of registry.imports) {
-    const entry = registry.entries.find((item) => item.id === metadataImport.id);
-    if (!entry) {
-      entries.push(
-        error(
-          `metadata import "${metadataImport.id}" 没有对应注册项`,
-          displayPath,
-          lineAt(source, metadataImport.index),
-        ),
-      );
-    } else if (entry.variable !== metadataImport.variable) {
-      entries.push(
-        error(
-          `注册项变量 ${entry.variable} 与 import 变量 ${metadataImport.variable} 不一致`,
-          displayPath,
-        ),
-      );
-    }
-  }
-
-  for (const gameDir of gameDirs) {
-    if (!entrySet.has(gameDir)) {
-      entries.push(error(`目录 src/games/${gameDir} 未注册`, displayPath));
-    }
-  }
-  for (const id of entrySet) {
-    if (!gameDirs.includes(id)) {
-      entries.push(error(`注册项 "${id}" 没有对应目录`, displayPath));
-    }
-  }
-
-  for (const staticImport of registry.staticGameImports) {
+  if (!AUTO_METADATA_GLOB_RE.test(clean)) {
     entries.push(
       error(
-        `registry.ts 不得静态 import 游戏实现（应为动态 import）：./${staticImport.id}`,
+        "registry.ts 应通过 import.meta.glob('./*/metadata.ts', { eager: true }) 自动发现游戏元数据",
         displayPath,
-        staticImport.line,
+      ),
+    );
+  }
+  if (!AUTO_INDEX_GLOB_RE.test(clean)) {
+    entries.push(
+      error(
+        "registry.ts 应通过 import.meta.glob('./*/index.ts') 懒加载游戏实现（每款游戏独立 chunk）",
+        displayPath,
       ),
     );
   }
 
-  const loadCount = (source.match(/\bload\s*:/g) ?? []).length;
-  if (loadCount !== registry.entries.length) {
-    entries.push(error('registry.ts 存在未使用动态 import 的 load 项', displayPath));
+  const gameIds = new Set(gameDirs);
+  const referenceRe = new RegExp(GAME_PATH_REF_RE.source, 'g');
+  for (const match of clean.matchAll(referenceRe)) {
+    const id = match[1];
+    if (!gameIds.has(id)) continue;
+    entries.push(
+      error(
+        `registry.ts 不应硬编码游戏 "${id}"：游戏目录会被自动发现，无需修改共享文件`,
+        displayPath,
+        lineAt(source, match.index ?? 0),
+      ),
+    );
   }
-
   return entries;
 }
 
-function checkMetadataTest({ root, registeredIds }) {
-  const entries = [];
-  let expected;
+/**
+ * The metadata test must stay generic as well: it walks the discovered glob instead of
+ * listing ids, so adding a game never requires touching this shared file.
+ */
+function checkMetadataTest({ root, gameDirs }) {
+  const displayPath = 'src/games/metadata.test.ts';
+  let source;
   try {
-    expected = parseExpectedIds(readProjectText(root, 'src/games/metadata.test.ts'));
+    source = readProjectText(root, displayPath);
   } catch (errorValue) {
-    return [
-      error(`无法读取 metadata.test.ts：${errorValue.message}`, 'src/games/metadata.test.ts'),
-    ];
+    return [error(`无法读取 metadata.test.ts：${errorValue.message}`, displayPath)];
   }
-  if (!expected) {
-    return [warn('未找到预期的游戏 id 列表，跳过一致性检查', 'src/games/metadata.test.ts')];
+  const clean = stripComments(source);
+  const entries = [];
+
+  if (!clean.includes('gameRegistry')) {
+    entries.push(error('metadata.test.ts 应通过 gameRegistry 遍历已注册游戏', displayPath));
   }
-  const missing = registeredIds.filter((id) => !expected.includes(id));
-  const extra = expected.filter((id) => !registeredIds.includes(id));
-  if (missing.length > 0) {
+  if (!AUTO_METADATA_GLOB_RE.test(clean)) {
     entries.push(
-      error(`metadata.test.ts 缺少游戏 id：${missing.join(', ')}`, 'src/games/metadata.test.ts'),
+      error(
+        "metadata.test.ts 应通过 import.meta.glob('./*/metadata.ts', { eager: true }) 自动遍历 metadata",
+        displayPath,
+      ),
     );
   }
-  if (extra.length > 0) {
-    entries.push(
-      error(`metadata.test.ts 包含未注册的 id：${extra.join(', ')}`, 'src/games/metadata.test.ts'),
+
+  for (const id of gameDirs) {
+    const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const hardcoded = new RegExp(
+      `(?:get|has)\\(\\s*['"]${escaped}['"]\\s*\\)|from\\s+['"]\\./${escaped}/metadata['"]`,
     );
+    const match = hardcoded.exec(clean);
+    if (match) {
+      entries.push(
+        error(
+          `metadata.test.ts 不应硬编码游戏 "${id}"：自动发现即可覆盖`,
+          displayPath,
+          lineAt(source, match.index),
+        ),
+      );
+    }
   }
   return entries;
 }
 
-function checkPhaserScope({ root, gameDirs, registeredIds }) {
+function checkPhaserScope({ root, gameDirs }) {
   const entries = [];
   const gameDirectories = new Set(gameDirs);
   const files = walkFiles(join(root, 'src'), (path) =>
@@ -577,7 +559,7 @@ function checkPhaserScope({ root, gameDirs, registeredIds }) {
     const segments = relativePath.split('/');
     if (segments[0] === 'src' && segments[1] === 'games' && segments.length > 3) {
       const gameId = segments[2];
-      if (gameDirectories.has(gameId) && registeredIds.includes(gameId)) continue;
+      if (gameDirectories.has(gameId)) continue;
     }
     const source = readFileSync(file, 'utf8');
     const clean = stripComments(source);
@@ -599,28 +581,15 @@ function checkPhaserScope({ root, gameDirs, registeredIds }) {
 
 /**
  * Runs every check and returns a structured report.
- * `games` contains one group per directory; `global` covers registry / test / phaser scope.
+ * `games` contains one group per directory; `global` covers auto-discovery / test / Phaser scope.
  */
 export function runDoctor({ root }) {
-  const gamesRoot = join(root, 'src/games');
-  const gameDirs = existsSync(gamesRoot)
-    ? readdirSync(gamesRoot, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
-        .map((entry) => entry.name)
-        .sort()
-    : [];
-  let registry;
-  try {
-    registry = parseRegistry(readProjectText(root, 'src/games/registry.ts'));
-  } catch {
-    registry = { imports: [], entries: [], staticGameImports: [] };
-  }
-  const registeredIds = registry.entries.map((item) => item.id);
+  const gameDirs = listGameDirectories(root);
 
   const global = [
-    { label: '注册表与目录', entries: checkRegistry({ root, gameDirs }) },
-    { label: 'metadata.test.ts', entries: checkMetadataTest({ root, registeredIds }) },
-    { label: 'Phaser 使用范围', entries: checkPhaserScope({ root, gameDirs, registeredIds }) },
+    { label: '自动发现', entries: checkDiscovery({ root, gameDirs }) },
+    { label: 'metadata.test.ts', entries: checkMetadataTest({ root, gameDirs }) },
+    { label: 'Phaser 使用范围', entries: checkPhaserScope({ root, gameDirs }) },
   ];
 
   const games = gameDirs.map((id) => ({

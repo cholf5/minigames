@@ -14,13 +14,13 @@ if (args.includes('--help') || args.includes('-h')) {
   console.log(`用法：pnpm run doctor
 
 扫描 src/games/ 下的全部游戏，检查：
-  - 目录与必要文件、id 与注册表 / 文件夹一致
+  - 目录与必要文件、metadata.id 与目录名一致
   - metadata 规则与分类有效性
-  - 注册表使用动态 import、无未注册目录
+  - 注册表通过 import.meta.glob 自动发现、metadata 测试保持通用
   - cover.svg 的 viewBox 与外部引用
   - 外部 URL / 远程字体 / 外部音频 / 直接 localStorage / 自建 AudioContext
   - 纯引擎文件不得访问 DOM、音效或成就
-  - Phaser 仅用于遵循 phaserLifecycle 约定的已注册游戏
+  - Phaser 仅用于遵循 phaserLifecycle 约定的游戏目录
 
 有错误时退出码为 1。`);
   process.exit(0);

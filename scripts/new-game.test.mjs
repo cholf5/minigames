@@ -29,39 +29,12 @@ export const CATEGORIES = [
 ];
 `;
 
-const REGISTRY = `import { GameRegistry } from '../core/GameRegistry';
-import { metadata as alphaMetadata } from './alpha/metadata';
-
-/**
- * Built-in game catalogue.
- */
-export const gameRegistry = new GameRegistry([
-  {
-    metadata: alphaMetadata,
-    load: () => import('./alpha').then((module) => module.createGame),
-  },
-]);
-`;
-
-const METADATA_TEST = `import { describe, expect, it } from 'vitest';
-import { metadata as alphaMetadata } from './alpha/metadata';
-import { gameRegistry } from './registry';
-
-describe('built-in game metadata', () => {
-  const games = gameRegistry.getAll();
-
-  it('registers the built-in games', () => {
-    expect(games.map((game) => game.id)).toEqual([
-      'alpha',
-    ]);
-    expect(gameRegistry.has('alpha')).toBe(true);
-  });
-
-  it('matches the metadata exported by each game entry', () => {
-    expect(gameRegistry.get('alpha')).toBe(alphaMetadata);
-  });
-});
-`;
+const SHARED_FILES = {
+  'src/games/registry.ts': '// registry is auto-discovered; new:game must not touch this file\n',
+  'src/games/metadata.test.ts':
+    '// metadata tests are generic; new:game must not touch this file\n',
+  'src/styles/index.css': '.shared { color: #fff; }\n',
+};
 
 const roots = [];
 
@@ -74,8 +47,10 @@ function makeRoot() {
   roots.push(root);
   mkdirSync(join(root, 'src/games'), { recursive: true });
   writeFileSync(join(root, 'src/games/categories.ts'), CATEGORIES);
-  writeFileSync(join(root, 'src/games/registry.ts'), REGISTRY);
-  writeFileSync(join(root, 'src/games/metadata.test.ts'), METADATA_TEST);
+  for (const [path, content] of Object.entries(SHARED_FILES)) {
+    mkdirSync(join(root, path, '..'), { recursive: true });
+    writeFileSync(join(root, path), content);
+  }
   return root;
 }
 
@@ -87,6 +62,12 @@ function expectInputError(action) {
     return error.errors.join('\n');
   }
   throw new Error('expected GameInputError');
+}
+
+function assertSharedFilesUntouched(root) {
+  for (const [path, content] of Object.entries(SHARED_FILES)) {
+    expect(readFileSync(join(root, path), 'utf8')).toBe(content);
+  }
 }
 
 describe('createCoverSvg', () => {
@@ -194,7 +175,7 @@ describe('validateGameOptions', () => {
           { existingIds: new Set(['alpha']), validCategories },
         ),
       ),
-    ).toContain('已存在');
+    ).toContain('已存在于 src/games/');
     expect(
       expectInputError(() =>
         validateGameOptions(
@@ -258,49 +239,36 @@ describe('planGame', () => {
     expect(withoutXmlns).not.toMatch(/https?:\/\//);
     expect(cover).toContain('STAR CATCHER');
 
-    expect(plan.registry.text).toContain(
-      "import { metadata as starCatcherMetadata } from './star-catcher/metadata';",
-    );
-    expect(plan.registry.text).toContain(
-      "load: () => import('./star-catcher').then((module) => module.createGame),",
-    );
-    expect(plan.registry.text).not.toContain("from './star-catcher';");
-
-    expect(plan.metadataTest.text).toContain("'star-catcher',");
-    expect(plan.metadataTest.text).toContain(
-      "expect(gameRegistry.has('star-catcher')).toBe(true);",
-    );
-    expect(plan.metadataTest.text).toContain(
-      "expect(gameRegistry.get('star-catcher')).toBe(starCatcherMetadata);",
-    );
-    expect(plan.metadataTest.text).not.toContain('toBe(true);  });');
+    // The plan is self-contained: only the game folder is written.
+    expect(plan.targetDir).toBe(join(root, 'src/games/star-catcher'));
+    expect(plan.registry).toBeUndefined();
+    expect(plan.metadataTest).toBeUndefined();
   });
 
   it('handles ids that start with a digit', () => {
     const root = makeRoot();
     const plan = planGame({ root, argv: ['2048-spin'] });
-    expect(plan.registry.text).toContain('game2048SpinMetadata');
     expect(Object.keys(plan.files)).toContain('Game2048SpinGame.ts');
+  });
+
+  it('works before registry / metadata test exist (auto-discovery only)', () => {
+    const root = makeRoot();
+    rmSync(join(root, 'src/games/registry.ts'), { force: true });
+    rmSync(join(root, 'src/games/metadata.test.ts'), { force: true });
+    const plan = planGame({ root, argv: ['star-catcher'] });
+    expect(Object.keys(plan.files)).toContain('index.ts');
   });
 
   it('rejects an existing directory and leaves no partial output', () => {
     const root = makeRoot();
     mkdirSync(join(root, 'src/games/star-catcher'), { recursive: true });
     expectInputError(() => planGame({ root, argv: ['star-catcher'] }));
-    expect(readFileSync(join(root, 'src/games/registry.ts'), 'utf8')).toBe(REGISTRY);
-  });
-
-  it('rejects malformed metadata.test anchors before writing', () => {
-    const root = makeRoot();
-    writeFileSync(join(root, 'src/games/metadata.test.ts'), 'export const nothing = true;\n');
-    expectInputError(() => planGame({ root, argv: ['star-catcher'] }));
-    expect(existsSync(join(root, 'src/games/star-catcher'))).toBe(false);
-    expect(readFileSync(join(root, 'src/games/registry.ts'), 'utf8')).toBe(REGISTRY);
+    assertSharedFilesUntouched(root);
   });
 });
 
 describe('applyGamePlan', () => {
-  it('writes the game and updates registry + metadata.test', () => {
+  it('writes the game folder without touching shared files', () => {
     const root = makeRoot();
     const plan = planGame({ root, argv: ['star-catcher', '--type', 'canvas'] });
     applyGamePlan(plan);
@@ -308,14 +276,11 @@ describe('applyGamePlan', () => {
     expect(existsSync(join(root, 'src/games/star-catcher/metadata.ts'))).toBe(true);
     expect(existsSync(join(root, 'src/games/star-catcher/cover.svg'))).toBe(true);
     expect(existsSync(join(root, 'src/games/star-catcher/StarCatcherGame.ts'))).toBe(true);
-    expect(readFileSync(join(root, 'src/games/registry.ts'), 'utf8')).toContain(
-      "import('./star-catcher')",
+    assertSharedFilesUntouched(root);
+    const leftovers = readdirSync(join(root, 'src/games')).filter((name) =>
+      name.startsWith('.star-catcher.staging'),
     );
-    expect(readFileSync(join(root, 'src/games/metadata.test.ts'), 'utf8')).toContain(
-      "'star-catcher',",
-    );
-    const leftovers = readFileSync(join(root, 'src/games/registry.ts'), 'utf8');
-    expect(leftovers).not.toContain('.staging');
+    expect(leftovers).toEqual([]);
   });
 
   it('rejects applying twice', () => {
@@ -325,13 +290,13 @@ describe('applyGamePlan', () => {
     expectInputError(() => planGame({ root, argv: ['star-catcher'] }));
   });
 
-  it('rolls back registry, metadata.test and the game folder when a write fails', () => {
+  it('rolls back the game folder when a write fails', () => {
     const root = makeRoot();
     const plan = planGame({ root, argv: ['star-catcher'] });
     let calls = 0;
     expect(() =>
       applyGamePlan(plan, {
-        writeText: (path, content) => {
+        writeFile: (path, content) => {
           calls += 1;
           if (calls === 2) throw new Error('simulated write failure');
           writeFileSync(path, content);
@@ -339,9 +304,8 @@ describe('applyGamePlan', () => {
       }),
     ).toThrow('simulated write failure');
     expect(calls).toBe(2);
-    expect(readFileSync(join(root, 'src/games/registry.ts'), 'utf8')).toBe(REGISTRY);
-    expect(readFileSync(join(root, 'src/games/metadata.test.ts'), 'utf8')).toBe(METADATA_TEST);
     expect(existsSync(join(root, 'src/games/star-catcher'))).toBe(false);
+    assertSharedFilesUntouched(root);
     const leftovers = readdirSync(join(root, 'src/games')).filter((name) =>
       name.startsWith('.star-catcher.staging'),
     );

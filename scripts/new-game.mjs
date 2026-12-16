@@ -1,27 +1,25 @@
 /**
- * `pnpm new:game <id>` — scaffolds a new game folder, registers it in the lazy registry
- * and extends the metadata test. Pure Node ESM, no extra dependencies.
+ * `pnpm new:game <id>` — scaffolds a self-contained game folder.
+ *
+ * The game catalogue is auto-discovered (`import.meta.glob` in src/games/registry.ts),
+ * so creating the folder is all it takes: this script never edits shared files such as
+ * registry.ts, metadata.test.ts, styles or sound cue mappings. Pure Node ESM, no extra
+ * dependencies.
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   GAME_ID_PATTERN,
   GAME_TYPES,
   RESERVED_GAME_IDS,
-  addGameToMetadataTest,
-  addGameToRegistry,
-  metadataVariable,
-  parseExpectedIds,
-  parseRegistry,
+  listGameDirectories,
   readCategoryIds,
 } from './lib/project.mjs';
 import { buildGameFiles } from './lib/new-game/templates.mjs';
 import { createCoverSvg } from './lib/new-game/cover.mjs';
 
 const SCRIPT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const REGISTRY_PATH = 'src/games/registry.ts';
-const METADATA_TEST_PATH = 'src/games/metadata.test.ts';
 
 const TYPE_CATEGORY_DEFAULTS = {
   react: ['casual'],
@@ -125,7 +123,7 @@ export function validateGameOptions(options, { existingIds, validCategories }) {
   } else if (RESERVED_GAME_IDS.has(id)) {
     errors.push(`"${id}" 是保留名称，不能用作游戏 id`);
   } else if (existingIds.has(id)) {
-    errors.push(`游戏 id "${id}" 已存在于 src/games/registry.ts`);
+    errors.push(`游戏 id "${id}" 已存在于 src/games/`);
   }
 
   const type = options.type ?? 'react';
@@ -167,41 +165,18 @@ export function validateGameOptions(options, { existingIds, validCategories }) {
 
 /**
  * Builds the complete write plan without touching disk.
- * Validates the target directory and both text anchors before any file is written.
+ * A game is just its folder: no registry entry or test edit is planned.
  */
 export function planGame({ root = SCRIPT_ROOT, argv }) {
   const parsed = parseGameArgs(argv);
   if (parsed.help) return { help: true };
-  const registrySource = readFileSync(join(root, REGISTRY_PATH), 'utf8');
-  const registry = parseRegistry(registrySource);
-  const existingIds = new Set([
-    ...registry.imports.map((item) => item.id),
-    ...registry.entries.map((item) => item.id),
-  ]);
+  const existingIds = new Set(listGameDirectories(root));
   const validCategories = readCategoryIds(root);
 
   const options = validateGameOptions(parsed, { existingIds, validCategories });
   const targetDir = join(root, 'src/games', options.id);
   if (existsSync(targetDir)) {
     throw new GameInputError([`目录 src/games/${options.id} 已存在，拒绝覆盖`]);
-  }
-
-  const variable = metadataVariable(options.id);
-  let registryText;
-  let metadataTestText;
-  try {
-    registryText = addGameToRegistry(registrySource, { id: options.id, variable });
-    metadataTestText = addGameToMetadataTest(readFileSync(join(root, METADATA_TEST_PATH), 'utf8'), {
-      id: options.id,
-      variable,
-    });
-  } catch (error) {
-    throw new GameInputError([`无法更新注册表或 metadata.test.ts：${error.message}`]);
-  }
-
-  const expected = parseExpectedIds(metadataTestText) ?? [];
-  if (!expected.includes(options.id)) {
-    throw new GameInputError(['metadata.test.ts 更新后缺少新游戏 id，已中止']);
   }
 
   const files = buildGameFiles(options);
@@ -213,67 +188,34 @@ export function planGame({ root = SCRIPT_ROOT, argv }) {
     root,
     targetDir,
     files,
-    registry: { path: REGISTRY_PATH, text: registryText },
-    metadataTest: { path: METADATA_TEST_PATH, text: metadataTestText },
   };
-}
-
-function writeFileAtomic(path, content) {
-  const temporary = `${path}.tmp-${process.pid}-${Date.now()}`;
-  try {
-    writeFileSync(temporary, content);
-    renameSync(temporary, path);
-  } catch (error) {
-    try {
-      rmSync(temporary, { force: true });
-    } catch {
-      // Ignore cleanup failures; the original error is more useful.
-    }
-    throw error;
-  }
 }
 
 /**
  * Writes the planned files. The game folder is staged under a dot-prefixed temporary
- * directory first, and both text files are restored if any step fails.
+ * directory first, so a failed write never leaves a partial game behind and shared files
+ * are never touched.
  */
 export function applyGamePlan(plan, hooks = {}) {
-  const writeText = hooks.writeText ?? writeFileAtomic;
+  const writeFile = hooks.writeFile ?? writeFileSync;
   const staging = join(
     dirname(plan.targetDir),
     `.${basename(plan.targetDir)}.staging-${process.pid}-${Date.now()}`,
   );
-  const registryPath = join(plan.root, plan.registry.path);
-  const metadataTestPath = join(plan.root, plan.metadataTest.path);
-  const backups = {
-    registry: readFileSync(registryPath, 'utf8'),
-    metadataTest: readFileSync(metadataTestPath, 'utf8'),
-  };
-  let movedIntoPlace = false;
 
   try {
     mkdirSync(staging, { recursive: true });
     for (const [relativePath, content] of Object.entries(plan.files)) {
       const target = join(staging, relativePath);
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, content);
+      writeFile(target, content);
     }
     renameSync(staging, plan.targetDir);
-    movedIntoPlace = true;
-    writeText(registryPath, plan.registry.text);
-    writeText(metadataTestPath, plan.metadataTest.text);
   } catch (error) {
     try {
-      if (movedIntoPlace) rmSync(plan.targetDir, { recursive: true, force: true });
-      else rmSync(staging, { recursive: true, force: true });
+      rmSync(staging, { recursive: true, force: true });
     } catch {
-      // Best effort cleanup.
-    }
-    try {
-      writeFileSync(registryPath, backups.registry);
-      writeFileSync(metadataTestPath, backups.metadataTest);
-    } catch {
-      // Restoring is best effort; report the original error.
+      // Best effort cleanup; the original error is more useful.
     }
     throw error;
   }
@@ -282,7 +224,7 @@ export function applyGamePlan(plan, hooks = {}) {
 export function helpText() {
   return `用法：pnpm new:game <id> [选项]
 
-创建一个可直接运行的游戏脚手架，并自动登记到注册表与 metadata.test.ts。
+创建一个可直接运行的游戏脚手架。生成目录即自动被发现，无需修改注册表或测试。
 
 参数：
   <id>                     游戏 id（必填），小写字母 / 数字 / 连字符，如 star-catcher
@@ -303,16 +245,17 @@ export function helpText() {
 export function successText(plan) {
   const lines = [
     `已生成 src/games/${plan.id}/（${plan.type} 模板，${Object.keys(plan.files).length} 个文件）`,
-    '已更新 src/games/registry.ts（动态 import）',
-    '已更新 src/games/metadata.test.ts（预期 id 与断言）',
+    '自动发现已生效：pnpm dev / build 会立即收录该游戏，无需修改 registry.ts 或 metadata.test.ts。',
     '',
     '下一步：',
     `1. 编辑 src/games/${plan.id}/engine.ts 实现你的规则，并补充 engine.test.ts。`,
-    `2. 在游戏层接入音效与成就：使用 core 的 sound.play('<cueId>')；`,
-    '   先注册成就事件类型与定义，再调用 achievements.reportGameEvent(...)。',
-    `3. 数据用 storage.game('${plan.id}') 读写，不要直接访问 localStorage。`,
-    '4. 运行 pnpm test / pnpm lint / pnpm typecheck / pnpm build / pnpm run doctor。',
-    '5. 在 docs/ROADMAP.md 与 README.md 中登记新游戏。',
+    `2. 音效在 UI / 游戏层使用 import { sound } from '../../core'; sound.play('<cueId>')。`,
+    '   16 个全局 cue 可直接使用；需要本地映射时把它放在本游戏目录内。',
+    '3. 专属成就里程碑可选；默认不改共享成就定义，平台成就会按注册表自动计算。',
+    `4. 数据用 storage.game('${plan.id}') 读写，不要直接访问 localStorage。`,
+    '5. CSS、音效映射、游戏内资源与局部辅助模块都放在本游戏目录内。',
+    '6. 运行 pnpm test / pnpm lint / pnpm typecheck / pnpm build / pnpm run doctor。',
+    '7. README / ROADMAP 的登记由独立的文档任务统一处理（并行开发时不要改共享文件）。',
   ];
   if (plan.warnings.length > 0) {
     lines.push('', ...plan.warnings.map((warning) => `提示：${warning}`));
