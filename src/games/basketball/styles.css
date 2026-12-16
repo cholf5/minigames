@@ -1,0 +1,50 @@
+/* 投篮挑战 — night street court. The Canvas fills the stage; all artwork is drawn in JS. */
+.basketball-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e8f2ff;
+  background-color: #050a12;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 82% 12%, rgba(94, 234, 212, 0.07), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 12% 92%, rgba(251, 113, 133, 0.06), transparent 65%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.basketball-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.basketball-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (pointer: coarse) {
+  .basketball-canvas {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .basketball-root {
+    background-image: none;
+  }
+}
