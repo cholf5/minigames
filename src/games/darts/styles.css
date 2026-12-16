@@ -1,0 +1,196 @@
+/* 飞镖挑战 — neon tavern darts cabinet, Canvas surface + floating toolbar. */
+.darts-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background-color: #06040e;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 18% 0%, rgba(244, 114, 182, 0.1), transparent 62%),
+    radial-gradient(ellipse 70% 48% at 88% 100%, rgba(34, 211, 238, 0.08), transparent 62%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.darts-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.darts-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.darts-toolbar > * {
+  pointer-events: auto;
+}
+
+.darts-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.darts-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(12, 8, 24, 0.74);
+  backdrop-filter: blur(6px);
+}
+
+.darts-diff-btn,
+.darts-restart-btn {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.darts-diff-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.darts-diff-btn:hover {
+  color: #e2e8f0;
+}
+
+.darts-diff-btn.darts-diff-active {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.28), rgba(139, 92, 246, 0.42));
+  color: #ecfeff;
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.45);
+}
+
+.darts-restart-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(12, 8, 24, 0.74);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.darts-restart-btn:hover {
+  border-color: rgba(103, 232, 249, 0.5);
+  color: #ecfeff;
+}
+
+.darts-diff-btn:active,
+.darts-restart-btn:active {
+  transform: scale(0.96);
+}
+
+.darts-diff-btn:focus-visible,
+.darts-restart-btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.darts-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .darts-toolbar {
+    height: 36px;
+    padding: 0 6px;
+    gap: 6px;
+  }
+
+  .darts-brand {
+    display: none;
+  }
+
+  .darts-diff-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .darts-restart-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (pointer: coarse) {
+  .darts-toolbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .darts-diff-btn,
+  .darts-restart-btn {
+    min-height: 34px;
+    min-width: 44px;
+    font-size: 12px;
+  }
+
+  .darts-diff-btn {
+    padding: 0 10px;
+  }
+
+  .darts-canvas {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .darts-diff-btn,
+  .darts-restart-btn {
+    transition: none;
+  }
+}
