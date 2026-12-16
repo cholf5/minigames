@@ -1,0 +1,138 @@
+/* 滚珠平衡 — walnut table, brass frame, Canvas surface with a floating toolbar. */
+.mt-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: #f6ecd8;
+  background-color: #0d0906;
+  background-image:
+    radial-gradient(ellipse 70% 52% at 20% 2%, rgba(201, 161, 90, 0.12), transparent 62%),
+    radial-gradient(ellipse 64% 54% at 88% 98%, rgba(95, 227, 200, 0.06), transparent 64%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.mt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.mt-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 7, 4, 0.78), rgba(10, 7, 4, 0));
+}
+
+.mt-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #f6e0a6;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(201, 161, 90, 0.5);
+}
+
+.mt-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.mt-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(216, 196, 162, 0.8);
+  white-space: nowrap;
+}
+
+.mt-btn {
+  appearance: none;
+  margin: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 161, 90, 0.34);
+  background: rgba(24, 15, 9, 0.78);
+  color: #f6ecd8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.mt-btn:hover {
+  border-color: rgba(246, 224, 166, 0.6);
+  color: #fff8e6;
+}
+
+.mt-btn:active {
+  transform: scale(0.96);
+}
+
+.mt-btn:focus-visible {
+  outline: 2px solid #5fe3c8;
+  outline-offset: 2px;
+}
+
+.mt-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.mt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .mt-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-btn {
+    transition: none;
+  }
+}
