@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="节奏点击">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c22"/>
+      <stop offset="0.55" stop-color="#0d1230"/>
+      <stop offset="1" stop-color="#060914"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="0.45" stop-color="#a78bfa"/>
+      <stop offset="0.78" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="cyanTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="0.35" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="violetTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ddd6fe"/>
+      <stop offset="0.35" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="pinkTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbcfe8"/>
+      <stop offset="0.35" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#9d174d"/>
+    </linearGradient>
+    <linearGradient id="amberTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.35" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111736"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <radialGradient id="stageGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tileGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="104" cy="46" r="150" fill="#22d3ee" opacity="0.09"/>
+  <circle cx="560" cy="330" r="170" fill="#a855f7" opacity="0.12"/>
+  <circle cx="512" cy="30" r="90" fill="#f472b6" opacity="0.1"/>
+
+  <!-- Left title block -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="40" y="48" width="150" height="38" rx="19" fill="#0b1220" fill-opacity="0.74" stroke="#67e8f9" stroke-opacity="0.4"/>
+    <text x="58" y="73" fill="#a5f3fc" font-size="13" font-weight="700" letter-spacing="2.2">RHYTHM TAP</text>
+
+    <text x="38" y="172" fill="url(#titleGrad)" font-size="58" font-weight="900" letter-spacing="-1">节奏点击</text>
+    <text x="42" y="204" fill="#93a1bd" font-size="14" font-weight="700" letter-spacing="1.8">TAP · TIMING · COMBO</text>
+
+    <g transform="translate(44 232)">
+      <rect x="0" y="0" width="116" height="46" rx="14" fill="#0d1327" stroke="#22d3ee" stroke-opacity="0.32"/>
+      <text x="14" y="20" fill="#67e8f9" font-size="10" font-weight="800" letter-spacing="1.4">COMBO</text>
+      <text x="14" y="38" fill="#f0fdff" font-size="16" font-weight="900">24</text>
+    </g>
+    <g transform="translate(174 232)">
+      <rect x="0" y="0" width="104" height="46" rx="14" fill="#0d1327" stroke="#a78bfa" stroke-opacity="0.32"/>
+      <text x="14" y="20" fill="#c4b5fd" font-size="10" font-weight="800" letter-spacing="1.4">MULTI</text>
+      <text x="14" y="38" fill="#f5f3ff" font-size="16" font-weight="900">×3</text>
+    </g>
+    <g transform="translate(292 232)">
+      <rect x="0" y="0" width="150" height="46" rx="14" fill="#0d1327" stroke="#fbbf24" stroke-opacity="0.3"/>
+      <text x="14" y="20" fill="#fcd34d" font-size="10" font-weight="800" letter-spacing="1.4">LIVES</text>
+      <g transform="translate(14 29)" fill="#fb7185">
+        <path d="M5 12 L0 7 A3.4 3.4 0 0 1 5 2 A3.4 3.4 0 0 1 10 7 Z" transform="translate(0 -1) scale(1.15)"/>
+        <path d="M5 12 L0 7 A3.4 3.4 0 0 1 5 2 A3.4 3.4 0 0 1 10 7 Z" transform="translate(20 -1) scale(1.15)"/>
+        <path d="M5 12 L0 7 A3.4 3.4 0 0 1 5 2 A3.4 3.4 0 0 1 10 7 Z" transform="translate(40 -1) scale(1.15)"/>
+      </g>
+    </g>
+
+    <!-- lane key chips -->
+    <g transform="translate(44 300)" font-size="11" font-weight="800" letter-spacing="1.1">
+      <rect x="0" y="0" width="24" height="22" rx="7" fill="#0e7490" stroke="#22d3ee" stroke-opacity="0.45"/>
+      <text x="7" y="15" fill="#cffafe">D</text>
+      <rect x="30" y="0" width="24" height="22" rx="7" fill="#5b21b6" stroke="#a78bfa" stroke-opacity="0.45"/>
+      <text x="38" y="15" fill="#ede9fe">F</text>
+      <rect x="60" y="0" width="24" height="22" rx="7" fill="#9d174d" stroke="#f472b6" stroke-opacity="0.45"/>
+      <text x="68" y="15" fill="#fce7f3">J</text>
+      <rect x="90" y="0" width="24" height="22" rx="7" fill="#92400e" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="97" y="15" fill="#fef3c7">K</text>
+      <text x="126" y="15" fill="#6b7a9e" font-size="10">四轨判定</text>
+    </g>
+  </g>
+
+  <!-- Game board -->
+  <g transform="translate(338 24) rotate(1.6 140 156)">
+    <ellipse cx="140" cy="300" rx="140" ry="22" fill="url(#stageGlow)"/>
+    <rect x="-6" y="-6" width="292" height="318" rx="34" fill="#05070f" stroke="#818cf8" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="0" y="0" width="280" height="306" rx="28" fill="url(#boardGrad)"/>
+
+    <!-- lane tracks -->
+    <g>
+      <rect x="14" y="18" width="58" height="244" rx="12" fill="#0a1126" stroke="#22d3ee" stroke-opacity="0.16"/>
+      <rect x="80" y="18" width="58" height="244" rx="12" fill="#0a1126" stroke="#a78bfa" stroke-opacity="0.16"/>
+      <rect x="146" y="18" width="58" height="244" rx="12" fill="#0a1126" stroke="#f472b6" stroke-opacity="0.16"/>
+      <rect x="212" y="18" width="58" height="244" rx="12" fill="#0a1126" stroke="#fbbf24" stroke-opacity="0.16"/>
+    </g>
+
+    <!-- falling tiles -->
+    <g filter="url(#tileGlow)">
+      <rect x="19" y="52" width="48" height="34" rx="9" fill="url(#cyanTile)"/>
+      <rect x="85" y="106" width="48" height="34" rx="9" fill="url(#violetTile)"/>
+      <rect x="151" y="40" width="48" height="34" rx="9" fill="url(#pinkTile)"/>
+      <rect x="217" y="122" width="48" height="34" rx="9" fill="url(#amberTile)"/>
+      <rect x="19" y="164" width="48" height="34" rx="9" fill="url(#cyanTile)" opacity="0.72"/>
+      <rect x="151" y="190" width="48" height="34" rx="9" fill="url(#pinkTile)" opacity="0.72"/>
+    </g>
+    <g fill="#ffffff" opacity="0.5">
+      <rect x="33" y="67" width="20" height="4" rx="2"/>
+      <rect x="99" y="121" width="20" height="4" rx="2"/>
+      <rect x="165" y="55" width="20" height="4" rx="2"/>
+      <rect x="231" y="137" width="20" height="4" rx="2"/>
+    </g>
+
+    <!-- judgment line -->
+    <g>
+      <rect x="14" y="258" width="58" height="3" rx="1.5" fill="#22d3ee"/>
+      <rect x="80" y="258" width="58" height="3" rx="1.5" fill="#a78bfa"/>
+      <rect x="146" y="258" width="58" height="3" rx="1.5" fill="#f472b6"/>
+      <rect x="212" y="258" width="58" height="3" rx="1.5" fill="#fbbf24"/>
+      <rect x="14" y="255" width="256" height="12" rx="6" fill="#ffffff" opacity="0.06"/>
+    </g>
+
+    <!-- hit ring on lane 3 -->
+    <g transform="translate(175 259)" fill="none" stroke="#f9a8d4">
+      <circle r="26" stroke-width="2" opacity="0.55"/>
+      <circle r="14" stroke-width="2" opacity="0.8"/>
+    </g>
+    <text x="175" y="238" fill="#fbcfe8" font-size="11" font-weight="900" text-anchor="middle" font-family="system-ui, sans-serif">PERFECT</text>
+
+    <!-- key hints below the line -->
+    <g fill="#64748b" font-family="system-ui, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+      <text x="43" y="292">D</text>
+      <text x="109" y="292">F</text>
+      <text x="175" y="292">J</text>
+      <text x="241" y="292">K</text>
+    </g>
+
+    <!-- top status -->
+    <g font-family="system-ui, sans-serif" font-size="9" font-weight="800" letter-spacing="1.4">
+      <text x="16" y="11" fill="#64748b">SPEED LV 3</text>
+      <text x="264" y="11" fill="#c4b5fd" text-anchor="end">×3</text>
+    </g>
+  </g>
+
+  <!-- floating accents -->
+  <circle cx="326" cy="74" r="48" fill="#22d3ee" opacity="0.16" filter="url(#softGlow)"/>
+  <circle cx="612" cy="250" r="42" fill="#a78bfa" opacity="0.18" filter="url(#softGlow)"/>
+</svg>
