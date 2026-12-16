@@ -1,0 +1,50 @@
+/* 冰壶挑战 — a glowing arctic rink; the Canvas owns the whole stage. */
+.curling-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #eaf4ff;
+  background-color: #030812;
+  background-image:
+    radial-gradient(ellipse 60% 44% at 50% 0%, rgba(94, 234, 212, 0.09), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 88% 94%, rgba(251, 191, 36, 0.06), transparent 72%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.curling-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.curling-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (pointer: coarse) {
+  .curling-canvas {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curling-root {
+    background-image: none;
+  }
+}

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="冰壶挑战">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030812"/>
+      <stop offset="0.55" stop-color="#061423"/>
+      <stop offset="1" stop-color="#082036"/>
+    </linearGradient>
+    <radialGradient id="tealGlow" cx="0.52" cy="0.08" r="0.7">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#5eead4" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="0.9" cy="0.95" r="0.6">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="0.58" stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#f2fbff"/>
+      <stop offset="0.4" stop-color="#d3ecfa"/>
+      <stop offset="0.78" stop-color="#aed6ec"/>
+      <stop offset="1" stop-color="#8fbedb"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16324a"/>
+      <stop offset="0.55" stop-color="#0b1d2e"/>
+      <stop offset="1" stop-color="#071420"/>
+    </linearGradient>
+    <radialGradient id="stone" cx="0.34" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#b3c0cc"/>
+      <stop offset="0.5" stop-color="#7a8796"/>
+      <stop offset="1" stop-color="#3a4653"/>
+    </radialGradient>
+    <radialGradient id="handle" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffe3a6"/>
+      <stop offset="0.6" stop-color="#f2b84b"/>
+      <stop offset="1" stop-color="#a8711a"/>
+    </radialGradient>
+    <radialGradient id="ringBlue" cx="0.42" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#4d8ae0"/>
+      <stop offset="1" stop-color="#245aa9"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <rect width="640" height="360" fill="url(#tealGlow)"/>
+  <rect width="640" height="360" fill="url(#goldGlow)"/>
+  <circle cx="520" cy="40" r="150" fill="#5eead4" opacity="0.05" filter="url(#soft)"/>
+  <circle cx="600" cy="350" r="120" fill="#fbbf24" opacity="0.06" filter="url(#soft)"/>
+
+  <!-- faint arena floor lines -->
+  <g stroke="#5eead4" stroke-opacity="0.06">
+    <line x1="0" y1="300" x2="640" y2="300"/>
+    <line x1="0" y1="330" x2="640" y2="330"/>
+  </g>
+
+  <!-- ice sheet, seen in perspective -->
+  <g filter="url(#shadow)">
+    <polygon points="466,32 546,32 628,348 292,348" fill="url(#rail)"/>
+    <polygon points="472,38 540,38 620,342 300,342" fill="url(#ice)"/>
+  </g>
+  <polygon points="472,38 540,38 620,342 300,342" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+  <polygon points="470,36 542,36 622,344 298,344" fill="none" stroke="#5eead4" stroke-opacity="0.3" stroke-width="1"/>
+
+  <!-- ice sheen -->
+  <polygon points="472,38 500,38 420,342 330,342" fill="#ffffff" opacity="0.12"/>
+  <polygon points="515,38 526,38 520,342 494,342" fill="#ffffff" opacity="0.08"/>
+
+  <!-- centre line and hog line -->
+  <line x1="506" y1="38" x2="460" y2="342" stroke="#255a80" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="6 7"/>
+  <line x1="338" y1="276" x2="602" y2="276" stroke="#e05a5a" stroke-opacity="0.7" stroke-width="2.4"/>
+  <line x1="351" y1="306" x2="607" y2="306" stroke="#255a80" stroke-opacity="0.3" stroke-width="1.2"/>
+
+  <!-- house -->
+  <g>
+    <ellipse cx="500" cy="112" rx="31" ry="16" fill="url(#ringBlue)"/>
+    <ellipse cx="500" cy="112" rx="21" ry="10.8" fill="#f7fbff"/>
+    <ellipse cx="500" cy="112" rx="11.5" ry="5.9" fill="#d94a4a"/>
+    <ellipse cx="500" cy="112" rx="4.5" ry="2.3" fill="#f7fbff"/>
+    <ellipse cx="500" cy="112" rx="31" ry="16" fill="none" stroke="#1c4560" stroke-opacity="0.35" stroke-width="0.9"/>
+  </g>
+
+  <!-- stones -->
+  <g>
+    <ellipse cx="486" cy="200" rx="16" ry="8.6" fill="#0a2233" opacity="0.25"/>
+    <ellipse cx="484" cy="198" rx="16" ry="8.6" fill="url(#stone)" stroke="#26313c" stroke-width="1"/>
+    <ellipse cx="484" cy="198" rx="8" ry="4.3" fill="url(#handle)"/>
+    <ellipse cx="484" cy="198" rx="8" ry="4.3" fill="none" stroke="#6b4a10" stroke-opacity="0.5" stroke-width="0.7"/>
+    <rect x="479" y="197" width="10" height="2" rx="1" fill="#5a3c0c" opacity="0.55"/>
+  </g>
+  <g>
+    <ellipse cx="516" cy="118" rx="9.5" ry="5.1" fill="#0a2233" opacity="0.28"/>
+    <ellipse cx="514" cy="116" rx="9.5" ry="5.1" fill="url(#stone)" stroke="#26313c" stroke-width="0.9"/>
+    <ellipse cx="514" cy="116" rx="4.8" ry="2.6" fill="url(#handle)"/>
+    <ellipse cx="514" cy="116" rx="4.8" ry="2.6" fill="none" stroke="#6b4a10" stroke-opacity="0.5" stroke-width="0.6"/>
+  </g>
+  <g>
+    <ellipse cx="437" cy="296" rx="23" ry="12.4" fill="#0a2233" opacity="0.32"/>
+    <ellipse cx="434" cy="293" rx="23" ry="12.4" fill="url(#stone)" stroke="#26313c" stroke-width="1.2"/>
+    <ellipse cx="434" cy="293" rx="11.5" ry="6.2" fill="url(#handle)"/>
+    <ellipse cx="434" cy="293" rx="11.5" ry="6.2" fill="none" stroke="#6b4a10" stroke-opacity="0.5" stroke-width="0.8"/>
+    <rect x="427" y="291.5" width="14" height="3" rx="1.5" fill="#5a3c0c" opacity="0.55"/>
+  </g>
+
+  <!-- sweep brush marks -->
+  <g stroke="#ffffff" stroke-linecap="round" fill="none">
+    <path d="M470 306 Q486 292 500 310" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M478 316 Q494 300 510 318" stroke-opacity="0.32" stroke-width="1.6"/>
+    <path d="M488 324 Q502 310 516 326" stroke-opacity="0.22" stroke-width="1.4"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="503" cy="303" r="1.6" opacity="0.75"/>
+    <circle cx="512" cy="311" r="1.2" opacity="0.55"/>
+    <circle cx="493" cy="318" r="1.3" opacity="0.5"/>
+    <circle cx="522" cy="320" r="1" opacity="0.4"/>
+  </g>
+
+  <!-- copy -->
+  <text x="38" y="76" fill="#5eead4" font-size="11" font-weight="700" letter-spacing="3.6" font-family="system-ui, sans-serif">CURLING · 8 STONES</text>
+  <text x="34" y="134" fill="url(#title)" font-size="48" font-weight="900" letter-spacing="-1" font-family="system-ui, sans-serif">冰壶挑战</text>
+  <text x="38" y="164" fill="#c6d8e8" font-size="14" font-weight="600" letter-spacing="1.4" font-family="system-ui, sans-serif">旋壶弧线 · 擦冰修正 · 环区计分</text>
+
+  <g font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">
+    <rect x="38" y="190" width="82" height="26" rx="13" fill="#5eead4" fill-opacity="0.12" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="79" y="207" text-anchor="middle" fill="#b8fff2">按住蓄力</text>
+    <rect x="128" y="190" width="82" height="26" rx="13" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.4"/>
+    <text x="169" y="207" text-anchor="middle" fill="#fde68a">左右旋壶</text>
+    <rect x="218" y="190" width="82" height="26" rx="13" fill="#fb7185" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.4"/>
+    <text x="259" y="207" text-anchor="middle" fill="#fecdd3">按住擦冰</text>
+  </g>
+
+  <text x="38" y="262" fill="#8fa8bf" font-size="11.5" font-weight="600" letter-spacing="0.3" font-family="system-ui, sans-serif">8 壶投完，按场上冰壶所在环区累计得分</text>
+  <g filter="url(#glow)">
+    <text x="38" y="306" fill="#fbbf24" font-size="15" font-weight="900" letter-spacing="2.4" font-family="system-ui, sans-serif">DRAW TO THE HOUSE</text>
+  </g>
+  <text x="38" y="332" fill="#5f7a91" font-size="10.5" font-weight="600" letter-spacing="0.4" font-family="system-ui, sans-serif">靶心 4 分 · 最高分自动保存</text>
+</svg>
