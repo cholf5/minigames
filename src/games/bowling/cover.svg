@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="保龄球">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04070f"/>
+      <stop offset="0.55" stop-color="#081024"/>
+      <stop offset="1" stop-color="#0c1730"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.78" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.16"/>
+      <stop offset="0.5" stop-color="#5eead4" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#04070f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="0.1" cy="0.9" r="0.55">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2f1b"/>
+      <stop offset="0.35" stop-color="#7a4a2a"/>
+      <stop offset="0.75" stop-color="#9a6538"/>
+      <stop offset="1" stop-color="#6c4223"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.58" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.34" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#9bf8ec"/>
+      <stop offset="0.3" stop-color="#2fc6bb"/>
+      <stop offset="0.75" stop-color="#155e75"/>
+      <stop offset="1" stop-color="#0a2a38"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.62"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <rect width="640" height="360" fill="url(#lamp)"/>
+  <rect width="640" height="360" fill="url(#coral)"/>
+  <circle cx="612" cy="34" r="150" fill="#5eead4" opacity="0.07" filter="url(#soft)"/>
+  <circle cx="348" cy="352" r="150" fill="#fb7185" opacity="0.06" filter="url(#soft)"/>
+
+  <!-- back wall neon -->
+  <line x1="462" y1="58" x2="574" y2="58" stroke="#5eead4" stroke-opacity="0.5" stroke-width="1.6"/>
+  <line x1="470" y1="64" x2="566" y2="64" stroke="#fbbf24" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- gutters -->
+  <polygon points="392,352 404,352 474,66 466,66" fill="#070b15" stroke="#5eead4" stroke-opacity="0.12"/>
+  <polygon points="624,352 636,352 568,66 560,66" fill="#070b15" stroke="#fb7185" stroke-opacity="0.12"/>
+
+  <!-- lane -->
+  <polygon points="404,352 624,352 560,64 474,64" fill="url(#wood)" filter="url(#shadow)"/>
+  <g opacity="0.55">
+    <line x1="430" y1="352" x2="484" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="456" y1="352" x2="494" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="482" y1="352" x2="504" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="508" y1="352" x2="514" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="534" y1="352" x2="524" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="560" y1="352" x2="534" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="586" y1="352" x2="544" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+    <line x1="612" y1="352" x2="554" y2="64" stroke="#ffe3ba" stroke-opacity="0.08"/>
+  </g>
+  <line x1="404" y1="352" x2="474" y2="64" stroke="#ffdfb2" stroke-opacity="0.35" stroke-width="1.4"/>
+  <line x1="624" y1="352" x2="560" y2="64" stroke="#ffdfb2" stroke-opacity="0.35" stroke-width="1.4"/>
+
+  <!-- targeting arrows -->
+  <g fill="#ffe3ba" fill-opacity="0.42">
+    <path d="M 470 270 l -6 10 l 12 0 Z"/>
+    <path d="M 495 258 l -6 10 l 12 0 Z"/>
+    <path d="M 520 246 l -6 10 l 12 0 Z"/>
+    <path d="M 545 234 l -6 10 l 12 0 Z"/>
+    <path d="M 570 222 l -6 10 l 12 0 Z"/>
+  </g>
+
+  <!-- foul line -->
+  <line x1="410" y1="344" x2="620" y2="344" stroke="#fbbf24" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- pin deck glow -->
+  <ellipse cx="517" cy="100" rx="82" ry="34" fill="#ffe8c4" opacity="0.13" filter="url(#soft)"/>
+
+  <!-- pins: back row forward -->
+  <g fill="#f7f0de" stroke="#cdbd9a" stroke-width="0.6">
+    <g transform="translate(490 78) scale(1.05)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(507 76) scale(1.1)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(524 76) scale(1.1)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(541 78) scale(1.05)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+
+    <g transform="translate(498 88) scale(1.15)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(517 87) scale(1.2)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(536 88) scale(1.15)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+
+    <g transform="translate(508 99) scale(1.25)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+    <g transform="translate(527 99) scale(1.25)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+
+    <g transform="translate(517 111) scale(1.35)">
+      <path d="M -3 0 C -5 -4 -3 -8 -2 -11 C -1 -13 -1 -16 0 -18 C 1 -16 1 -13 2 -11 C 3 -8 5 -4 3 0 Z"/>
+      <rect x="-2.2" y="-14" width="4.4" height="1.5" fill="#e03a3a" stroke="none"/>
+      <rect x="-2.5" y="-11.7" width="5" height="1.5" fill="#e03a3a" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- hook path -->
+  <path d="M 563 258 C 545 214 548 164 521 126" fill="none" stroke="#5eead4" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <!-- ball -->
+  <circle cx="566" cy="276" r="29" fill="#0a2a38" opacity="0.6" filter="url(#soft)"/>
+  <circle cx="564" cy="272" r="28" fill="url(#ball)"/>
+  <path d="M 548 285 A 20 20 0 0 0 577 293" fill="none" stroke="#fb7185" stroke-width="3.4" stroke-linecap="round" opacity="0.62"/>
+  <g fill="#06141c">
+    <ellipse cx="556" cy="262" rx="3.4" ry="4.2" transform="rotate(-28 556 262)"/>
+    <ellipse cx="568" cy="257" rx="3.4" ry="4.2" transform="rotate(-28 568 257)"/>
+    <ellipse cx="575" cy="268" rx="3.4" ry="4.2" transform="rotate(-28 575 268)"/>
+  </g>
+  <circle cx="556" cy="260" r="1.4" fill="#ffffff" opacity="0.5"/>
+
+  <!-- strike burst -->
+  <g filter="url(#glow)" opacity="0.9">
+    <path d="M 584 96 l 8 -8 M 590 110 l 11 0 M 586 124 l 8 8" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- copy -->
+  <text x="48" y="92" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="3.2">TEN-PIN BOWLING · 10 FRAMES</text>
+  <text x="44" y="158" fill="url(#title)" font-size="56" font-weight="900" letter-spacing="-1">保龄球</text>
+  <text x="48" y="190" fill="#cbd5e1" font-size="15" font-weight="600" letter-spacing="2.2">瞄准 · 蓄力 · 弧线</text>
+
+  <g font-size="12" font-weight="700">
+    <rect x="48" y="218" width="84" height="26" rx="13" fill="#5eead4" fill-opacity="0.12" stroke="#5eead4" stroke-opacity="0.42"/>
+    <text x="90" y="236" text-anchor="middle" fill="#b8fff2">十局制</text>
+    <rect x="142" y="218" width="96" height="26" rx="13" fill="#fbbf24" fill-opacity="0.12" stroke="#fbbf24" stroke-opacity="0.42"/>
+    <text x="190" y="236" text-anchor="middle" fill="#fde68a">标准计分</text>
+    <rect x="248" y="218" width="96" height="26" rx="13" fill="#fb7185" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.42"/>
+    <text x="296" y="236" text-anchor="middle" fill="#fecdd3">全中加分</text>
+  </g>
+
+  <text x="48" y="282" fill="#8fa0bd" font-size="12" font-weight="600" letter-spacing="0.4">锁定方向 → 锁住力度 → 旋出弧线</text>
+  <g filter="url(#glow)">
+    <text x="48" y="312" fill="#fbbf24" font-size="16" font-weight="900" letter-spacing="3">STRIKE!</text>
+  </g>
+</svg>
