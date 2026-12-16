@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="打字竞速：60 秒限时打字，实时显示速度与准确率">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c19"/>
+      <stop offset="0.52" stop-color="#0b142a"/>
+      <stop offset="1" stop-color="#070b15"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.6" stop-color="#fbf2e0"/>
+      <stop offset="1" stop-color="#f1e3c8"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0.35">
+      <stop offset="0" stop-color="#f5f2ff"/>
+      <stop offset="0.55" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="0.7" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="violetGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#c7d2fe" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="cardShadow" x="-40%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <ellipse cx="96" cy="34" rx="280" ry="190" fill="url(#violetGlow)"/>
+  <ellipse cx="600" cy="330" rx="230" ry="170" fill="url(#tealGlow)"/>
+  <ellipse cx="520" cy="24" rx="190" ry="130" fill="url(#goldGlow)"/>
+
+  <!-- left: title block -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="40" y="40" width="92" height="24" rx="12" fill="#111a30" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <circle cx="54" cy="52" r="3" fill="#5eead4"/>
+    <text x="64" y="56" fill="#c4b5fd" font-size="10" font-weight="800" letter-spacing="2.4">60 SEC</text>
+
+    <text x="38" y="120" fill="url(#titleGrad)" font-size="54" font-weight="900" letter-spacing="1">打字竞速</text>
+    <text x="40" y="146" fill="#9fb0cf" font-size="12" font-weight="700" letter-spacing="3.4">TYPE · RACE · REPEAT</text>
+    <text x="40" y="178" fill="#c7d3e9" font-size="12.5">照着原文输入，正确字符亮起，错误字符标红。</text>
+    <text x="40" y="198" fill="#7f90b0" font-size="10.5" letter-spacing="0.4">60 秒内挑战更高的 WPM 与更稳的准确率</text>
+
+    <g transform="translate(40 216)">
+      <rect width="98" height="48" rx="12" fill="#111a30" stroke="#a78bfa" stroke-opacity="0.35"/>
+      <text x="12" y="16" fill="#8ea0c4" font-size="8.5" font-weight="700" letter-spacing="1.4">SPEED</text>
+      <text x="12" y="37" fill="#f5f3ff" font-size="20" font-weight="800">64<tspan fill="#8ea0c4" font-size="9" font-weight="700" dx="2">WPM</tspan></text>
+
+      <rect x="108" width="98" height="48" rx="12" fill="#111a30" stroke="#5eead4" stroke-opacity="0.32"/>
+      <text x="120" y="16" fill="#8ea0c4" font-size="8.5" font-weight="700" letter-spacing="1.4">ACCURACY</text>
+      <text x="120" y="37" fill="#99f6e4" font-size="20" font-weight="800">98<tspan fill="#8ea0c4" font-size="9" font-weight="700" dx="1">%</tspan></text>
+
+      <rect x="216" width="98" height="48" rx="12" fill="#111a30" stroke="#fbbf24" stroke-opacity="0.32"/>
+      <text x="228" y="16" fill="#8ea0c4" font-size="8.5" font-weight="700" letter-spacing="1.4">TIME LEFT</text>
+      <text x="228" y="37" fill="#fcd34d" font-size="20" font-weight="800">0:24<tspan fill="#8ea0c4" font-size="9" font-weight="700" dx="2">.6</tspan></text>
+    </g>
+  </g>
+
+  <!-- right: paper sheet -->
+  <g transform="translate(344 42) rotate(2 132 138)" filter="url(#cardShadow)">
+    <rect width="264" height="276" rx="18" fill="url(#paperGrad)"/>
+    <path d="M0 18 A18 18 0 0 1 18 0 H246 A18 18 0 0 1 264 18 V44 H0 Z" fill="#f3e7d1" opacity="0.9"/>
+    <rect x="0" y="43" width="264" height="1" fill="#d9c8a8"/>
+    <circle cx="18" cy="22" r="4" fill="#ef6a5f"/>
+    <circle cx="31" cy="22" r="4" fill="#f2c14e"/>
+    <circle cx="44" cy="22" r="4" fill="#63c58b"/>
+    <text x="64" y="26" fill="#8d7a5a" font-size="9" font-weight="700" letter-spacing="0.8">passage_hard.txt</text>
+    <rect x="210" y="15" width="40" height="14" rx="7" fill="#e8d9bd"/>
+    <text x="230" y="25" fill="#8d7a5a" font-size="7" font-weight="800" letter-spacing="1" text-anchor="middle">HARD</text>
+
+    <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">
+      <text x="18" y="74">
+        <tspan fill="#0f766e">the quiet river</tspan><tspan fill="#a08f70"> turns past</tspan>
+      </text>
+      <text x="18" y="98">
+        <tspan fill="#0f766e">the old stone mill</tspan><tspan fill="#a08f70">, and</tspan>
+      </text>
+      <text x="18" y="122">
+        <tspan fill="#0f766e">morning light falls</tspan><tspan fill="#a08f70"> softly</tspan>
+      </text>
+      <text x="18" y="146">
+        <tspan fill="#0f766e">on the water</tspan><tspan fill="#a08f70"> while we</tspan>
+      </text>
+      <text x="18" y="170">
+        <tspan fill="#0f766e">wait</tspan><tspan fill="#c2410c">x</tspan><tspan fill="#a08f70"> for the ferry</tspan><tspan fill="#0f766e"> and</tspan>
+      </text>
+      <text x="18" y="194">
+        <tspan fill="#0f766e">listen to the birds</tspan><tspan fill="#a08f70"> above the</tspan>
+      </text>
+      <text x="18" y="218">
+        <tspan fill="#a08f70">harbor wall</tspan>
+      </text>
+    </g>
+
+    <path d="M88 173 H96" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+    <g filter="url(#softGlow)">
+      <rect x="145" y="158" width="2.2" height="15" rx="1" fill="#b45309"/>
+    </g>
+
+    <rect x="18" y="238" width="228" height="5" rx="2.5" fill="#e4d4b6"/>
+    <rect x="18" y="238" width="146" height="5" rx="2.5" fill="url(#barGrad)"/>
+    <text x="18" y="260" fill="#93825f" font-size="9" font-weight="700" letter-spacing="1">PROGRESS</text>
+    <text x="246" y="260" fill="#6b5c41" font-size="9" font-weight="800" text-anchor="end">64%</text>
+  </g>
+
+  <!-- floating keycaps -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="800">
+    <g transform="translate(338 330)">
+      <rect width="30" height="22" rx="6" fill="#141d33" stroke="#3d4d70"/>
+      <text x="15" y="15" fill="#c7d2fe" font-size="10" text-anchor="middle">B</text>
+      <rect x="34" width="30" height="22" rx="6" fill="#141d33" stroke="#3d4d70"/>
+      <text x="49" y="15" fill="#c7d2fe" font-size="10" text-anchor="middle">A</text>
+      <rect x="68" width="30" height="22" rx="6" fill="#141d33" stroke="#3d4d70"/>
+      <text x="83" y="15" fill="#c7d2fe" font-size="10" text-anchor="middle">C</text>
+      <rect x="102" width="30" height="22" rx="6" fill="#141d33" stroke="#3d4d70"/>
+      <text x="117" y="15" fill="#c7d2fe" font-size="10" text-anchor="middle">K</text>
+      <rect x="136" width="30" height="22" rx="6" fill="#141d33" stroke="#3d4d70"/>
+      <text x="151" y="15" fill="#c7d2fe" font-size="10" text-anchor="middle">␣</text>
+    </g>
+  </g>
+</svg>
