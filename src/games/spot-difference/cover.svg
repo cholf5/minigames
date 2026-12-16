@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="找不同">
+  <defs>
+    <linearGradient id="sdCoverBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070d1c"/>
+      <stop offset="0.55" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#141026"/>
+    </linearGradient>
+    <linearGradient id="sdCoverSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe7ff"/>
+      <stop offset="1" stop-color="#eef9dc"/>
+    </linearGradient>
+    <linearGradient id="sdCoverGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="sdCoverGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5c451" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#sdCoverBg)"/>
+  <circle cx="240" cy="150" r="150" fill="url(#sdCoverGlow)"/>
+
+  <g opacity="0.5" fill="#94a3b8">
+    <circle cx="36" cy="40" r="1.4"/>
+    <circle cx="92" cy="24" r="1.1"/>
+    <circle cx="420" cy="52" r="1.5"/>
+    <circle cx="450" cy="112" r="1.1"/>
+    <circle cx="30" cy="238" r="1.3"/>
+    <circle cx="452" cy="252" r="1.2"/>
+    <circle cx="252" cy="22" r="1.2"/>
+  </g>
+
+  <!-- 左图 -->
+  <g>
+    <rect x="38" y="72" width="172" height="132" rx="14" fill="#08101f" stroke="#94a3b8" stroke-opacity="0.28"/>
+    <clipPath id="sdCoverClipA">
+      <rect x="44" y="78" width="160" height="120" rx="10"/>
+    </clipPath>
+    <g clip-path="url(#sdCoverClipA)">
+      <rect x="44" y="78" width="160" height="120" fill="url(#sdCoverSky)"/>
+      <circle cx="124" cy="108" r="16" fill="#ffe08a"/>
+      <ellipse cx="78" cy="98" rx="18" ry="8" fill="#ffffff" opacity="0.92"/>
+      <ellipse cx="90" cy="94" rx="13" ry="6" fill="#ffffff" opacity="0.92"/>
+      <path d="M44 154 Q 96 132 148 152 T 204 148 L204 198 L44 198 Z" fill="#7cc47f"/>
+      <path d="M44 172 Q 100 158 156 172 T 204 168 L204 198 L44 198 Z" fill="#5fae63"/>
+      <rect x="56" y="146" width="8" height="26" rx="2" fill="#7b5433"/>
+      <polygon points="46,150 74,150 60,122" fill="#2f7d4f"/>
+      <polygon points="49,136 71,136 60,112" fill="#3a9460"/>
+      <rect x="128" y="130" width="54" height="38" rx="3" fill="#c58a58"/>
+      <polygon points="122,132 155,104 188,132" fill="#a24f3f"/>
+      <rect x="140" y="142" width="14" height="12" rx="2" fill="#ffe9a8"/>
+      <rect x="164" y="150" width="12" height="18" rx="2" fill="#6f432c"/>
+      <circle cx="180" cy="182" r="4" fill="#f472b6"/>
+      <circle cx="190" cy="174" r="3" fill="#facc15"/>
+      <circle cx="170" cy="176" r="3" fill="#a78bfa"/>
+    </g>
+  </g>
+
+  <!-- 右图（含差异标记） -->
+  <g>
+    <rect x="270" y="72" width="172" height="132" rx="14" fill="#08101f" stroke="#94a3b8" stroke-opacity="0.28"/>
+    <clipPath id="sdCoverClipB">
+      <rect x="276" y="78" width="160" height="120" rx="10"/>
+    </clipPath>
+    <g clip-path="url(#sdCoverClipB)">
+      <rect x="276" y="78" width="160" height="120" fill="url(#sdCoverSky)"/>
+      <circle cx="356" cy="108" r="16" fill="#ff9f43"/>
+      <ellipse cx="310" cy="98" rx="18" ry="8" fill="#ffffff" opacity="0.92"/>
+      <ellipse cx="322" cy="94" rx="13" ry="6" fill="#ffffff" opacity="0.92"/>
+      <path d="M276 154 Q 328 132 380 152 T 436 148 L436 198 L276 198 Z" fill="#7cc47f"/>
+      <path d="M276 172 Q 332 158 388 172 T 436 168 L436 198 L276 198 Z" fill="#5fae63"/>
+      <rect x="288" y="146" width="8" height="26" rx="2" fill="#7b5433"/>
+      <polygon points="278,150 306,150 292,122" fill="#2f7d4f"/>
+      <polygon points="281,136 303,136 292,112" fill="#3a9460"/>
+      <rect x="360" y="130" width="54" height="38" rx="3" fill="#c58a58"/>
+      <polygon points="354,132 387,104 420,132" fill="#a24f3f"/>
+      <rect x="372" y="142" width="14" height="12" rx="2" fill="#ffe9a8"/>
+      <rect x="396" y="150" width="12" height="18" rx="2" fill="#6f432c"/>
+      <circle cx="404" cy="178" r="4" fill="#f472b6"/>
+      <circle cx="414" cy="170" r="3" fill="#facc15"/>
+      <circle cx="396" cy="172" r="3" fill="#a78bfa"/>
+    </g>
+    <g fill="none" stroke="#f5c451" stroke-width="2.4">
+      <circle cx="356" cy="108" r="22"/>
+      <circle cx="353" cy="88" r="16" stroke-dasharray="4 4"/>
+      <circle cx="405" cy="175" r="15"/>
+    </g>
+  </g>
+
+  <!-- 放大镜 -->
+  <g>
+    <circle cx="240" cy="146" r="48" fill="#070d1c" opacity="0.55"/>
+    <circle cx="240" cy="146" r="44" fill="url(#sdCoverGlass)" stroke="#f5c451" stroke-width="6"/>
+    <circle cx="240" cy="146" r="36" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+    <path d="M202 118 Q 214 106 232 104" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+    <line x1="272" y1="180" x2="300" y2="212" stroke="#f5c451" stroke-width="12" stroke-linecap="round"/>
+    <line x1="272" y1="180" x2="300" y2="212" stroke="#241a05" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <g fill="#5eead4">
+    <circle cx="238" cy="140" r="4"/>
+    <circle cx="252" cy="156" r="3" opacity="0.7"/>
+    <circle cx="226" cy="152" r="2.4" opacity="0.6"/>
+  </g>
+</svg>
