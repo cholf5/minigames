@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="射箭挑战封面：晴空草坡上的十环靶、拉满的弓与飞出的箭">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#174f7c"/>
+      <stop offset="0.52" stop-color="#5aa3cc"/>
+      <stop offset="0.78" stop-color="#cfe6ef"/>
+      <stop offset="1" stop-color="#f2dfba"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="250" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7faf5f"/>
+      <stop offset="0.55" stop-color="#4f8446"/>
+      <stop offset="1" stop-color="#2b5732"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(536 54) scale(92)">
+      <stop offset="0" stop-color="#fff6cf" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffe9a8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="targetGlow" cx="0" cy="0" r="1" gradientTransform="translate(474 166) scale(150)">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="straw" cx="0" cy="0" r="1" gradientTransform="translate(448 130) scale(150)">
+      <stop offset="0" stop-color="#e2c78f"/>
+      <stop offset="0.65" stop-color="#cba869"/>
+      <stop offset="1" stop-color="#a37f47"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#ffe6a3"/>
+      <stop offset="1" stop-color="#f4c95d"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a6a33"/>
+      <stop offset="1" stop-color="#4a2f18"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#10251a" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect x="350" y="0" width="290" height="240" fill="url(#sun)"/>
+  <rect x="330" y="30" width="280" height="300" fill="url(#targetGlow)"/>
+
+  <!-- clouds -->
+  <g fill="#ffffff" fill-opacity="0.42">
+    <ellipse cx="424" cy="62" rx="52" ry="13"/>
+    <ellipse cx="400" cy="68" rx="28" ry="10"/>
+    <ellipse cx="452" cy="70" rx="34" ry="10"/>
+    <ellipse cx="548" cy="104" rx="40" ry="11"/>
+    <ellipse cx="574" cy="110" rx="24" ry="8"/>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M0 250 C 80 210, 150 246, 226 232 C 300 218, 352 250, 420 240 C 500 228, 570 252, 640 238 L640 260 L0 260 Z" fill="#93b7a7" fill-opacity="0.7"/>
+  <path d="M0 258 C 100 236, 190 262, 280 250 C 380 236, 460 260, 540 248 C 590 241, 620 250, 640 246 L640 268 L0 268 Z" fill="#5f8f74" fill-opacity="0.85"/>
+
+  <!-- pines -->
+  <g fill="#3a624c" fill-opacity="0.85">
+    <path d="M88 256 L96 226 L104 256 Z"/>
+    <path d="M146 258 L153 232 L160 258 Z"/>
+    <path d="M210 256 L218 222 L226 256 Z"/>
+    <path d="M290 258 L297 230 L304 258 Z"/>
+    <path d="M596 258 L604 228 L612 258 Z"/>
+    <path d="M626 256 L633 232 L640 256 Z"/>
+  </g>
+
+  <!-- field -->
+  <rect x="0" y="258" width="640" height="102" fill="url(#field)"/>
+  <path d="M0 258 H640" stroke="#f3e7c7" stroke-opacity="0.3" stroke-width="2"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="10">
+    <path d="M18 360 L64 258"/>
+    <path d="M112 360 L150 258"/>
+    <path d="M214 360 L240 258"/>
+    <path d="M326 360 L336 258"/>
+    <path d="M446 360 L432 258"/>
+    <path d="M568 360 L528 258"/>
+  </g>
+  <ellipse cx="474" cy="306" rx="120" ry="13" fill="#173b22" fill-opacity="0.32"/>
+
+  <!-- target stand -->
+  <g stroke="#6d4a2c" stroke-width="6" stroke-linecap="round">
+    <path d="M474 248 L474 306"/>
+    <path d="M436 248 L420 306"/>
+    <path d="M512 248 L528 306"/>
+  </g>
+  <path d="M430 282 H518" stroke="#5a3c22" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- straw backstop -->
+  <circle cx="474" cy="166" r="98" fill="url(#straw)"/>
+  <g stroke="#ffe9be" stroke-opacity="0.35" stroke-width="1.2">
+    <path d="M474 68 L474 66"/>
+    <path d="M554 96 L556 95"/>
+    <path d="M572 166 L574 166"/>
+    <path d="M554 236 L556 237"/>
+    <path d="M474 264 L474 266"/>
+    <path d="M394 236 L392 237"/>
+    <path d="M376 166 L374 166"/>
+    <path d="M394 96 L392 95"/>
+  </g>
+  <circle cx="474" cy="166" r="98" fill="none" stroke="#8a6a3b" stroke-width="2"/>
+
+  <!-- target face -->
+  <g filter="url(#shadow)">
+    <circle cx="474" cy="166" r="88" fill="#f4eee1"/>
+    <circle cx="474" cy="166" r="70" fill="#2b3542"/>
+    <circle cx="474" cy="166" r="53" fill="#2f8fca"/>
+    <circle cx="474" cy="166" r="35" fill="#dd5b4b"/>
+    <circle cx="474" cy="166" r="18" fill="#f4c95d"/>
+  </g>
+  <g fill="none" stroke="#16202c" stroke-opacity="0.25" stroke-width="1">
+    <circle cx="474" cy="166" r="79"/>
+    <circle cx="474" cy="166" r="70"/>
+    <circle cx="474" cy="166" r="62"/>
+    <circle cx="474" cy="166" r="53"/>
+    <circle cx="474" cy="166" r="44"/>
+    <circle cx="474" cy="166" r="35"/>
+    <circle cx="474" cy="166" r="26"/>
+    <circle cx="474" cy="166" r="18"/>
+    <circle cx="474" cy="166" r="9"/>
+  </g>
+  <path d="M474 152 V180 M460 166 H488" stroke="#7c5a1c" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="474" cy="166" r="88" fill="none" stroke="#fffaf0" stroke-width="3"/>
+
+  <!-- arrow already in the gold -->
+  <g stroke-linecap="round">
+    <path d="M474 166 L502 138" stroke="#2a1c10" stroke-width="3" stroke-opacity="0.8"/>
+    <path d="M502 138 L512 130" stroke="#d9e2ea" stroke-width="2"/>
+    <path d="M502 138 L510 146" stroke="#dd5b4b" stroke-width="3"/>
+    <path d="M502 138 L494 130" stroke="#f4eee1" stroke-width="3"/>
+  </g>
+
+  <!-- windsock -->
+  <g>
+    <path d="M580 250 V306" stroke="#6d4a2c" stroke-width="3"/>
+    <path d="M580 252 L622 258 L580 269 Z" fill="#e2574a"/>
+    <path d="M580 252 L606 256 L580 260 Z" fill="#f4c95d"/>
+    <circle cx="580" cy="306" r="4" fill="#3f2c1a" fill-opacity="0.6"/>
+  </g>
+
+  <!-- copy -->
+  <text x="40" y="76" fill="#ffe6a3" font-size="12" font-weight="700" letter-spacing="3">ARCHERY · 10 ARROWS</text>
+  <text x="36" y="140" fill="url(#title)" font-size="52" font-weight="900" letter-spacing="-1">射箭挑战</text>
+  <text x="40" y="172" fill="#e7f1f8" font-size="15" font-weight="600" letter-spacing="2">拉弓 · 逆风 · 一箭定音</text>
+  <g font-size="12" font-weight="700">
+    <rect x="40" y="190" width="86" height="26" rx="13" fill="#f4c95d" fill-opacity="0.14" stroke="#f4c95d" stroke-opacity="0.5"/>
+    <text x="83" y="208" text-anchor="middle" fill="#ffe9ac">10 箭</text>
+    <rect x="134" y="190" width="94" height="26" rx="13" fill="#7db9e0" fill-opacity="0.14" stroke="#7db9e0" stroke-opacity="0.5"/>
+    <text x="181" y="208" text-anchor="middle" fill="#dff1fb">40 米靶</text>
+    <rect x="236" y="190" width="112" height="26" rx="13" fill="#dd5b4b" fill-opacity="0.14" stroke="#dd5b4b" stroke-opacity="0.5"/>
+    <text x="292" y="208" text-anchor="middle" fill="#ffd9d3">侧风挑战</text>
+  </g>
+
+  <!-- drawn bow and arrow, tucked into the lower-left foreground -->
+  <g filter="url(#shadow)">
+    <path d="M112 244 Q142 298 120 356" fill="none" stroke="url(#wood)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M112 244 Q138 298 119 356" fill="none" stroke="#c08a4a" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+    <path d="M112 244 L76 300 L120 356" fill="none" stroke="#f6f1e4" stroke-width="1.6" stroke-opacity="0.9"/>
+    <rect x="114" y="292" width="8" height="17" rx="3" fill="#4b3320"/>
+  </g>
+  <g stroke-linecap="round">
+    <path d="M74 302 L240 282" stroke="#3a2a18" stroke-width="3.2"/>
+    <path d="M240 282 L225 285" stroke="#d7e0e8" stroke-width="3"/>
+    <path d="M227 285 L234 295" stroke="#d7e0e8" stroke-width="2.6"/>
+    <path d="M74 302 L90 294" stroke="#dd5b4b" stroke-width="4"/>
+    <path d="M74 302 L86 310" stroke="#f4eee1" stroke-width="4"/>
+  </g>
+  <circle cx="76" cy="300" r="6" fill="#d7a173"/>
+  <circle cx="118" cy="300" r="6" fill="#d7a173"/>
+  <path d="M66 286 C 54 296, 52 308, 64 318" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+
+  <text x="262" y="338" fill="#cbd8cf" font-size="11" font-weight="600" letter-spacing="0.4">十环计分 · 重力抛物线 · 风向决定落点</text>
+  <text x="600" y="338" text-anchor="end" fill="#cbd8cf" font-size="10" font-weight="600">靶心 10 分</text>
+</svg>
