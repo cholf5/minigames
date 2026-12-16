@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="词语寻宝">
+  <defs>
+    <linearGradient id="wsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070d1b"/>
+      <stop offset="0.5" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#0a1124"/>
+    </linearGradient>
+    <radialGradient id="wsGlow" cx="0.16" cy="0.06" r="0.72">
+      <stop offset="0" stop-color="#f5c451" stop-opacity="0.26"/>
+      <stop offset="0.6" stop-color="#f5c451" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wsGlow2" cx="0.94" cy="1" r="0.66">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.2"/>
+      <stop offset="0.62" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wsTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbe7a1"/>
+      <stop offset="0.5" stop-color="#f5c451"/>
+      <stop offset="1" stop-color="#e59b3c"/>
+    </linearGradient>
+    <linearGradient id="wsGoldCell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8d878"/>
+      <stop offset="0.55" stop-color="#e9b344"/>
+      <stop offset="1" stop-color="#c98d26"/>
+    </linearGradient>
+    <linearGradient id="wsPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf3df"/>
+      <stop offset="0.55" stop-color="#f4e8cc"/>
+      <stop offset="1" stop-color="#ecdcb9"/>
+    </linearGradient>
+    <filter id="wsShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02060f" flood-opacity="0.6"/>
+    </filter>
+    <filter id="wsSoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="wsTitleGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#f5c451" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="wsDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" rx="26" fill="url(#wsBg)"/>
+  <rect width="640" height="360" rx="26" fill="url(#wsGlow)"/>
+  <rect width="640" height="360" rx="26" fill="url(#wsGlow2)"/>
+  <rect width="640" height="360" rx="26" fill="url(#wsDots)"/>
+
+  <!-- 藏宝图面板 -->
+  <g transform="rotate(-5 190 202)" filter="url(#wsShadow)">
+    <rect x="60" y="78" width="260" height="252" rx="20" fill="url(#wsPaper)"/>
+    <rect x="60" y="78" width="260" height="252" rx="20" fill="none" stroke="#c9b184" stroke-opacity="0.7"/>
+    <rect x="72" y="90" width="236" height="228" rx="13" fill="none" stroke="#cdb98f" stroke-opacity="0.55"/>
+
+    <!-- 高亮的 TREASURE 斜线格 -->
+    <g>
+      <rect x="274" y="92" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="246" y="120" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="218" y="148" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="190" y="176" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="162" y="204" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="134" y="232" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="106" y="260" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+      <rect x="78" y="288" width="26" height="26" rx="6" fill="url(#wsGoldCell)"/>
+    </g>
+
+    <!-- 网格线 -->
+    <g stroke="#bfa87c" stroke-opacity="0.32" stroke-width="0.8">
+      <line x1="106" y1="92" x2="106" y2="316"/>
+      <line x1="134" y1="92" x2="134" y2="316"/>
+      <line x1="162" y1="92" x2="162" y2="316"/>
+      <line x1="190" y1="92" x2="190" y2="316"/>
+      <line x1="218" y1="92" x2="218" y2="316"/>
+      <line x1="246" y1="92" x2="246" y2="316"/>
+      <line x1="274" y1="92" x2="274" y2="316"/>
+      <line x1="78" y1="120" x2="306" y2="120"/>
+      <line x1="78" y1="148" x2="306" y2="148"/>
+      <line x1="78" y1="176" x2="306" y2="176"/>
+      <line x1="78" y1="204" x2="306" y2="204"/>
+      <line x1="78" y1="232" x2="306" y2="232"/>
+      <line x1="78" y1="260" x2="306" y2="260"/>
+      <line x1="78" y1="288" x2="306" y2="288"/>
+    </g>
+
+    <!-- 字母 -->
+    <g fill="#3c3221" font-family="Georgia, 'Songti SC', serif" font-size="15" font-weight="700" text-anchor="middle">
+      <text x="91" y="110">C</text><text x="119" y="110">A</text><text x="147" y="110">T</text><text x="175" y="110">S</text>
+      <text x="203" y="110">M</text><text x="231" y="110">O</text><text x="259" y="110">O</text><text x="287" y="110" fill="#2b2107">T</text>
+
+      <text x="91" y="138">R</text><text x="119" y="138">O</text><text x="147" y="138">B</text><text x="175" y="138">O</text>
+      <text x="203" y="138">T</text><text x="231" y="138">R</text><text x="259" y="138" fill="#2b2107">R</text><text x="287" y="138">V</text>
+
+      <text x="91" y="166">L</text><text x="119" y="166">E</text><text x="147" y="166">M</text><text x="175" y="166">O</text>
+      <text x="203" y="166">N</text><text x="231" y="166" fill="#2b2107">E</text><text x="259" y="166">P</text><text x="287" y="166">L</text>
+
+      <text x="91" y="194">E</text><text x="119" y="194">A</text><text x="147" y="194">G</text><text x="175" y="194">L</text>
+      <text x="203" y="194" fill="#2b2107">A</text><text x="231" y="194">J</text><text x="259" y="194">D</text><text x="287" y="194">E</text>
+
+      <text x="91" y="222">S</text><text x="119" y="222">U</text><text x="147" y="222">N</text><text x="175" y="222" fill="#2b2107">S</text>
+      <text x="203" y="222">C</text><text x="231" y="222">O</text><text x="259" y="222">D</text><text x="287" y="222">E</text>
+
+      <text x="91" y="250">T</text><text x="119" y="250">I</text><text x="147" y="250" fill="#2b2107">U</text><text x="175" y="250">G</text>
+      <text x="203" y="250">E</text><text x="231" y="250">R</text><text x="259" y="250">U</text><text x="287" y="250">B</text>
+
+      <text x="91" y="278">W</text><text x="119" y="278" fill="#2b2107">R</text><text x="147" y="278">A</text><text x="175" y="278">L</text>
+      <text x="203" y="278">E</text><text x="231" y="278">M</text><text x="259" y="278">A</text><text x="287" y="278">P</text>
+
+      <text x="91" y="306" fill="#2b2107">E</text><text x="119" y="306">F</text><text x="147" y="306">O</text><text x="175" y="306">X</text>
+      <text x="203" y="306">G</text><text x="231" y="306">R</text><text x="259" y="306">A</text><text x="287" y="306">P</text>
+    </g>
+
+    <!-- 放大镜 -->
+    <g>
+      <circle cx="294" cy="302" r="26" fill="#f5c451" fill-opacity="0.12"/>
+      <circle cx="294" cy="302" r="18" fill="none" stroke="#c99a33" stroke-width="4"/>
+      <line x1="307" y1="315" x2="320" y2="328" stroke="#c99a33" stroke-width="6" stroke-linecap="round"/>
+      <path d="M287 298a8 8 0 0 1 8-6" fill="none" stroke="#fbe7a1" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- 右侧标题 -->
+  <g filter="url(#wsTitleGlow)">
+    <text x="352" y="140" fill="url(#wsTitle)" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="42" font-weight="700" letter-spacing="3">词语寻宝</text>
+  </g>
+  <text x="355" y="168" fill="#93a7c8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" letter-spacing="6">WORD TREASURE</text>
+  <rect x="355" y="184" width="150" height="2" rx="1" fill="#f5c451" fill-opacity="0.55"/>
+
+  <text x="355" y="216" fill="#dbe5f7" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13">在字母海里拖出一条线</text>
+  <text x="355" y="238" fill="#dbe5f7" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13">把藏起来的单词一一找出来</text>
+
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <rect x="355" y="258" width="58" height="24" rx="12" fill="#f5c451" fill-opacity="0.12" stroke="#f5c451" stroke-opacity="0.4"/>
+    <text x="384" y="274" fill="#f5c451" font-size="11" text-anchor="middle">8 × 8</text>
+    <rect x="421" y="258" width="66" height="24" rx="12" fill="#5eead4" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.35"/>
+    <text x="454" y="274" fill="#9ff5e7" font-size="11" text-anchor="middle">10 × 10</text>
+    <rect x="495" y="258" width="66" height="24" rx="12" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="528" y="274" fill="#cfc2ff" font-size="11" text-anchor="middle">12 × 12</text>
+  </g>
+
+  <text x="356" y="312" fill="#7f90b0" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="11" letter-spacing="1.5">动物 · 水果 · 颜色 · 科技 · 自然</text>
+
+  <!-- 罗盘 -->
+  <g transform="translate(556 72)">
+    <circle r="34" fill="#0e1830" fill-opacity="0.72" stroke="#f5c451" stroke-opacity="0.38"/>
+    <circle r="26" fill="none" stroke="#f5c451" stroke-opacity="0.2"/>
+    <path d="M0-24 6-4 24 0 6 4 0 24-6 4-24 0-6-4Z" fill="url(#wsTitle)" fill-opacity="0.85"/>
+    <circle r="3.2" fill="#0b1224"/>
+    <g stroke="#f5c451" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round">
+      <line x1="0" y1="-34" x2="0" y2="-29"/>
+      <line x1="0" y1="29" x2="0" y2="34"/>
+      <line x1="-34" y1="0" x2="-29" y2="0"/>
+      <line x1="29" y1="0" x2="34" y2="0"/>
+    </g>
+  </g>
+
+  <!-- 星光 -->
+  <g fill="#fbe7a1">
+    <path d="M338 84l2.2 6.6L347 93l-6.8 2.2L338 102l-2.2-6.8L329 93l6.8-2.4Z" opacity="0.9"/>
+    <path d="M598 190l1.6 4.6 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6Z" opacity="0.7"/>
+    <circle cx="604" cy="304" r="2.2" opacity="0.6"/>
+    <circle cx="342" cy="332" r="1.8" opacity="0.5"/>
+  </g>
+
+  <rect x="0.5" y="0.5" width="639" height="359" rx="26" fill="none" stroke="#f5c451" stroke-opacity="0.16"/>
+</svg>
