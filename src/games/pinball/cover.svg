@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="霓虹弹珠台">
+  <defs>
+    <linearGradient id="pb-bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#080513" />
+      <stop offset="0.55" stop-color="#120a26" />
+      <stop offset="1" stop-color="#05030d" />
+    </linearGradient>
+    <linearGradient id="pb-cabinet" x1="120" y1="18" x2="288" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1c58" />
+      <stop offset="0.45" stop-color="#170f33" />
+      <stop offset="1" stop-color="#0b0719" />
+    </linearGradient>
+    <linearGradient id="pb-table" x1="0" y1="40" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d0a1e" />
+      <stop offset="0.6" stop-color="#0a0718" />
+      <stop offset="1" stop-color="#150b26" />
+    </linearGradient>
+    <linearGradient id="pb-lane" x1="292" y1="0" x2="312" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.05" />
+      <stop offset="0.5" stop-color="#fbbf24" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0.05" />
+    </linearGradient>
+    <radialGradient id="pb-ball" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.45" stop-color="#fef3c7" />
+      <stop offset="0.8" stop-color="#fbbf24" />
+      <stop offset="1" stop-color="#b45309" />
+    </radialGradient>
+    <radialGradient id="pb-violet" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ede9fe" />
+      <stop offset="0.5" stop-color="#a78bfa" />
+      <stop offset="1" stop-color="#3b1d78" />
+    </radialGradient>
+    <radialGradient id="pb-cyan" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#cffafe" />
+      <stop offset="0.5" stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#0e4e5c" />
+    </radialGradient>
+    <radialGradient id="pb-pink" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fce7f3" />
+      <stop offset="0.5" stop-color="#f472b6" />
+      <stop offset="1" stop-color="#831843" />
+    </radialGradient>
+    <filter id="pb-glow-cyan" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="pb-glow-gold" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#pb-bg)" />
+  <circle cx="76" cy="48" r="74" fill="#22d3ee" opacity="0.07" />
+  <circle cx="338" cy="268" r="88" fill="#f472b6" opacity="0.08" />
+
+  <!-- cabinet -->
+  <rect x="112" y="14" width="176" height="278" rx="20" fill="url(#pb-cabinet)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.6" />
+  <rect x="118" y="20" width="164" height="266" rx="16" fill="none" stroke="#f472b6" stroke-opacity="0.22" />
+
+  <!-- playfield -->
+  <rect x="128" y="30" width="136" height="246" rx="14" fill="url(#pb-table)" />
+  <path d="M128 58 Q128 34 152 30 H240 Q264 30 264 58 V272 H128 Z" fill="none" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1" />
+  <path d="M142 92 Q200 60 258 92" fill="none" stroke="#a78bfa" stroke-opacity="0.2" stroke-width="1" />
+  <path d="M142 118 Q200 86 258 118" fill="none" stroke="#a78bfa" stroke-opacity="0.12" stroke-width="1" />
+
+  <!-- launch lane -->
+  <rect x="248" y="96" width="16" height="176" fill="url(#pb-lane)" />
+  <line x1="248" y1="96" x2="248" y2="272" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="1.4" />
+  <line x1="264" y1="30" x2="264" y2="272" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1" />
+
+  <!-- bumpers -->
+  <g filter="url(#pb-glow-cyan)">
+    <circle cx="172" cy="112" r="13" fill="url(#pb-violet)" stroke="#ede9fe" stroke-opacity="0.7" />
+    <circle cx="172" cy="112" r="5" fill="#1e1038" opacity="0.55" />
+    <circle cx="205" cy="92" r="13" fill="url(#pb-cyan)" stroke="#cffafe" stroke-opacity="0.7" />
+    <circle cx="205" cy="92" r="5" fill="#0b2b33" opacity="0.55" />
+    <circle cx="232" cy="114" r="13" fill="url(#pb-pink)" stroke="#fce7f3" stroke-opacity="0.7" />
+    <circle cx="232" cy="114" r="5" fill="#3b0d22" opacity="0.55" />
+  </g>
+
+  <!-- target lamps -->
+  <rect x="144" y="146" width="9" height="9" rx="2" transform="rotate(45 148.5 150.5)" fill="#fbbf24" filter="url(#pb-glow-gold)" />
+  <rect x="196" y="154" width="9" height="9" rx="2" transform="rotate(45 200.5 158.5)" fill="#fbbf24" opacity="0.8" />
+  <rect x="240" y="146" width="9" height="9" rx="2" transform="rotate(45 244.5 150.5)" fill="#475569" stroke="#94a3b8" stroke-opacity="0.7" />
+
+  <!-- kick pads -->
+  <rect x="136" y="212" width="9" height="26" rx="4" transform="rotate(-22 140.5 225)" fill="#be123c" stroke="#fda4af" stroke-opacity="0.8" />
+  <rect x="242" y="212" width="9" height="26" rx="4" transform="rotate(22 246.5 225)" fill="#be123c" stroke="#fda4af" stroke-opacity="0.8" />
+
+  <!-- flippers -->
+  <g stroke-linecap="round">
+    <line x1="166" y1="254" x2="196" y2="266" stroke="#0e7490" stroke-width="11" />
+    <line x1="166" y1="254" x2="196" y2="266" stroke="#22d3ee" stroke-width="7" />
+    <line x1="234" y1="266" x2="204" y2="254" stroke="#9d174d" stroke-width="11" />
+    <line x1="234" y1="266" x2="204" y2="254" stroke="#f472b6" stroke-width="7" />
+    <circle cx="166" cy="254" r="4.6" fill="#cbd5e1" />
+    <circle cx="234" cy="266" r="4.6" fill="#cbd5e1" />
+  </g>
+
+  <!-- ball and trail -->
+  <path d="M200 218 C212 206 226 200 234 190" fill="none" stroke="#fde68a" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" />
+  <circle cx="198" cy="222" r="7.5" fill="url(#pb-ball)" stroke="#fffbeb" stroke-opacity="0.85" />
+  <circle cx="196" cy="220" r="1.8" fill="#ffffff" />
+
+  <!-- plunger -->
+  <line x1="256" y1="262" x2="256" y2="272" stroke="#fbbf24" stroke-width="2.4" />
+  <path d="M250 272 l6 -4 6 4 -6 4 z" fill="#fde68a" opacity="0.85" />
+
+  <!-- marquee bulbs -->
+  <g fill="#22d3ee">
+    <circle cx="126" cy="44" r="1.6" />
+    <circle cx="126" cy="84" r="1.6" opacity="0.7" />
+    <circle cx="126" cy="124" r="1.6" />
+    <circle cx="126" cy="164" r="1.6" opacity="0.7" />
+    <circle cx="126" cy="204" r="1.6" />
+    <circle cx="126" cy="244" r="1.6" opacity="0.7" />
+  </g>
+  <g fill="#f472b6">
+    <circle cx="274" cy="44" r="1.6" />
+    <circle cx="274" cy="84" r="1.6" opacity="0.7" />
+    <circle cx="274" cy="124" r="1.6" />
+    <circle cx="274" cy="164" r="1.6" opacity="0.7" />
+    <circle cx="274" cy="204" r="1.6" />
+    <circle cx="274" cy="244" r="1.6" opacity="0.7" />
+  </g>
+
+  <!-- score badge -->
+  <g>
+    <rect x="292" y="22" width="82" height="46" rx="10" fill="#0b0719" stroke="#a78bfa" stroke-opacity="0.4" />
+    <text x="333" y="42" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#94a3b8" letter-spacing="1">SCORE</text>
+    <text x="333" y="60" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="17" font-weight="900" fill="#fde68a">12,340</text>
+  </g>
+  <g>
+    <circle cx="309" cy="98" r="5" fill="url(#pb-ball)" />
+    <circle cx="325" cy="98" r="5" fill="url(#pb-ball)" />
+    <circle cx="341" cy="98" r="5" fill="none" stroke="#64748b" stroke-opacity="0.7" />
+    <text x="357" y="101" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="700" fill="#94a3b8">BALL</text>
+  </g>
+
+  <text x="333" y="238" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="12" font-weight="900" fill="#cffafe" letter-spacing="2">PINBALL</text>
+  <text x="333" y="254" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="600" fill="#a78bfa">NEON ARCADE</text>
+</svg>

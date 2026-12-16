@@ -1,0 +1,309 @@
+/* 弹珠台 — neon pinball cabinet, Canvas surface + floating toolbar and touch pads. */
+.pb-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background-color: #05030e;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 18% 4%, rgba(34, 211, 238, 0.1), transparent 64%),
+    radial-gradient(ellipse 66% 56% at 90% 96%, rgba(244, 114, 182, 0.1), transparent 64%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.pb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pb-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.pb-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cffafe;
+  white-space: nowrap;
+  text-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+}
+
+.pb-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.pb-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: rgba(148, 163, 184, 0.9);
+  white-space: nowrap;
+}
+
+.pb-btn {
+  appearance: none;
+  margin: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(14, 10, 26, 0.74);
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.pb-btn:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: #ecfeff;
+}
+
+.pb-btn:active {
+  transform: scale(0.96);
+}
+
+.pb-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.pb-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+
+.pb-touch {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: none;
+  align-items: stretch;
+  gap: 10px;
+  box-sizing: border-box;
+  height: calc(84px + env(safe-area-inset-bottom));
+  padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.pb-touch-btn {
+  appearance: none;
+  margin: 0;
+  flex: 1 1 0;
+  min-height: 58px;
+  border-radius: 16px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background:
+    linear-gradient(180deg, rgba(34, 211, 238, 0.15), rgba(8, 6, 20, 0.82)), rgba(8, 6, 20, 0.72);
+  color: #cffafe;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 18px rgba(34, 211, 238, 0.12);
+  transition:
+    background-color 0.1s ease,
+    border-color 0.1s ease,
+    transform 0.08s ease;
+}
+
+.pb-touch-btn::after {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(148, 163, 184, 0.85);
+  content: attr(aria-label);
+}
+
+.pb-touch-btn:active,
+.pb-touch-btn.pb-touch-active {
+  border-color: rgba(253, 230, 138, 0.75);
+  color: #fffdf5;
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 0 0 1px rgba(253, 230, 138, 0.25),
+    0 0 22px rgba(251, 191, 36, 0.25);
+}
+
+.pb-touch-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.pb-touch-btn:disabled {
+  opacity: 0.42;
+  transform: none;
+}
+
+.pb-touch-right {
+  border-color: rgba(244, 114, 182, 0.35);
+  color: #fce7f3;
+  background:
+    linear-gradient(180deg, rgba(244, 114, 182, 0.15), rgba(8, 6, 20, 0.82)), rgba(8, 6, 20, 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 18px rgba(244, 114, 182, 0.12);
+}
+
+.pb-touch-launch {
+  flex: 0 0 78px;
+  border-color: rgba(251, 191, 36, 0.45);
+  background:
+    linear-gradient(180deg, rgba(251, 191, 36, 0.28), rgba(128, 53, 12, 0.42)), rgba(20, 12, 8, 0.8);
+  color: #fff7ed;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+}
+
+.pb-touch-launch::after {
+  content: none;
+}
+
+.pb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (pointer: coarse) {
+  .pb-root {
+    cursor: default;
+  }
+
+  .pb-canvas {
+    cursor: default;
+  }
+
+  .pb-toolbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .pb-btn {
+    min-height: 34px;
+    padding: 0 12px;
+  }
+
+  .pb-touch {
+    display: flex;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .pb-touch {
+    height: calc(62px + env(safe-area-inset-bottom));
+    padding: 0 8px calc(6px + env(safe-area-inset-bottom));
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .pb-touch-btn {
+    min-height: 50px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .pb-touch-left,
+  .pb-touch-right {
+    flex: 0 0 132px;
+  }
+
+  .pb-touch-launch {
+    position: absolute;
+    right: calc(150px + env(safe-area-inset-right));
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: 72px;
+    height: 50px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pb-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .pb-toolbar {
+    height: 38px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .pb-brand {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .pb-btn {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-btn,
+  .pb-touch-btn {
+    transition: none;
+  }
+}
