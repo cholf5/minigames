@@ -1,0 +1,126 @@
+/* 迷雾迷宫（maze-escape）—— 深林雾谷配色与移动端方向键，全部为本地样式。 */
+
+.me-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #05100f;
+  color: #d6f5ea;
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.me-canvas {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.me-dpad {
+  display: none;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 44px);
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0 10px;
+  touch-action: none;
+}
+
+.me-dpad-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: linear-gradient(180deg, rgba(21, 56, 48, 0.92), rgba(8, 26, 22, 0.92));
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #d1fae5;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.me-dpad-btn[data-dir='up'] {
+  grid-area: 1 / 2;
+}
+
+.me-dpad-btn[data-dir='left'] {
+  grid-area: 2 / 1;
+}
+
+.me-dpad-btn[data-dir='down'] {
+  grid-area: 2 / 2;
+}
+
+.me-dpad-btn[data-dir='right'] {
+  grid-area: 2 / 3;
+}
+
+.me-dpad-btn:active {
+  transform: translateY(1px);
+  border-color: rgba(251, 191, 36, 0.55);
+  background: linear-gradient(180deg, rgba(74, 58, 20, 0.95), rgba(38, 30, 10, 0.95));
+  color: #fde68a;
+}
+
+.me-dpad-btn:focus-visible {
+  outline: 2px solid rgba(253, 230, 138, 0.8);
+  outline-offset: 2px;
+}
+
+.me-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .me-dpad {
+    display: grid;
+  }
+
+  .me-canvas {
+    cursor: default;
+  }
+}
+
+@media (max-height: 430px) {
+  .me-dpad {
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(2, 36px);
+    padding: 4px 0 6px;
+  }
+
+  .me-dpad-btn {
+    width: 40px;
+    height: 36px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+}
