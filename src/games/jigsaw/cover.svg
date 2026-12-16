@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="拼图大师">
+  <defs>
+    <linearGradient id="jgCoverBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070a1c"/>
+      <stop offset="0.5" stop-color="#0c1030"/>
+      <stop offset="1" stop-color="#070617"/>
+    </linearGradient>
+    <linearGradient id="jgCoverTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.48" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="jgSky1" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#0a1030"/>
+      <stop offset="1" stop-color="#2c2560"/>
+    </linearGradient>
+    <linearGradient id="jgSky2" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#131a4c"/>
+      <stop offset="1" stop-color="#3d2a60"/>
+    </linearGradient>
+    <linearGradient id="jgLake1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3f70"/>
+      <stop offset="1" stop-color="#0a1129"/>
+    </linearGradient>
+    <linearGradient id="jgAurora" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.7"/>
+      <stop offset="0.7" stop-color="#a78bfa" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="jgMoon" cx="0.38" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset="0.65" stop-color="#fdeeb4"/>
+      <stop offset="1" stop-color="#f0c765"/>
+    </radialGradient>
+    <pattern id="jgDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="jgLift" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="jgGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="jgClip1"><rect x="366" y="50" width="114" height="114" rx="10"/></clipPath>
+    <clipPath id="jgClip2"><rect x="492" y="50" width="114" height="114" rx="10"/></clipPath>
+    <clipPath id="jgClip3"><rect x="366" y="176" width="114" height="114" rx="10"/></clipPath>
+    <clipPath id="jgClip4"><rect x="492" y="176" width="114" height="114" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#jgCoverBg)"/>
+  <rect width="640" height="360" fill="url(#jgDots)"/>
+  <circle cx="500" cy="170" r="180" fill="#7c3aed" opacity="0.16"/>
+  <circle cx="96" cy="330" r="150" fill="#14b8a6" opacity="0.1"/>
+  <circle cx="80" cy="30" r="90" fill="#38bdf8" opacity="0.07"/>
+
+  <!-- 拼图托盘 -->
+  <rect x="348" y="32" width="276" height="276" rx="30" fill="#05081a" stroke="#a78bfa" stroke-opacity="0.26" stroke-width="1.5"/>
+  <rect x="352" y="36" width="268" height="268" rx="26" fill="none" stroke="#000000" stroke-opacity="0.42"/>
+
+  <!-- 被拿起的一块留下的凹槽 -->
+  <rect x="492" y="50" width="114" height="114" rx="10" fill="#040615" stroke="#a78bfa" stroke-opacity="0.16" stroke-dasharray="5 5"/>
+
+  <!-- 左上：夜空 -->
+  <g clip-path="url(#jgClip1)">
+    <rect x="366" y="50" width="114" height="114" fill="url(#jgSky1)"/>
+    <circle cx="430" cy="86" r="26" fill="#fde68a" opacity="0.12"/>
+    <circle cx="430" cy="86" r="15" fill="url(#jgMoon)"/>
+    <circle cx="424" cy="81" r="2.6" fill="#e6c66a" opacity="0.35"/>
+    <circle cx="434" cy="90" r="1.9" fill="#e6c66a" opacity="0.28"/>
+    <g fill="#eef2ff">
+      <circle cx="382" cy="66" r="1.3" opacity="0.9"/>
+      <circle cx="398" cy="92" r="1" opacity="0.7"/>
+      <circle cx="376" cy="104" r="1.1" opacity="0.6"/>
+      <circle cx="412" cy="64" r="0.9" opacity="0.75"/>
+      <circle cx="456" cy="72" r="1.1" opacity="0.8"/>
+      <circle cx="468" cy="106" r="0.9" opacity="0.6"/>
+      <circle cx="446" cy="118" r="1" opacity="0.55"/>
+    </g>
+    <path d="M366 142 L392 116 L412 136 L432 112 L456 138 L480 128 L480 164 L366 164 Z" fill="#1d2150"/>
+  </g>
+
+  <!-- 左下：湖面与倒影 -->
+  <g clip-path="url(#jgClip3)">
+    <rect x="366" y="176" width="114" height="114" fill="url(#jgLake1)"/>
+    <path d="M366 206 L390 190 L410 202 L432 186 L454 204 L480 194 L480 224 L366 224 Z" fill="#10142f"/>
+    <rect x="412" y="230" width="5" height="4" rx="2" fill="#fde68a" opacity="0.55"/>
+    <rect x="416" y="239" width="7" height="3.4" rx="1.7" fill="#fde68a" opacity="0.42"/>
+    <rect x="410" y="248" width="9" height="3" rx="1.5" fill="#fde68a" opacity="0.3"/>
+    <rect x="415" y="258" width="6" height="2.6" rx="1.3" fill="#fde68a" opacity="0.22"/>
+    <g stroke="#7dd3fc" stroke-width="1.1" stroke-linecap="round" opacity="0.25">
+      <line x1="376" y1="232" x2="398" y2="232"/>
+      <line x1="430" y1="238" x2="456" y2="238"/>
+      <line x1="372" y1="250" x2="392" y2="250"/>
+      <line x1="432" y1="262" x2="470" y2="262"/>
+      <line x1="382" y1="276" x2="404" y2="276"/>
+    </g>
+  </g>
+
+  <!-- 右下：松林与小船 -->
+  <g clip-path="url(#jgClip4)">
+    <rect x="492" y="176" width="114" height="114" fill="url(#jgLake1)"/>
+    <path d="M492 216 L516 200 L540 212 L562 198 L586 214 L606 204 L606 226 L492 226 Z" fill="#10142f"/>
+    <g fill="#070a1e">
+      <path d="M512 226 L521 196 L530 226 Z"/>
+      <path d="M520 232 L530 188 L540 232 Z"/>
+      <path d="M566 228 L574 200 L582 228 Z"/>
+      <rect x="528" y="228" width="3" height="9"/>
+      <rect x="572" y="226" width="2.6" height="8"/>
+    </g>
+    <line x1="556" y1="252" x2="556" y2="236" stroke="#0a0d24" stroke-width="1.6"/>
+    <path d="M557 238 L566 250 L557 250 Z" fill="#12173a"/>
+    <path d="M555 241 L548 250 L555 250 Z" fill="#0d1130"/>
+    <path d="M546 252 h20 l-3.4 6 h-13.2 Z" fill="#0a0d24"/>
+    <g stroke="#7dd3fc" stroke-width="1.1" stroke-linecap="round" opacity="0.22">
+      <line x1="500" y1="242" x2="524" y2="242"/>
+      <line x1="560" y1="268" x2="590" y2="268"/>
+      <line x1="512" y1="280" x2="544" y2="280"/>
+    </g>
+  </g>
+
+  <!-- 拼缝 -->
+  <g stroke="#05081a" stroke-width="6" stroke-linecap="round">
+    <line x1="486" y1="42" x2="486" y2="312"/>
+    <line x1="356" y1="170" x2="616" y2="170"/>
+  </g>
+
+  <!-- 右上：被拿起的一块（极光与雪峰） -->
+  <g transform="translate(14 -14) rotate(5 549 107)" filter="url(#jgLift)">
+    <g clip-path="url(#jgClip2)">
+      <rect x="492" y="50" width="114" height="114" fill="url(#jgSky2)"/>
+      <path d="M488 96 C 508 78, 528 92, 548 74 C 566 58, 590 64, 610 78 L610 92 C 588 78, 568 74, 548 88 C 528 102, 508 92, 488 110 Z" fill="url(#jgAurora)" opacity="0.85"/>
+      <g fill="#eef2ff">
+        <circle cx="506" cy="62" r="1.1" opacity="0.8"/>
+        <circle cx="530" cy="54" r="0.9" opacity="0.7"/>
+        <circle cx="584" cy="60" r="1.2" opacity="0.85"/>
+        <circle cx="596" cy="96" r="0.9" opacity="0.6"/>
+      </g>
+      <path d="M492 164 L512 122 L528 142 L550 104 L570 134 L590 114 L606 138 L606 164 Z" fill="#20244f"/>
+      <path d="M544 112 L550 104 L557 113 L552.4 111.6 L550 114 L547.8 111.4 Z" fill="#c7d2fe" opacity="0.7"/>
+    </g>
+    <rect x="492" y="50" width="114" height="114" rx="10" fill="none" stroke="#fbbf24" stroke-opacity="0.8" stroke-width="2"/>
+  </g>
+
+  <!-- 左侧标题 -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="40" y="50" width="182" height="34" rx="17" fill="#0c1030" fill-opacity="0.9" stroke="#a78bfa" stroke-opacity="0.42"/>
+    <text x="58" y="73" fill="#ddd6fe" font-size="12" font-weight="700" letter-spacing="2.4">PUZZLE · CASUAL</text>
+
+    <text x="37" y="168" fill="url(#jgCoverTitle)" font-size="56" font-weight="900" letter-spacing="-1">拼图大师</text>
+    <text x="41" y="201" fill="#a9b3dc" font-size="14" font-weight="600" letter-spacing="2">JIGSAW · 星夜山湖</text>
+    <text x="41" y="228" fill="#8792bf" font-size="13" font-weight="500">选中、交换、归位，把夜色拼回完整</text>
+
+    <g transform="translate(41 248)">
+      <g>
+        <rect width="60" height="32" rx="10" fill="#0c1030" stroke="#5eead4" stroke-opacity="0.34"/>
+        <text x="30" y="21" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">3×3</text>
+      </g>
+      <g transform="translate(68 0)">
+        <rect width="60" height="32" rx="10" fill="#0c1030" stroke="#c4b5fd" stroke-opacity="0.34"/>
+        <text x="30" y="21" text-anchor="middle" fill="#ddd6fe" font-size="12" font-weight="700">4×4</text>
+      </g>
+      <g transform="translate(136 0)">
+        <rect width="60" height="32" rx="10" fill="#0c1030" stroke="#fbbf24" stroke-opacity="0.34"/>
+        <text x="30" y="21" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">5×5</text>
+      </g>
+    </g>
+
+    <g transform="translate(41 305)">
+      <circle cx="4" cy="-4" r="3" fill="#5eead4"/>
+      <text x="16" y="0" fill="#7f8ab7" font-size="11.5" font-weight="600" letter-spacing="1.2">TAP · SWAP · SOLVE</text>
+    </g>
+  </g>
+</svg>
