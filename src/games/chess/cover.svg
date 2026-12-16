@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="国际象棋">
+  <defs>
+    <linearGradient id="chs-cover-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06070f"/>
+      <stop offset="0.55" stop-color="#0c1020"/>
+      <stop offset="1" stop-color="#151a2e"/>
+    </linearGradient>
+    <linearGradient id="chs-cover-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4363"/>
+      <stop offset="0.5" stop-color="#26223c"/>
+      <stop offset="1" stop-color="#12101f"/>
+    </linearGradient>
+    <linearGradient id="chs-cover-ivory" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fffdf4"/>
+      <stop offset="0.55" stop-color="#f0e4c6"/>
+      <stop offset="1" stop-color="#c7b087"/>
+    </linearGradient>
+    <linearGradient id="chs-cover-onyx" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#5a617a"/>
+      <stop offset="0.5" stop-color="#282e40"/>
+      <stop offset="1" stop-color="#0b0e17"/>
+    </linearGradient>
+    <linearGradient id="chs-cover-brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8dfa2"/>
+      <stop offset="1" stop-color="#c1913c"/>
+    </linearGradient>
+    <radialGradient id="chs-cover-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e9c46a" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#e9c46a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="chs-cover-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+    <filter id="chs-cover-shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="2.4" stdDeviation="1.8" flood-color="#03040a" flood-opacity="0.6"/>
+    </filter>
+
+    <g id="chs-cover-pawn">
+      <circle cx="50" cy="30" r="12" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M39 42 H61 L65 66 H35 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="30" y="63" width="40" height="8" rx="4" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M25 71 H75 L80 87 H20 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <g id="chs-cover-pawn-dark">
+      <circle cx="50" cy="30" r="12" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4"/>
+      <path d="M39 42 H61 L65 66 H35 Z" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="30" y="63" width="40" height="8" rx="4" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4"/>
+      <path d="M25 71 H75 L80 87 H20 Z" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <g id="chs-cover-knight">
+      <path d="M34 80 L32 62 C32 50 38 40 47 32 L43 20 L55 26 L61 14 L65 28 C76 34 82 48 76 59 L68 67 L67 80 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="26" y="78" width="48" height="9" rx="4" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M46 33 C40 44 41 57 47 69" fill="none" stroke="#8a6a3f" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="61" cy="38" r="2.6" fill="#392912"/>
+    </g>
+    <g id="chs-cover-king">
+      <rect x="47.2" y="7" width="5.6" height="17" rx="1.6" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <rect x="40.5" y="12.2" width="19" height="5.6" rx="1.6" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M30 46 L33 26 L42 37 L50 23 L58 37 L67 26 L70 46 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="30" y="44" width="40" height="7" rx="3.5" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M33 51 C33 61 40 67 50 67 C60 67 67 61 67 51 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="27" y="65" width="46" height="9" rx="4.5" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4"/>
+      <path d="M22 74 H78 L82 86 H18 Z" fill="url(#chs-cover-ivory)" stroke="#6d4a26" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+    <g id="chs-cover-queen-dark">
+      <circle cx="25" cy="22" r="4.6" fill="url(#chs-cover-brass)"/>
+      <circle cx="50" cy="14" r="4.6" fill="url(#chs-cover-brass)"/>
+      <circle cx="75" cy="22" r="4.6" fill="url(#chs-cover-brass)"/>
+      <path d="M25 24 L27 47 H73 L75 24 L62 39 L56 21 L50 35 L44 21 L38 39 Z" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="31" y="45" width="38" height="7" rx="3.5" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4"/>
+      <path d="M34 52 C34 62 40 67 50 67 C60 67 66 62 66 52 Z" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="28" y="65" width="44" height="9" rx="4" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4"/>
+      <path d="M23 74 H77 L81 85 H19 Z" fill="url(#chs-cover-onyx)" stroke="#c9a55d" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#chs-cover-bg)"/>
+  <rect width="640" height="360" fill="url(#chs-cover-dots)"/>
+  <circle cx="88" cy="40" r="180" fill="url(#chs-cover-glow)"/>
+  <circle cx="560" cy="330" r="190" fill="#5d8aff" opacity="0.10"/>
+  <circle cx="520" cy="60" r="100" fill="#e9c46a" opacity="0.08"/>
+
+  <!-- board -->
+  <g transform="translate(352 46) rotate(-3 130 130)">
+    <rect x="-10" y="-8" width="280" height="280" rx="28" fill="#000000" opacity="0.45"/>
+    <rect x="0" y="0" width="260" height="260" rx="20" fill="url(#chs-cover-frame)"/>
+    <rect x="0.9" y="0.9" width="258.2" height="258.2" rx="19.2" fill="none" stroke="#e9c46a" stroke-opacity="0.45" stroke-width="1.6"/>
+    <g transform="translate(10 10)">
+      <rect width="240" height="240" fill="#a9744f"/>
+      <g fill="#efdfbd">
+        <rect x="0" y="0" width="30" height="30"/><rect x="60" y="0" width="30" height="30"/><rect x="120" y="0" width="30" height="30"/><rect x="180" y="0" width="30" height="30"/>
+        <rect x="30" y="30" width="30" height="30"/><rect x="90" y="30" width="30" height="30"/><rect x="150" y="30" width="30" height="30"/><rect x="210" y="30" width="30" height="30"/>
+        <rect x="0" y="60" width="30" height="30"/><rect x="60" y="60" width="30" height="30"/><rect x="120" y="60" width="30" height="30"/><rect x="180" y="60" width="30" height="30"/>
+        <rect x="30" y="90" width="30" height="30"/><rect x="90" y="90" width="30" height="30"/><rect x="150" y="90" width="30" height="30"/><rect x="210" y="90" width="30" height="30"/>
+        <rect x="0" y="120" width="30" height="30"/><rect x="60" y="120" width="30" height="30"/><rect x="120" y="120" width="30" height="30"/><rect x="180" y="120" width="30" height="30"/>
+        <rect x="30" y="150" width="30" height="30"/><rect x="90" y="150" width="30" height="30"/><rect x="150" y="150" width="30" height="30"/><rect x="210" y="150" width="30" height="30"/>
+        <rect x="0" y="180" width="30" height="30"/><rect x="60" y="180" width="30" height="30"/><rect x="120" y="180" width="30" height="30"/><rect x="180" y="180" width="30" height="30"/>
+        <rect x="30" y="210" width="30" height="30"/><rect x="90" y="210" width="30" height="30"/><rect x="150" y="210" width="30" height="30"/><rect x="210" y="210" width="30" height="30"/>
+      </g>
+      <rect width="240" height="240" fill="none" stroke="#081018" stroke-opacity="0.55" stroke-width="1.6"/>
+    </g>
+
+    <g filter="url(#chs-cover-shadow)">
+      <use href="#chs-cover-pawn-dark" transform="translate(25 20) scale(0.3)"/>
+      <use href="#chs-cover-pawn-dark" transform="translate(85 20) scale(0.3)"/>
+      <use href="#chs-cover-queen-dark" transform="translate(145 12) scale(0.3)"/>
+      <use href="#chs-cover-pawn-dark" transform="translate(205 20) scale(0.3)"/>
+      <use href="#chs-cover-pawn" transform="translate(55 150) scale(0.3)"/>
+      <use href="#chs-cover-knight" transform="translate(115 145) scale(0.3)"/>
+      <use href="#chs-cover-pawn" transform="translate(175 150) scale(0.3)"/>
+      <use href="#chs-cover-king" transform="translate(85 205) scale(0.3)"/>
+    </g>
+
+    <!-- selected king and legal target -->
+    <g>
+      <rect x="92" y="80" width="30" height="30" fill="#e9c46a" fill-opacity="0.24"/>
+      <rect x="92" y="80" width="30" height="30" fill="none" stroke="#e9c46a" stroke-width="2"/>
+      <circle cx="137" cy="95" r="6" fill="#e9c46a" fill-opacity="0.9"/>
+      <circle cx="137" cy="95" r="11" fill="none" stroke="#f7dfa4" stroke-width="1.6" stroke-opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="36" y="38" width="168" height="36" rx="18" fill="#0a0d18" fill-opacity="0.8" stroke="#e9c46a" stroke-opacity="0.5"/>
+    <text x="52" y="62" fill="#f2d391" font-size="12" font-weight="700" letter-spacing="2">STRATEGY · CLASSIC</text>
+
+    <text x="34" y="160" fill="#f6efdf" font-size="62" font-weight="900" letter-spacing="-2">国际象棋</text>
+    <text x="38" y="190" fill="#9aa4c2" font-size="13" font-weight="600" letter-spacing="2.4">CHESS · 8 × 8</text>
+
+    <g transform="translate(38 214)">
+      <rect x="0" y="0" width="82" height="34" rx="11" fill="#111527" stroke="#e9c46a" stroke-opacity="0.4"/>
+      <text x="18" y="22" fill="#f2d391" font-size="12" font-weight="700">8 × 8</text>
+      <rect x="94" y="0" width="94" height="34" rx="11" fill="#111527" stroke="#8fb4ff" stroke-opacity="0.42"/>
+      <text x="112" y="22" fill="#b9cdfb" font-size="12" font-weight="700">三档 AI</text>
+      <rect x="200" y="0" width="102" height="34" rx="11" fill="#111527" stroke="#7ee0b8" stroke-opacity="0.4"/>
+      <text x="216" y="22" fill="#a9edd2" font-size="12" font-weight="700">王车易位</text>
+    </g>
+
+    <g transform="translate(38 272)">
+      <use href="#chs-cover-pawn" transform="translate(10 10) scale(0.2)"/>
+      <use href="#chs-cover-pawn-dark" transform="translate(40 10) scale(0.2)"/>
+      <text x="70" y="15" fill="#9aa4c2" font-size="12" font-weight="500">吃过路兵 · 兵升变 · 三档电脑对手 · 本地双人</text>
+    </g>
+  </g>
+</svg>
