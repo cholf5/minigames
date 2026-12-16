@@ -10,6 +10,7 @@
 - **个人化与设置**：游戏卡片与游戏页可一键收藏；设置中心提供主题三态（跟随系统 / 浅色 / 深色）、游戏音效开关与音量调节（0–100%，可试听示例音）、清除本地数据与关于信息。
 - **全局音效**：纯 Web Audio API 实时合成的 16 个原创命名音效（点击、移动、得分、撞击、翻转、配对、消除、胜利、失败等），无任何外部音频文件或 CDN；首次用户手势后才创建/恢复 AudioContext，设置变更实时生效，内置同音效节流与并发声部上限，不支持的环境安全静默降级。全部 19 款游戏均已接入事件音效（核心与设置 UI 已完成）。
 - **成就系统**：25 个原创新成就（6 个平台成就 + 19 个游戏里程碑），成就页展示总进度、分组筛选与各成就进度/解锁时间；解锁时全局 Toast 提示；全部 19 款游戏均已通过统一事件接口上报（含第三批推箱子、打地鼠、四子棋、霓虹躲避与第四批纸牌接龙、数织、晶核守卫、星尘快跑的专属里程碑）。
+- **战绩分享图**：成就页与游戏页可一键生成原创品牌分享卡——1080×1350 成就卡展示进度环、游玩统计与 25 个成就图标网格（已解锁高亮、未解锁置灰），1080×1080 挑战卡展示游戏封面、分类、简介与该游戏专属成就状态；卡片跟随当前深 / 浅主题，纯 Canvas 本地绘制（中文系统字体、无外部图片/字体/CDN），支持下载 PNG 与 Web Share 系统分享，不支持时安全降级或隐藏分享按钮。
 - **PWA 与离线游玩**：提供 Web App Manifest（standalone、主题色、原创 192/512 与 maskable 图标、apple-touch-icon）与手写 Service Worker（无新依赖）。生产构建自动生成带内容 hash 版本号的预缓存清单，首次访问后即可离线打开大厅、游玩全部 19 款游戏（含懒加载 chunk 与 Phaser）、刷新任意路由；新增构建版本后旧缓存自动清理。
 - **本地数据**：最高分、设置（主题/音效/音量）、收藏、最近游玩、成就与游玩统计保存在 `localStorage`（`mini-games:` 前缀），按游戏 ID 隔离；存储不可用或数据损坏时自动降级。
 - **响应式与主题**：支持桌面端、手机竖屏/横屏；深色 / 浅色 / 跟随系统主题；游戏页面支持全屏。
@@ -68,8 +69,8 @@ pnpm format     # Prettier 格式化
 ```text
 src/
 ├── app/          # 入口、路由、布局、主题与收藏状态 Hook
-├── components/   # 大厅与游戏页公共组件（含收藏按钮、设置中心）
-├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays / Favorites / Settings / Sound (+ sound/cues.ts) / Achievements
+├── components/   # 大厅与游戏页公共组件（含收藏按钮、设置中心、分享卡弹窗）
+├── core/         # GameModule / GameRegistry / GameManager / Storage / RecentPlays / Favorites / Settings / Sound (+ sound/cues.ts) / Achievements / share (分享卡数据、Canvas 绘制、导出)
 ├── games/
 │   ├── snake/        # Phaser 3 实现
 │   ├── minesweeper/  # React 实现

@@ -8,13 +8,17 @@ import {
 } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useFavorites } from '../app/useFavorites';
+import { useTheme } from '../app/theme';
 import { GameInfo } from '../components/GameInfo';
 import { GameStage } from '../components/GameStage';
 import { GameToolbar } from '../components/GameToolbar';
+import { ShareCardDialog } from '../components/ShareCardDialog';
 import { IconArrowLeft, IconX } from '../components/icons';
 import { achievements } from '../core/Achievements';
 import { GameManager, type GameStatus } from '../core/GameManager';
 import { recentPlays } from '../core/RecentPlays';
+import { sound } from '../core/Sound';
+import { buildGameShareData, type GameShareData } from '../core/share';
 import { gameRegistry } from '../games/registry';
 import {
   enterFullscreen,
@@ -34,6 +38,8 @@ export function GamePage() {
   const snapshot = useSyncExternalStore(manager.subscribe, manager.getSnapshot);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [shareData, setShareData] = useState<GameShareData | null>(null);
+  const { theme } = useTheme();
   const [canFullscreen] = useState(() => isFullscreenAvailable(document));
   const recordedRef = useRef<string | null>(null);
 
@@ -121,6 +127,21 @@ export function GamePage() {
   }, [manager, metadata]);
 
   const handleResume = useCallback(() => manager.resume(), [manager]);
+
+  const closeShare = useCallback(() => setShareData(null), []);
+
+  const handleOpenShare = useCallback(() => {
+    if (!metadata) return;
+    sound.play('click');
+    setInfoOpen(false);
+    setShareData(
+      buildGameShareData(metadata, {
+        unlocked: achievements.getSnapshot().unlocked,
+        favorite: isFavorite(metadata.id),
+        theme,
+      }),
+    );
+  }, [metadata, isFavorite, theme]);
 
   if (!metadata) {
     return (
@@ -217,6 +238,7 @@ export function GamePage() {
                       metadata={metadata}
                       favorite={isFavorite(metadata.id)}
                       onToggleFavorite={() => toggleFavorite(metadata.id)}
+                      onShare={handleOpenShare}
                     />
                   </div>
                 </div>
@@ -230,9 +252,12 @@ export function GamePage() {
             metadata={metadata}
             favorite={isFavorite(metadata.id)}
             onToggleFavorite={() => toggleFavorite(metadata.id)}
+            onShare={handleOpenShare}
           />
         </aside>
       </div>
+
+      {shareData && <ShareCardDialog data={shareData} onClose={closeShare} />}
     </div>
   );
 }

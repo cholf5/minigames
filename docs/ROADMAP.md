@@ -83,6 +83,16 @@
 - **`pnpm run doctor` 游戏体检**（已完成）：纯 Node ESM（`scripts/doctor.mjs` + `scripts/lib/doctor.mjs`）。扫描全部游戏目录：必要文件、id 与目录 / 注册表一致性、metadata 规则与分类合法性、注册表动态 import 与一一对应、`cover.svg` viewBox；静态规则扫描外部 URL / 远程字体 / CDN / 外链音频、直读 `localStorage`、自建 `AudioContext`、纯引擎文件中的 `sound.play` / `achievements.*` / `document` / `window`，以及 Phaser 的生命周期约定与使用范围；可选校验 metadata 测试预期列表。中文报告包含通过 / 警告 / 错误与文件行号，有错误时退出码为 1；已接入 CI（Build 前执行）。当前 19 款游戏全部通过，并附 8 项 doctor 单测（临时 fixture 覆盖各类违规）。
 - 新增 24 项工具单测（`scripts/*.test.mjs`），三类脚手架均在仓库中实际生成、通过 `pnpm test` / `lint` / `typecheck` / `build` / `pnpm run doctor` 后在浏览器中验证挂载与键盘操作，随后清理，未提交临时游戏。见 [#30](https://github.com/cholf5/minigames/issues/30)（已完成）。
 
+### v1.5 — 战绩分享（已完成）
+
+- **战绩 / 成就分享图**（已完成，见 [#36](https://github.com/cholf5/minigames/issues/36)）：PRD §10 的截图与分享方向，纯前端实现，无新依赖、无后端、无外部图片 / 字体 / CDN。
+  - 纯数据层 `src/core/share/`：成就分享数据（总解锁 / 总数、平台与游戏成就分组、解锁时间、累计游玩 / 玩过 / 收藏统计）、游戏挑战卡数据（元数据、分类中文、收藏状态、该游戏专属成就）、百分比与进度环角度、日期 / 文件名 / 分享文案，均有单测；模块在 Node 环境导入时不触 DOM。
+  - Canvas 绘制器：成就卡 1080×1350、挑战卡 1080×1080；深 / 浅两套品牌调色板（跟随当前主题）、渐变背景、几何装饰、中文系统字体排版；成就卡含进度环、统计与 25 个成就图标网格（已解锁渐变高亮 + 勾选角标，未解锁置灰），挑战卡含原创封面（等比裁切绘制，加载失败 / 超时回退品牌占位）、分类与收藏标签、简介、专属成就状态、行动按钮与页脚。
+  - 成就图标几何抽取为共享数据 `src/core/achievements/icons.ts`，React 内联 SVG 组件与 Canvas 绘制器共用同一份 25 个原创图标。
+  - 导出：Canvas → PNG Blob → 带日期文件名的下载（`URL.revokeObjectURL` 清理）；Web Share API 支持文件分享时显示「分享」按钮，取消静默处理，不支持时隐藏；Canvas 不可用 / 生成失败时显示可重试的错误状态。
+  - UI：`ShareCardDialog` 预览 / 下载 / 分享 / 关闭，支持 Escape、遮罩点击、焦点陷阱与恢复、背景滚动锁定、移动端底部抽屉；成就页总进度区新增「生成分享图」，游戏页 `GameInfo`（桌面侧栏与移动端说明抽屉）新增「生成挑战卡」，按钮在 UI 层播放点击音效。
+  - 验证：`pnpm test`（705 项，含 15 项分享 / 图标单测）、`lint`、`typecheck`、`build`、`pnpm run doctor` 全部通过；无头 Chrome 实测成就卡与挑战卡 PNG 均为 1080 宽、magic number 正确、像素非空白，0 解锁与 9 枚解锁两种状态正常，2048（React）与 Snake（Phaser）分享入口正常，Web Share 不支持时按钮隐藏，320 / 390 / 1280 宽无横向溢出，Escape / 遮罩 / 关闭按钮、焦点恢复与滚动锁定正常，关闭后对象 URL 已释放，正常流程控制台无报错。
+
 ### 持续质量项
 
 质量报告与手工检查清单见 [docs/QA.md](./QA.md)。

@@ -31,10 +31,10 @@ pnpm 10 must run esbuild's postinstall; `pnpm.onlyBuiltDependencies` in `package
 
 - `src/main.tsx` — React entry, applies saved theme.
 - `src/app/` — `App.tsx`, `router.tsx` (HashRouter: `#/`, `#/games/:gameId`, `#/achievements`), `layout/` (`AppLayout`, `NavBar`), `theme.tsx` (ThemeProvider: system/light/dark), `useFavorites.ts`.
-- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `Sound.ts` + `sound/cues.ts` (procedural Web Audio sound engine and cue catalogue), `Achievements.ts` + `achievements/` (definitions, event types), `time.ts`.
+- `src/core/` — platform: `GameModule.ts` (contracts), `GameRegistry.ts`, `GameManager.ts`, `Storage.ts`, `RecentPlays.ts`, `Favorites.ts`, `Settings.ts`, `Sound.ts` + `sound/cues.ts` (procedural Web Audio sound engine and cue catalogue), `Achievements.ts` + `achievements/` (definitions, event types, shared icon geometry), `share/` (pure share-card data, Canvas renderer, PNG/Web Share export), `time.ts`.
 - `src/games/` — one folder per game + `registry.ts` (built-in catalogue) + `categories.ts` (category metadata).
 - `src/pages/` — `LobbyPage` (search, category + favorites filter, featured, recent), `GamePage` (stage, toolbar, info, fullscreen, recent recording + `achievements.recordPlay`), `AchievementsPage`, `NotFoundPage`.
-- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
+- `src/components/` — `GameCard`, `GameStage`, `GameToolbar`, `GameInfo`, `GameCover`, `CategoryTags`, `FavoriteButton`, `SettingsDialog`, `ShareCardDialog`, `AchievementCard`, `AchievementIcon`, `AchievementToasts`, `icons`.
 - `src/pwa/` — PWA support: `precache.ts` (precache path filtering + content-derived cache version hash), `swSource.ts` (generated service worker + cache naming), `buildPlugin.ts` (Vite build plugin emitting `dist/sw.js`), `register.ts` (production-only registration).
 - `src/styles/index.css` — Tailwind v4 tokens (`bg-bg`, `surface`, `border`, `fg`, `muted`, `accent`, `accent-2`) + per-game CSS classes.
 - `public/` — favicon, `manifest.webmanifest`, generated PNG icons in `public/icons/`, static assets. `scripts/generate-icons.mjs` — pure-Node icon generator (`pnpm icons`); `scripts/new-game.mjs` + `scripts/lib/new-game/` — game scaffold; `scripts/doctor.mjs` + `scripts/lib/doctor.mjs` — game health check. `.github/workflows/deploy.yml` — GitHub Pages pipeline. `docs/ROADMAP.md` — roadmap and GitHub Issues tracking.
@@ -83,7 +83,7 @@ interface GameMetadata {
 - `storage.clearAll()` removes every key with the `mini-games:` prefix (settings center reset); it never touches other apps' keys.
 - Recent plays use `recentPlays.record(id)` — deduped, newest first, max 10.
 - Achievements: `achievements` singleton (`src/core/Achievements.ts`) assesses platform achievements on `recordPlay(gameId)` (called by `GamePage` when a game starts running) and on favorites changes. Settings clear calls `achievements.reset()`, which also clears toasts.
-- Games report milestones with `import { achievements } from '../../core'; achievements.reportGameEvent(event)` using the typed `GameEvent` union in `src/core/achievements/types.ts` (validated at runtime; unknown/malformed events are ignored). Thresholds and matching live in `src/core/achievements/definitions.ts`; adding an achievement = add a definition + icon key in `AchievementIcon.tsx` + matcher, with tests.
+- Games report milestones with `import { achievements } from '../../core'; achievements.reportGameEvent(event)` using the typed `GameEvent` union in `src/core/achievements/types.ts` (validated at runtime; unknown/malformed events are ignored). Thresholds and matching live in `src/core/achievements/definitions.ts`; adding an achievement = add a definition + icon key + its geometry in `src/core/achievements/icons.ts` (rendered by `AchievementIcon.tsx` and the share-card canvas) + matcher, with tests.
 - Milestone trigger mapping lives in pure `src/games/milestoneEvents.ts` (wired in each game's UI/Game layer, not inside pure `engine.ts` modules) and is unit-tested in `src/games/milestoneEvents.test.ts`.
 
 ## Sound (global SFX)
@@ -94,6 +94,15 @@ interface GameMetadata {
 - Live settings: `soundEnabled: false` silences output and stops scheduling (master gain ramps to 0); `volume` (0–1) maps linearly to the master `GainNode`. Settings changes apply immediately via subscription.
 - Built-in safeguards: same-cue throttle `SOUND_THROTTLE_MS` (40 ms, configurable), concurrent voice cap `MAX_SOUND_VOICES` (12), and permanent safe degradation if `AudioContext` creation fails/throws (no retries).
 - Adding a cue = add a typed layer recipe in `src/core/sound/cues.ts` (keep durations short, gains restrained) + extend `SoundCueId`; keep cue bounds tests in `src/core/Sound.test.ts` passing. Settings UI lives in `SettingsDialog` under 音效 (accessible `role="switch"`, range slider disabled when muted, preview uses the `select` cue); clearing data calls `settings.reset()`.
+
+## Share cards
+
+- `src/core/share/` — `data.ts` (pure achievement/game card builders, percentages, ring angle, date/file-name/share-text helpers), `render.ts` (Canvas 2D renderer), `export.ts` (PNG blob, download, Web Share, cover loading), `types.ts`, all re-exported from `src/core` and `src/core/share`.
+- **Never touch the DOM at module load.** Data helpers must stay pure and Node-testable; the renderer takes an existing `HTMLCanvasElement` plus an optional preloaded cover image and only runs in the browser.
+- Share cards are original and self-contained: Canvas geometry + Chinese system fonts only, no remote assets. Themes use the same brand palette as the app (dark/light). Achievement card is 1080×1350; game card is 1080×1080.
+- Achievement icon artwork lives in `src/core/achievements/icons.ts`; `AchievementIcon.tsx` and `drawAchievementIcon` both consume it. Add or adjust icons there only.
+- UI entry points: `AchievementsPage`「生成分享图」 and `GameInfo`「生成挑战卡」 (desktop aside + mobile info drawer), both opening `ShareCardDialog`. Keep sound/modal calls in UI components, not in `core/share`.
+- Export path: `canvasToPngBlob` → `downloadBlob` (always `revokeObjectURL`) and, when `navigator.canShare({ files })` accepts PNG, `shareFile` (ignore `AbortError`). Hide the share button when unsupported and show a retryable error if Canvas is unavailable.
 
 ## PWA & offline
 
@@ -126,6 +135,7 @@ interface GameMetadata {
 
 - Tests are `src/**/*.test.ts` (Vitest, node env; no jsdom). Helpers in `src/test/helpers.ts` (MemoryStorage, fake modules, deferred, seeded RNG). Tooling tests live in `scripts/**/*.test.mjs` and use temp fixtures.
 - Cover: registry, metadata validity, storage isolation/corruption, recent plays, favorites, settings/theme resolution, library filtering, GameManager lifecycle/errors/races/resource cleanup, game rule engines (snake, minesweeper, tetris), and PWA (`src/pwa/*.test.ts`: precache filtering/version hashing, cache cleanup, SW source, build plugin output, registration/update reload, manifest/icon validation).
+- Share cards: pure data/file-name/percentage/ring helpers and built-in catalogue counts in `src/core/share/share.test.ts`; icon geometry coverage in `src/core/achievements/icons.test.ts`. Verify the rendered PNG and dialog in a real browser (preview pixels non-blank, PNG magic/dimensions, narrow widths, focus/scroll cleanup) — node tests cannot exercise Canvas.
 - For UI/runtime changes, also run the app (`pnpm dev` or `pnpm preview`) and play each affected game; unit tests do not exercise Phaser/Canvas/React rendering.
 - `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` must pass before committing.
 

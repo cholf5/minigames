@@ -263,3 +263,21 @@ export function IconVolumeOff(props: IconProps) {
     </svg>
   );
 }
+
+export function IconShare(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 15V3M8 7l4-4 4 4" />
+      <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+    </svg>
+  );
+}
+
+export function IconDownload(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 3v12M8 11l4 4 4-4" />
+      <path d="M5 19h14" />
+    </svg>
+  );
+}

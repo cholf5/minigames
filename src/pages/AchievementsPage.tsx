@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { NavBar } from '../app/layout/NavBar';
+import { useTheme } from '../app/theme';
 import { AchievementCard } from '../components/AchievementCard';
-import { IconArrowLeft, IconTrophy } from '../components/icons';
+import { ShareCardDialog } from '../components/ShareCardDialog';
+import { IconArrowLeft, IconShare, IconTrophy } from '../components/icons';
 import { achievements } from '../core/Achievements';
 import { ACHIEVEMENTS } from '../core/achievements/definitions';
 import type { AchievementGroup } from '../core/achievements/types';
+import { sound } from '../core/Sound';
+import { buildAchievementsShareData, type AchievementsShareData } from '../core/share';
 import { gameRegistry } from '../games/registry';
 
 type Filter = 'all' | AchievementGroup;
@@ -18,7 +22,9 @@ const FILTERS: readonly { value: Filter; label: string }[] = [
 
 export function AchievementsPage() {
   const snapshot = useSyncExternalStore(achievements.subscribe, achievements.getSnapshot);
+  const { theme } = useTheme();
   const [filter, setFilter] = useState<Filter>('all');
+  const [shareData, setShareData] = useState<AchievementsShareData | null>(null);
 
   useEffect(() => {
     document.title = '成就 · Mini Games Collection';
@@ -26,6 +32,18 @@ export function AchievementsPage() {
       document.title = 'Mini Games Collection';
     };
   }, []);
+
+  const openShare = useCallback(() => {
+    sound.play('click');
+    setShareData(
+      buildAchievementsShareData(snapshot, {
+        theme,
+        gameNameFor: (gameId) => gameRegistry.get(gameId)?.name,
+      }),
+    );
+  }, [snapshot, theme]);
+
+  const closeShare = useCallback(() => setShareData(null), []);
 
   const counts = useMemo(() => {
     const count = (group?: AchievementGroup) => {
@@ -76,7 +94,7 @@ export function AchievementsPage() {
           aria-label="成就总进度"
           className="mt-6 rounded-2xl border border-border bg-surface p-4 shadow-lg sm:p-5"
         >
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">总进度</p>
               <p className="mt-1 text-lg font-bold text-fg sm:text-xl">
@@ -84,9 +102,19 @@ export function AchievementsPage() {
                 {snapshot.totalCount}
               </p>
             </div>
-            <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-semibold tabular-nums text-accent">
-              {percent}%
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-semibold tabular-nums text-accent">
+                {percent}%
+              </span>
+              <button
+                type="button"
+                onClick={openShare}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-accent px-3.5 text-sm font-semibold text-white shadow-md shadow-accent/25 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <IconShare className="h-4 w-4" />
+                生成分享图
+              </button>
+            </div>
           </div>
           <div
             className="mt-3 h-2.5 overflow-hidden rounded-full bg-surface-2 ring-1 ring-border"
@@ -160,6 +188,8 @@ export function AchievementsPage() {
           ))}
         </div>
       </main>
+
+      {shareData && <ShareCardDialog data={shareData} onClose={closeShare} />}
     </div>
   );
 }

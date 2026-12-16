@@ -1,14 +1,17 @@
 import type { GameMetadata } from '../core/GameModule';
 import { CategoryTags } from './CategoryTags';
 import { FavoriteButton } from './FavoriteButton';
+import { IconShare } from './icons';
 
 interface GameInfoProps {
   metadata: GameMetadata;
   favorite?: boolean;
   onToggleFavorite?: () => void;
+  /** Opens the challenge share-card dialog for this game. */
+  onShare?: () => void;
 }
 
-export function GameInfo({ metadata, favorite = false, onToggleFavorite }: GameInfoProps) {
+export function GameInfo({ metadata, favorite = false, onToggleFavorite, onShare }: GameInfoProps) {
   return (
     <div className="space-y-6">
       <div>
@@ -26,6 +29,22 @@ export function GameInfo({ metadata, favorite = false, onToggleFavorite }: GameI
         <CategoryTags categories={metadata.category} className="mt-2" />
         <p className="mt-3 text-sm leading-relaxed text-muted">{metadata.description}</p>
       </div>
+
+      {onShare && (
+        <div>
+          <button
+            type="button"
+            onClick={onShare}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <IconShare className="h-4 w-4" />
+            生成挑战卡
+          </button>
+          <p className="mt-2 text-center text-xs leading-relaxed text-muted">
+            把游戏封面与专属成就保存为分享图。
+          </p>
+        </div>
+      )}
 
       <div>
         <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">操作说明</h3>
