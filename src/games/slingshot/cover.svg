@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="弹弓打靶封面：草坡上的木弹弓拉满皮筋，弹道虚线飞向右边的木靶、铁靶与泡泡靶">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#123a4a"/>
+      <stop offset="0.45" stop-color="#2e6c80"/>
+      <stop offset="0.78" stop-color="#8fc3b3"/>
+      <stop offset="1" stop-color="#f4ddac"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="252" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6fae5b"/>
+      <stop offset="0.5" stop-color="#3f7f45"/>
+      <stop offset="1" stop-color="#1d3d26"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientTransform="translate(524 66) scale(110)">
+      <stop offset="0" stop-color="#fff3c8" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#ffe9a8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="woodTarget" cx="0" cy="0" r="1" gradientTransform="translate(380 154) scale(58)">
+      <stop offset="0" stop-color="#e0ab68"/>
+      <stop offset="0.6" stop-color="#b97a3d"/>
+      <stop offset="1" stop-color="#7c4c22"/>
+    </radialGradient>
+    <linearGradient id="ironTarget" x1="450" y1="86" x2="498" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eef3f8"/>
+      <stop offset="0.5" stop-color="#aeb9c5"/>
+      <stop offset="1" stop-color="#6c7885"/>
+    </linearGradient>
+    <radialGradient id="bubbleTarget" cx="0" cy="0" r="1" gradientTransform="translate(544 170) scale(34)">
+      <stop offset="0" stop-color="#efffff" stop-opacity="0.96"/>
+      <stop offset="0.4" stop-color="#7ddcf2" stop-opacity="0.58"/>
+      <stop offset="0.82" stop-color="#2f9db8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#1b6f8f" stop-opacity="0.36"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c98e4f"/>
+      <stop offset="0.55" stop-color="#8c5a2b"/>
+      <stop offset="1" stop-color="#4f3218"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#ffe9b4"/>
+      <stop offset="1" stop-color="#f4c95d"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6dd" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#fff6dd" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0d2118" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect x="360" y="0" width="280" height="230" fill="url(#sunGlow)"/>
+  <circle cx="524" cy="66" r="26" fill="#fff2c4"/>
+  <circle cx="524" cy="66" r="33" fill="none" stroke="#fff2c4" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- clouds -->
+  <g fill="#ffffff" fill-opacity="0.42">
+    <ellipse cx="430" cy="70" rx="54" ry="13"/>
+    <ellipse cx="404" cy="76" rx="30" ry="10"/>
+    <ellipse cx="458" cy="78" rx="36" ry="10"/>
+    <ellipse cx="566" cy="118" rx="42" ry="11"/>
+    <ellipse cx="592" cy="124" rx="26" ry="8"/>
+  </g>
+
+  <!-- distant hills and pines -->
+  <path d="M0 246 C 84 208, 158 242, 236 228 C 310 214, 366 246, 438 236 C 512 225, 574 248, 640 234 L640 258 L0 258 Z" fill="#8fb4a5" fill-opacity="0.65"/>
+  <path d="M0 254 C 100 232, 188 258, 278 246 C 374 232, 452 256, 532 244 C 584 237, 616 246, 640 242 L640 266 L0 266 Z" fill="#5d8f74" fill-opacity="0.85"/>
+  <g fill="#37634c" fill-opacity="0.85">
+    <path d="M74 252 L82 222 L90 252 Z"/>
+    <path d="M118 254 L125 228 L132 254 Z"/>
+    <path d="M604 252 L612 224 L620 252 Z"/>
+    <path d="M636 250 L643 228 L650 250 Z"/>
+  </g>
+
+  <!-- field -->
+  <rect x="0" y="252" width="640" height="108" fill="url(#field)"/>
+  <path d="M0 252 H640" stroke="#f6f1dc" stroke-opacity="0.32" stroke-width="2"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="9">
+    <path d="M26 360 L60 252"/>
+    <path d="M120 360 L140 252"/>
+    <path d="M226 360 L230 252"/>
+    <path d="M342 360 L330 252"/>
+    <path d="M470 360 L436 252"/>
+    <path d="M596 360 L548 252"/>
+  </g>
+  <g stroke="#d9ffc4" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round">
+    <path d="M38 300 q3 -8 6 -12"/>
+    <path d="M210 320 q-3 -9 -7 -12"/>
+    <path d="M300 296 q2 -7 5 -10"/>
+    <path d="M560 316 q3 -8 7 -11"/>
+    <path d="M614 300 q-3 -8 -6 -11"/>
+  </g>
+  <g fill="#ffe08a" fill-opacity="0.75">
+    <circle cx="120" cy="330" r="2"/>
+    <circle cx="270" cy="342" r="2"/>
+    <circle cx="520" cy="334" r="2"/>
+  </g>
+  <ellipse cx="390" cy="258" rx="70" ry="6" fill="#173b22" fill-opacity="0.3"/>
+
+  <!-- target stands -->
+  <g stroke="#5b3a1c" stroke-width="5" stroke-linecap="round">
+    <path d="M392 210 V252"/>
+    <path d="M392 252 H380 M392 252 H404"/>
+    <path d="M474 144 V252"/>
+    <path d="M474 252 H462 M474 252 H486"/>
+    <path d="M552 204 V252"/>
+    <path d="M552 252 H542 M552 252 H562"/>
+  </g>
+
+  <!-- wooden target -->
+  <g filter="url(#shadow)">
+    <circle cx="392" cy="168" r="44" fill="url(#woodTarget)"/>
+    <circle cx="392" cy="168" r="44" fill="none" stroke="#5b3a1c" stroke-width="4"/>
+    <circle cx="392" cy="168" r="34" fill="#f4e6c8"/>
+    <circle cx="392" cy="168" r="24" fill="#d2563f"/>
+    <circle cx="392" cy="168" r="13" fill="#f4c95d"/>
+    <circle cx="392" cy="168" r="5" fill="#8a5a1c"/>
+  </g>
+  <g stroke="#6e4a22" stroke-opacity="0.35" stroke-width="1.2">
+    <path d="M356 150 H428"/>
+    <path d="M352 182 H432"/>
+  </g>
+
+  <!-- iron target -->
+  <g filter="url(#shadow)">
+    <circle cx="474" cy="112" r="32" fill="url(#ironTarget)"/>
+    <circle cx="474" cy="112" r="32" fill="none" stroke="#4c5865" stroke-width="3.5"/>
+    <circle cx="474" cy="112" r="22" fill="none" stroke="#3c4854" stroke-width="2" stroke-opacity="0.6"/>
+    <circle cx="474" cy="112" r="10" fill="#c74f43"/>
+    <circle cx="474" cy="112" r="3.5" fill="#f2d9c6"/>
+  </g>
+  <g fill="#dfe6ee" stroke="#4c5865" stroke-width="1">
+    <circle cx="451" cy="89" r="3"/>
+    <circle cx="497" cy="89" r="3"/>
+    <circle cx="451" cy="135" r="3"/>
+    <circle cx="497" cy="135" r="3"/>
+  </g>
+  <g fill="#f4c95d">
+    <circle cx="462" cy="72" r="2.4"/>
+    <circle cx="476" cy="72" r="2.4"/>
+  </g>
+
+  <!-- bubble target -->
+  <g filter="url(#shadow)">
+    <circle cx="552" cy="178" r="26" fill="url(#bubbleTarget)"/>
+    <circle cx="552" cy="178" r="26" fill="none" stroke="#e2ffff" stroke-opacity="0.9" stroke-width="2.4"/>
+    <path d="M536 160 A 21 21 0 0 1 556 157" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round">
+    <path d="M568 168 l4 0 M570 166 l0 4"/>
+  </g>
+
+  <!-- dotted trajectory -->
+  <path d="M102 248 C 172 128, 274 92, 348 146" fill="none" stroke="url(#trail)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15" opacity="0.95"/>
+  <g fill="#fff6dd">
+    <circle cx="205" cy="146" r="2.6" fill-opacity="0.8"/>
+    <circle cx="252" cy="122" r="2.4" fill-opacity="0.65"/>
+    <circle cx="300" cy="108" r="2.2" fill-opacity="0.5"/>
+    <circle cx="330" cy="120" r="2" fill-opacity="0.35"/>
+  </g>
+
+  <!-- flying ball with motion streaks -->
+  <g stroke="#fff6dd" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round">
+    <path d="M286 108 L270 112"/>
+    <path d="M292 118 L280 123"/>
+  </g>
+  <circle cx="300" cy="109" r="6.5" fill="#4a3320" stroke="#22150b" stroke-width="1.5"/>
+  <circle cx="298" cy="107" r="2.2" fill="#a47c4c" fill-opacity="0.85"/>
+
+  <!-- slingshot -->
+  <g filter="url(#shadow)">
+    <path d="M152 318 V246" stroke="url(#wood)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M152 246 C 138 228, 130 206, 124 190" fill="none" stroke="url(#wood)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M152 246 C 166 228, 174 206, 180 190" fill="none" stroke="url(#wood)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M148 312 V250" stroke="#c98e4f" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.6"/>
+  </g>
+  <!-- rubber bands -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M124 190 Q 106 214 98 250" stroke="#6e3a32" stroke-width="5.5"/>
+    <path d="M180 190 Q 140 220 104 252" stroke="#8d463b" stroke-width="5.5"/>
+    <path d="M124 190 Q 106 214 98 250" stroke="#c06a55" stroke-width="1.6" stroke-opacity="0.65"/>
+    <path d="M180 190 Q 140 220 104 252" stroke="#c06a55" stroke-width="1.6" stroke-opacity="0.65"/>
+  </g>
+  <!-- pouch and ball -->
+  <g transform="rotate(-24 101 251)">
+    <rect x="92" y="239" width="18" height="24" rx="6" fill="#4a3220" stroke="#2a1a0e" stroke-width="2"/>
+    <path d="M95 245 H107" stroke="#c9a06a" stroke-opacity="0.45" stroke-width="1.4"/>
+  </g>
+  <circle cx="99" cy="247" r="9" fill="#4a3320" stroke="#22150b" stroke-width="2"/>
+  <circle cx="95.5" cy="243.5" r="3" fill="#a47c4c" fill-opacity="0.85"/>
+  <ellipse cx="154" cy="322" rx="26" ry="6" fill="#173b22" fill-opacity="0.32"/>
+
+  <!-- copy -->
+  <text x="36" y="58" fill="#ffe6a3" font-size="11" font-weight="700" letter-spacing="3">SLINGSHOT · 10 LEVELS</text>
+  <text x="32" y="112" fill="url(#title)" font-size="52" font-weight="900" letter-spacing="-1">弹弓打靶</text>
+  <text x="36" y="138" fill="#e7f1e8" font-size="14" font-weight="600" letter-spacing="2">拉满皮筋 · 抛物线 · 一弹碎靶</text>
+  <g font-size="11" font-weight="700">
+    <rect x="36" y="152" width="74" height="26" rx="13" fill="#f4c95d" fill-opacity="0.14" stroke="#f4c95d" stroke-opacity="0.5"/>
+    <text x="73" y="170" text-anchor="middle" fill="#ffe9ac">10 关挑战</text>
+    <rect x="118" y="152" width="96" height="26" rx="13" fill="#7ddcf2" fill-opacity="0.14" stroke="#7ddcf2" stroke-opacity="0.5"/>
+    <text x="166" y="170" text-anchor="middle" fill="#d9f8ff">重力弹道</text>
+    <rect x="222" y="152" width="96" height="26" rx="13" fill="#dd5b4b" fill-opacity="0.14" stroke="#dd5b4b" stroke-opacity="0.5"/>
+    <text x="270" y="170" text-anchor="middle" fill="#ffd9d3">风力修正</text>
+  </g>
+
+  <text x="36" y="344" fill="#d4e3d2" font-size="11" font-weight="600" letter-spacing="0.5">木靶一击 · 铁靶两次 · 泡泡一戳就破</text>
+  <text x="616" y="344" text-anchor="end" fill="#d4e3d2" font-size="10" font-weight="600">用最少弹丸过关</text>
+</svg>
