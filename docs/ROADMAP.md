@@ -93,9 +93,9 @@
   - UI：`ShareCardDialog` 预览 / 下载 / 分享 / 关闭，支持 Escape、遮罩点击、焦点陷阱与恢复、背景滚动锁定、移动端底部抽屉；成就页总进度区新增「生成分享图」，游戏页 `GameInfo`（桌面侧栏与移动端说明抽屉）新增「生成挑战卡」，按钮在 UI 层播放点击音效。
   - 验证：`pnpm test`（705 项，含 15 项分享 / 图标单测）、`lint`、`typecheck`、`build`、`pnpm run doctor` 全部通过；无头 Chrome 实测成就卡与挑战卡 PNG 均为 1080 宽、magic number 正确、像素非空白，0 解锁与 9 枚解锁两种状态正常，2048（React）与 Snake（Phaser）分享入口正常，Web Share 不支持时按钮隐藏，320 / 390 / 1280 宽无横向溢出，Escape / 遮罩 / 关闭按钮、焦点恢复与滚动锁定正常，关闭后对象 URL 已释放，正常流程控制台无报错。
 
-### v2.0 — 100 款游戏（进行中，52/100）
+### v2.0 — 100 款游戏（进行中，60/100）
 
-目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款。**当前进度 52/100**（还需 48 款），50 款里程碑已在 wave 13 结束时达成，wave 14 正在合入。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
+目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款。**当前进度 60/100**（还需 40 款），60 款里程碑已在 wave 17 结束时达成，下一阶段 wave 18 继续扩建。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
 
 - **自动发现游戏注册**（已完成，见 [#37](https://github.com/cholf5/minigames/issues/37)）：`src/games/registry.ts` 改为 Vite `import.meta.glob` 自动发现——`./*/metadata.ts` 以 `{ eager: true }` 静态导入轻量元数据，`./*/index.ts` 保持懒加载，每款游戏仍是独立 chunk，大厅主包不含 Phaser 与游戏实现；`src/games/discoverGames.ts` 负责目录名 / metadata.id 一致性、重复 id、缺失 index.ts 等校验并按 id 稳定排序；`GameRegistry` 与 `gameRegistry` API 不变，原有 19 款游戏无需改动。
 - **通用 metadata 测试**（已完成）：`src/games/metadata.test.ts` 不再硬编码 id 列表，改为遍历同一组 glob，校验目录名与 id 一致、registry 与各 `metadata.ts` 为同一对象、`metadata.ts` / `index.ts` 一一对应、id 正则、name、description ≥ 10、thumbnail、controls、分类合法且去重、至少一个 featured、顺序稳定且无重复。
@@ -121,10 +121,13 @@
 | wave 11 | 2 | 井字棋、六角扫雷 | 42 |
 | wave 12 | 4 | 蜘蛛纸牌、投篮挑战、找不同、跳棋 | 46 |
 | wave 13 | 4 | 字母重组、宝石三消、打字竞速、射箭挑战 | 50 |
-| wave 14（进行中） | 2 | 数回、反应挑战 | 52 |
+| wave 14 | 3 | 数回、反应挑战、数字侦探 | 53 |
+| wave 15 | 2 | 麻将纸牌、国际象棋 | 55 |
+| wave 16 | 3 | 管道连接、成语接龙、弹珠台 | 58 |
+| wave 17 | 2 | 霓虹车道、21 点 | 60 |
 
 - 每波按 4 款并行开发；部分波次实际合入少于 4 款，累计以本表为准。彩液分类与自动发现机制同期合入，归入 wave 5 阶段统计。
-- **后续计划**：继续按每波 4 款并行扩建至 100 款，每款游戏只新增自己的 `src/games/<id>/` 目录，由 `pnpm new:game` 脚手架创建并由 `pnpm run doctor` 校验自动发现约定。50 款阶段已完成一次平台打磨与文档同步（自动发现、doctor 检查、README / AGENTS.md / ROADMAP / [docs/GAMES.md](./GAMES.md)）；后续每 10 款左右集中同步一次游戏目录与进度，游戏专属里程碑按需补齐，不阻塞扩建。需求与进度继续通过文件顶部的 GitHub Issues 入口跟踪。
+- **后续计划**：继续按每波 4 款并行扩建至 100 款，每款游戏只新增自己的 `src/games/<id>/` 目录，由 `pnpm new:game` 脚手架创建并由 `pnpm run doctor` 校验自动发现约定。50 款与 60 款阶段各完成一次文档同步（自动发现、doctor 检查、README / AGENTS.md / ROADMAP / [docs/GAMES.md](./GAMES.md)）；后续每 10 款左右集中同步一次游戏目录与进度，游戏专属里程碑按需补齐，不阻塞扩建。需求与进度继续通过文件顶部的 GitHub Issues 入口跟踪。
 
 ### 持续质量项
 
