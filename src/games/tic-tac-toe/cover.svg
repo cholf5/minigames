@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="井字棋">
+  <defs>
+    <linearGradient id="ttt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a16"/>
+      <stop offset="0.52" stop-color="#0a1226"/>
+      <stop offset="1" stop-color="#150f2c"/>
+    </linearGradient>
+    <linearGradient id="ttt-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142440"/>
+      <stop offset="0.55" stop-color="#0e1a30"/>
+      <stop offset="1" stop-color="#0a1325"/>
+    </linearGradient>
+    <linearGradient id="ttt-x" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f3ff"/>
+      <stop offset="0.5" stop-color="#38e1ff"/>
+      <stop offset="1" stop-color="#0e9bc4"/>
+    </linearGradient>
+    <linearGradient id="ttt-o" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0a8"/>
+      <stop offset="0.55" stop-color="#ffb454"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <pattern id="ttt-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+    <filter id="ttt-glow-x" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ttt-glow-o" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="ttt-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.2" flood-color="#03070f" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#ttt-bg)"/>
+  <rect width="640" height="360" fill="url(#ttt-dots)"/>
+  <circle cx="84" cy="52" r="150" fill="#0ea5e9" opacity="0.17"/>
+  <circle cx="566" cy="320" r="160" fill="#f59e0b" opacity="0.11"/>
+  <circle cx="330" cy="330" r="120" fill="#7c3aed" opacity="0.12"/>
+
+  <!-- board -->
+  <g transform="translate(390 56) rotate(3 118 118)">
+    <rect x="-8" y="-4" width="252" height="252" rx="30" fill="#03060d" opacity="0.45"/>
+    <rect x="0" y="0" width="236" height="236" rx="26" fill="url(#ttt-frame)" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1.4"/>
+    <g>
+      <rect x="16" y="16" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="86" y="16" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="156" y="16" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="16" y="86" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="86" y="86" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="156" y="86" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="16" y="156" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="86" y="156" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+      <rect x="156" y="156" width="64" height="64" rx="14" fill="#0a1526" stroke="#7dd3fc" stroke-opacity="0.12"/>
+    </g>
+
+    <!-- O at top-right and bottom-left -->
+    <g filter="url(#ttt-glow-o)">
+      <circle cx="188" cy="48" r="21" fill="none" stroke="url(#ttt-o)" stroke-width="8.5" stroke-linecap="round"/>
+      <circle cx="48" cy="188" r="21" fill="none" stroke="url(#ttt-o)" stroke-width="8.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- winning diagonal highlight -->
+    <line x1="48" y1="48" x2="188" y2="188" stroke="#7cf59a" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+    <g fill="none" stroke="#7cf59a" stroke-opacity="0.85" stroke-width="1.6">
+      <rect x="18" y="18" width="60" height="60" rx="13"/>
+      <rect x="88" y="88" width="60" height="60" rx="13"/>
+      <rect x="158" y="158" width="60" height="60" rx="13"/>
+    </g>
+
+    <!-- X marks on the winning diagonal -->
+    <g filter="url(#ttt-glow-x)" stroke="url(#ttt-x)" stroke-width="8.5" stroke-linecap="round">
+      <path d="M32 32 L64 64"/>
+      <path d="M64 32 L32 64"/>
+      <path d="M102 102 L134 134"/>
+      <path d="M134 102 L102 134"/>
+      <path d="M172 172 L204 204"/>
+      <path d="M204 172 L172 204"/>
+    </g>
+  </g>
+
+  <!-- title block -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', sans-serif">
+    <rect x="36" y="40" width="150" height="36" rx="18" fill="#0a1428" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="54" y="64" fill="#7dd3fc" font-size="13" font-weight="700" letter-spacing="2">CLASSIC · STRATEGY</text>
+
+    <text x="34" y="152" fill="#f8fafc" font-size="66" font-weight="900" letter-spacing="-2">井字棋</text>
+    <text x="38" y="184" fill="#94a3b8" font-size="13" font-weight="600" letter-spacing="2.4">TIC-TAC-TOE · THREE IN A ROW</text>
+
+    <g transform="translate(38 208)">
+      <rect x="0" y="0" width="88" height="34" rx="11" fill="#0d1a33" stroke="#38bdf8" stroke-opacity="0.4"/>
+      <text x="16" y="22" fill="#7dd3fc" font-size="12" font-weight="700">3 × 3 棋局</text>
+      <rect x="100" y="0" width="92" height="34" rx="11" fill="#0d1a33" stroke="#fbbf24" stroke-opacity="0.38"/>
+      <text x="116" y="22" fill="#fcd34d" font-size="12" font-weight="700">三档 AI</text>
+      <rect x="204" y="0" width="92" height="34" rx="11" fill="#0d1a33" stroke="#a78bfa" stroke-opacity="0.4"/>
+      <text x="220" y="22" fill="#c4b5fd" font-size="12" font-weight="700">本地双人</text>
+    </g>
+
+    <g transform="translate(38 268)">
+      <path d="M0 0 L14 14" stroke="#38e1ff" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M14 0 L0 14" stroke="#38e1ff" stroke-width="4.6" stroke-linecap="round"/>
+      <circle cx="34" cy="7" r="7.2" fill="none" stroke="#ffb454" stroke-width="4"/>
+      <text x="52" y="12" fill="#94a3b8" font-size="12" font-weight="500">X 先手 · 三子连线获胜</text>
+    </g>
+  </g>
+
+  <!-- corner accents -->
+  <g fill="#7cf59a" opacity="0.5">
+    <circle cx="618" cy="34" r="2.4"/>
+    <circle cx="606" cy="46" r="1.6"/>
+  </g>
+</svg>
