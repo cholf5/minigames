@@ -1,0 +1,789 @@
+/* 声光记忆 — neon four-pad stage with a compact HUD. Self-contained dark surface. */
+
+.simon-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: #e7ecf7;
+  background: radial-gradient(120% 92% at 50% -12%, #1b2350 0%, #0a0f22 54%, #05070f 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.simon-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ---------- HUD ---------- */
+
+.simon-hud {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand actions'
+    'stats stats';
+  gap: 6px 8px;
+  padding: 8px 10px 4px;
+}
+
+.simon-brand {
+  grid-area: brand;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.simon-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background: linear-gradient(120deg, #fda4af, #fbbf24 40%, #5eead4 72%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.simon-sub {
+  overflow: hidden;
+  color: #6b7a9e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.simon-actions {
+  grid-area: actions;
+  display: flex;
+  gap: 6px;
+  justify-self: end;
+}
+
+.simon-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.simon-hud-btn:hover:not(:disabled) {
+  border-color: rgba(165, 180, 252, 0.45);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.simon-hud-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.simon-hud-btn:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.simon-stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.simon-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.simon-stat-label {
+  color: #7787a8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.simon-stat-value {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.simon-stat-value.is-score {
+  color: #fcd34d;
+}
+
+.simon-stat-value.is-length {
+  color: #5eead4;
+}
+
+.simon-stat-value.is-best {
+  color: #c4b5fd;
+}
+
+/* ---------- Stage & pads ---------- */
+
+.simon-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.simon-board {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.4%;
+  padding: 2.4%;
+  border-radius: 19%;
+  background: radial-gradient(80% 80% at 50% 45%, #101a33 0%, #070c1a 72%);
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.18),
+    inset 0 0 40px rgba(8, 13, 28, 0.9),
+    0 24px 50px -24px #000;
+}
+
+.simon-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 25%;
+  background: var(--pad-base);
+  color: var(--pad-glyph);
+  cursor: default;
+  touch-action: manipulation;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease,
+    color 0.12s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -10px 22px -12px rgba(0, 0, 0, 0.85),
+    0 10px 18px -12px #000;
+}
+
+.simon-board.is-live .simon-pad {
+  cursor: pointer;
+}
+
+.simon-pad::before {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border-radius: 21%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.1), transparent 48%);
+  pointer-events: none;
+}
+
+.simon-pad.is-lit {
+  background: var(--pad-lit);
+  color: var(--pad-glyph-lit);
+  transform: scale(1.035);
+  box-shadow:
+    0 0 0 2px var(--pad-ring),
+    0 0 30px 2px var(--pad-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.simon-pad:focus-visible {
+  outline: 2px solid #e2e8f0;
+  outline-offset: 3px;
+}
+
+.simon-pad-glyph {
+  display: block;
+  opacity: 0.55;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+
+.simon-pad-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.simon-pad.is-lit .simon-pad-glyph {
+  opacity: 0.92;
+  transform: scale(1.04);
+}
+
+.simon-pad-key {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Keep key hints on the outer corners so the center hub never covers them. */
+.simon-pad--0 .simon-pad-key {
+  top: 7%;
+  left: 9%;
+}
+
+.simon-pad--1 .simon-pad-key {
+  top: 7%;
+  right: 9%;
+}
+
+.simon-pad--2 .simon-pad-key {
+  bottom: 7%;
+  left: 9%;
+}
+
+.simon-pad--3 .simon-pad-key {
+  right: 9%;
+  bottom: 7%;
+}
+
+.simon-pad-qwer {
+  font-size: 8px;
+  opacity: 0.65;
+}
+
+.simon-pad.is-lit .simon-pad-key {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.simon-pad--0 {
+  --pad-base: #441027;
+  --pad-lit: #fb7185;
+  --pad-glyph: rgba(253, 164, 175, 0.42);
+  --pad-glyph-lit: #4c0519;
+  --pad-ring: rgba(255, 205, 210, 0.9);
+  --pad-glow: rgba(251, 113, 133, 0.55);
+}
+
+.simon-pad--1 {
+  --pad-base: #47270a;
+  --pad-lit: #fbbf24;
+  --pad-glyph: rgba(253, 230, 138, 0.42);
+  --pad-glyph-lit: #451a03;
+  --pad-ring: rgba(254, 243, 199, 0.9);
+  --pad-glow: rgba(251, 191, 36, 0.55);
+}
+
+.simon-pad--2 {
+  --pad-base: #0b3a33;
+  --pad-lit: #2dd4bf;
+  --pad-glyph: rgba(153, 246, 228, 0.42);
+  --pad-glyph-lit: #042f2e;
+  --pad-ring: rgba(204, 251, 241, 0.9);
+  --pad-glow: rgba(45, 212, 191, 0.5);
+}
+
+.simon-pad--3 {
+  --pad-base: #2c1a5e;
+  --pad-lit: #a78bfa;
+  --pad-glyph: rgba(221, 214, 254, 0.45);
+  --pad-glyph-lit: #2e1065;
+  --pad-ring: rgba(237, 233, 254, 0.92);
+  --pad-glow: rgba(167, 139, 250, 0.55);
+}
+
+/* ---------- Center hub ---------- */
+
+.simon-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #16213f, #080d19 78%);
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.22),
+    0 10px 24px -10px #000,
+    inset 0 0 20px rgba(56, 189, 248, 0.08);
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.simon-hub-state {
+  color: #e2e8f7;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.simon-hub-detail {
+  color: #7f8db0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ---------- Overlays & cards ---------- */
+
+.simon-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgba(4, 7, 15, 0.66);
+  backdrop-filter: blur(3px);
+}
+
+.simon-overlay--soft {
+  background: rgba(4, 7, 15, 0.32);
+  backdrop-filter: none;
+}
+
+.simon-pause-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(226, 232, 240, 0.25);
+  border-radius: 999px;
+  background: rgba(7, 11, 22, 0.84);
+  color: #dbe4f7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.simon-card {
+  width: min(100%, 340px);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(23, 31, 58, 0.98), rgba(9, 13, 26, 0.98));
+  box-shadow: 0 24px 60px -20px #000;
+  text-align: left;
+  animation: simon-card-in 0.22s ease-out;
+}
+
+@keyframes simon-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+.simon-eyebrow {
+  margin: 0 0 4px;
+  color: #7c8ab0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.simon-card-title {
+  margin: 0 0 6px;
+  color: #f1f5ff;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.simon-card-text {
+  margin: 0 0 12px;
+  color: #9fabc9;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.simon-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.simon-field-label {
+  color: #8391b3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.simon-field-hint {
+  color: #6d7b9b;
+  font-size: 10px;
+}
+
+.simon-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.simon-seg-btn {
+  height: 30px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #a9b6d4;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.simon-seg-btn[aria-pressed='true'] {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(45, 212, 191, 0.88));
+  color: #fff;
+  box-shadow: 0 4px 14px -6px rgba(79, 70, 229, 0.9);
+}
+
+.simon-seg-btn:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 1px;
+}
+
+.simon-best-line {
+  margin: 0 0 10px;
+  color: #8b98b8;
+  font-size: 11px;
+}
+
+.simon-cta {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fb7185, #fbbf24 46%, #2dd4bf);
+  color: #101426;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -12px rgba(251, 113, 133, 0.65);
+  transition:
+    filter 0.15s ease,
+    transform 0.1s ease;
+}
+
+.simon-cta:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.simon-cta:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.simon-cta:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.simon-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Result card ---------- */
+
+.simon-result-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(251, 191, 36, 0.12), rgba(251, 113, 133, 0.08));
+}
+
+.simon-result-score span {
+  color: #c9a25a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.simon-result-score strong {
+  color: #fcd34d;
+  font-size: 28px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.simon-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.simon-result-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.simon-result-grid span {
+  color: #7d8aac;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.simon-result-grid strong {
+  color: #e6ecfa;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.simon-result-detail {
+  margin: 0 0 4px;
+  color: #7d8aac;
+  font-size: 10px;
+}
+
+.simon-record {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 3px 9px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.simon-result-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.simon-result-actions .simon-cta {
+  flex: 1 1 auto;
+  height: 40px;
+}
+
+.simon-secondary {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.08);
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.simon-secondary:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.simon-secondary:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+/* ---------- Footer hint ---------- */
+
+.simon-hint {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px 10px 8px;
+  color: #6b7a9e;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 359px) {
+  .simon-sub {
+    display: none;
+  }
+
+  .simon-title {
+    font-size: 16px;
+  }
+
+  .simon-hud-btn {
+    padding: 0 7px;
+  }
+
+  .simon-stat {
+    padding: 4px 6px;
+  }
+}
+
+@media (pointer: coarse) {
+  .simon-hint {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .simon-hud {
+    grid-template-areas: 'brand stats actions';
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 6px 10px 2px;
+  }
+
+  .simon-sub {
+    display: none;
+  }
+
+  .simon-stats {
+    max-width: 560px;
+    gap: 4px;
+  }
+
+  .simon-stat {
+    padding: 3px 7px;
+  }
+
+  .simon-hint {
+    display: none;
+  }
+
+  .simon-stage {
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-height: 430px) {
+  .simon-card {
+    padding: 10px 12px;
+  }
+
+  .simon-eyebrow,
+  .simon-card-text,
+  .simon-field-hint {
+    display: none;
+  }
+
+  .simon-card-title {
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .simon-field {
+    margin-bottom: 7px;
+  }
+
+  .simon-best-line {
+    margin-bottom: 7px;
+  }
+
+  .simon-cta {
+    height: 36px;
+  }
+
+  .simon-result-score strong {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simon-pad {
+    transition:
+      background-color 0.12s linear,
+      color 0.12s linear;
+  }
+
+  .simon-pad.is-lit {
+    transform: none;
+  }
+
+  .simon-pad-glyph {
+    transition: none;
+  }
+
+  .simon-pad.is-lit .simon-pad-glyph {
+    transform: none;
+  }
+
+  .simon-card {
+    animation: none;
+  }
+
+  .simon-cta:active:not(:disabled) {
+    transform: none;
+  }
+}
