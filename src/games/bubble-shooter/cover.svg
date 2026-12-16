@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="彩泡消消">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060a1c"/>
+      <stop offset="0.52" stop-color="#0c1332"/>
+      <stop offset="1" stop-color="#140b2d"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="0.48" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="c0" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#ffd4e1"/>
+      <stop offset="0.58" stop-color="#ff5f8f"/>
+      <stop offset="1" stop-color="#a3124a"/>
+    </radialGradient>
+    <radialGradient id="c1" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#fff0c4"/>
+      <stop offset="0.58" stop-color="#ffc247"/>
+      <stop offset="1" stop-color="#a86500"/>
+    </radialGradient>
+    <radialGradient id="c2" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#d6ffe4"/>
+      <stop offset="0.58" stop-color="#4ade80"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </radialGradient>
+    <radialGradient id="c3" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#d2efff"/>
+      <stop offset="0.58" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#075985"/>
+    </radialGradient>
+    <radialGradient id="c4" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#e9e0ff"/>
+      <stop offset="0.58" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </radialGradient>
+    <radialGradient id="c5" cx="0.34" cy="0.3" r="0.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.16" stop-color="#ffdccf"/>
+      <stop offset="0.58" stop-color="#ff7a5c"/>
+      <stop offset="1" stop-color="#a3341e"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="b0">
+      <circle r="17" fill="url(#c0)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+    <g id="b1">
+      <circle r="17" fill="url(#c1)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+    <g id="b2">
+      <circle r="17" fill="url(#c2)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+    <g id="b3">
+      <circle r="17" fill="url(#c3)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+    <g id="b4">
+      <circle r="17" fill="url(#c4)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+    <g id="b5">
+      <circle r="17" fill="url(#c5)" stroke="#ffffff" stroke-opacity="0.36" stroke-width="1.2"/>
+      <ellipse cx="-5.4" cy="-6.4" rx="5.2" ry="3.4" fill="#ffffff" fill-opacity="0.62" transform="rotate(-24)"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="96" cy="34" r="150" fill="#7c3aed" opacity="0.24"/>
+  <circle cx="596" cy="336" r="170" fill="#0ea5e9" opacity="0.16"/>
+  <circle cx="430" cy="130" r="140" fill="#38bdf8" opacity="0.08"/>
+  <circle cx="250" cy="330" r="120" fill="#f43f5e" opacity="0.07"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="48" y="152" font-size="58" font-weight="800" letter-spacing="3" fill="url(#titleGrad)">彩泡消消</text>
+    <text x="50" y="188" font-size="14" letter-spacing="6" fill="#93a6c4">BUBBLE SHOOTER</text>
+    <text x="50" y="222" font-size="16" fill="#c3d0e6">同色三连 · 悬空掉落</text>
+    <text x="50" y="248" font-size="13" fill="#7f90ae">精准瞄准，别让泡泡越过危险线</text>
+  </g>
+
+  <g opacity="0.5" fill="none" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.4">
+    <path d="M60 292 h120" stroke-dasharray="6 7"/>
+    <path d="M206 292 h64" stroke-dasharray="6 7"/>
+  </g>
+
+  <g>
+    <rect x="322" y="284" width="286" height="3" rx="1.5" fill="url(#rail)" opacity="0.55"/>
+    <line x1="330" y1="292" x2="608" y2="292" stroke="#fb7185" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="7 8"/>
+    <text x="606" y="306" text-anchor="end" font-size="9" fill="#fb7185" fill-opacity="0.55" font-family="PingFang SC, Microsoft YaHei, sans-serif">危险线</text>
+  </g>
+
+  <g>
+    <g transform="translate(356 70)"><use href="#b0"/></g>
+    <g transform="translate(392 70)"><use href="#b1"/></g>
+    <g transform="translate(428 70)"><use href="#b2"/></g>
+    <g transform="translate(464 70)"><use href="#b3"/></g>
+    <g transform="translate(500 70)"><use href="#b4"/></g>
+
+    <g transform="translate(374 100)"><use href="#b3"/></g>
+    <g transform="translate(410 100)"><use href="#b0"/></g>
+    <g transform="translate(446 100)"><use href="#b5"/></g>
+    <g transform="translate(482 100)"><use href="#b1"/></g>
+    <g transform="translate(518 100)"><use href="#b2"/></g>
+
+    <g transform="translate(356 130)"><use href="#b2"/></g>
+    <g transform="translate(392 130)"><use href="#b4"/></g>
+    <g transform="translate(428 130)"><use href="#b1"/></g>
+    <g transform="translate(464 130)"><use href="#b0"/></g>
+    <g transform="translate(500 130)"><use href="#b5"/></g>
+
+    <g transform="translate(374 160)"><use href="#b5"/></g>
+    <g transform="translate(410 160)"><use href="#b2"/></g>
+    <g transform="translate(446 160)"><use href="#b3"/></g>
+    <g transform="translate(482 160)"><use href="#b4"/></g>
+    <g transform="translate(518 160)"><use href="#b1"/></g>
+
+    <g transform="translate(356 190)"><use href="#b0"/></g>
+    <g transform="translate(392 190)"><use href="#b5"/></g>
+    <g transform="translate(428 190)"><use href="#b2"/></g>
+    <g transform="translate(464 190)"><use href="#b3"/></g>
+    <g transform="translate(500 190)"><use href="#b4"/></g>
+  </g>
+
+  <g fill="none" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round" opacity="0.65" stroke-dasharray="8 9">
+    <path d="M300 300 L404 246 L458 218"/>
+  </g>
+  <circle cx="462" cy="214" r="17" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="4 5"/>
+
+  <g filter="url(#glow)">
+    <circle cx="300" cy="314" r="22" fill="url(#c0)" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.6"/>
+    <ellipse cx="293" cy="306" rx="7" ry="4.4" fill="#ffffff" fill-opacity="0.68" transform="rotate(-24 293 306)"/>
+  </g>
+
+  <g>
+    <rect x="262" y="330" width="76" height="16" rx="8" fill="#1e2852" stroke="#94a3ff" stroke-opacity="0.3" stroke-width="1"/>
+    <circle cx="300" cy="338" r="3" fill="#fef3c7"/>
+    <circle cx="320" cy="338" r="4" fill="#ff5f8f" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
+    <circle cx="334" cy="338" r="3" fill="#38bdf8" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round" opacity="0.5">
+    <path d="M214 312 q18 9 36 0" stroke="#a78bfa" stroke-width="2.4"/>
+    <path d="M356 322 q20 -10 40 0" stroke="#22d3ee" stroke-width="2.4"/>
+    <path d="M520 322 q18 9 36 0" stroke="#4ade80" stroke-width="2"/>
+  </g>
+</svg>
