@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="棒球打击封面：夕阳球场、挥棒的击球手与飞向看台的棒球">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#100c24"/>
+      <stop offset="0.42" stop-color="#332049"/>
+      <stop offset="0.72" stop-color="#8a4357"/>
+      <stop offset="1" stop-color="#e58f58"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="238" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f5a3a"/>
+      <stop offset="0.6" stop-color="#163f2a"/>
+      <stop offset="1" stop-color="#0b2416"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(516 196) scale(168)">
+      <stop offset="0" stop-color="#ffe7b0" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#ffb877" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ff9c62" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ballGlow" cx="0" cy="0" r="1" gradientTransform="translate(452 128) scale(54)">
+      <stop offset="0" stop-color="#fff3cf" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff3cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.62" stop-color="#ffe7b0"/>
+      <stop offset="1" stop-color="#ffc861"/>
+    </linearGradient>
+    <linearGradient id="dirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9724a"/>
+      <stop offset="1" stop-color="#7c4c2c"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#05080f" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect x="348" y="20" width="292" height="250" fill="url(#sun)"/>
+
+  <!-- dusk stars -->
+  <g fill="#fff3d0">
+    <circle cx="86" cy="42" r="1.6" opacity="0.7"/>
+    <circle cx="164" cy="26" r="1.2" opacity="0.5"/>
+    <circle cx="258" cy="54" r="1.4" opacity="0.55"/>
+    <circle cx="342" cy="32" r="1" opacity="0.4"/>
+    <circle cx="412" cy="64" r="1.5" opacity="0.6"/>
+    <circle cx="210" cy="88" r="1" opacity="0.35"/>
+    <circle cx="596" cy="46" r="1.3" opacity="0.5"/>
+    <circle cx="548" cy="76" r="1" opacity="0.35"/>
+  </g>
+
+  <!-- crowd stand silhouette -->
+  <path d="M0 236 L0 190 Q 90 176 180 190 Q 300 208 420 192 Q 540 176 640 194 L640 236 Z" fill="#0d1222"/>
+  <g>
+    <circle cx="60" cy="212" r="2.2" fill="#e46a58" opacity="0.65"/>
+    <circle cx="92" cy="207" r="2" fill="#f2b544" opacity="0.6"/>
+    <circle cx="128" cy="213" r="2.2" fill="#7fb7d8" opacity="0.55"/>
+    <circle cx="168" cy="206" r="2" fill="#f4e6c8" opacity="0.5"/>
+    <circle cx="214" cy="214" r="2.2" fill="#9a86c8" opacity="0.6"/>
+    <circle cx="252" cy="209" r="2" fill="#e46a58" opacity="0.55"/>
+    <circle cx="300" cy="214" r="2.2" fill="#f2b544" opacity="0.6"/>
+    <circle cx="344" cy="208" r="2" fill="#7fb7d8" opacity="0.5"/>
+    <circle cx="390" cy="213" r="2.2" fill="#f4e6c8" opacity="0.55"/>
+    <circle cx="432" cy="207" r="2" fill="#9a86c8" opacity="0.6"/>
+    <circle cx="478" cy="212" r="2.2" fill="#f2b544" opacity="0.55"/>
+    <circle cx="524" cy="207" r="2" fill="#e46a58" opacity="0.6"/>
+    <circle cx="566" cy="213" r="2.2" fill="#7fb7d8" opacity="0.5"/>
+    <circle cx="604" cy="207" r="2" fill="#f4e6c8" opacity="0.55"/>
+  </g>
+
+  <!-- light towers -->
+  <g>
+    <path d="M96 236 L96 84 M78 84 L114 84" stroke="#0b1020" stroke-width="5" stroke-linecap="round"/>
+    <rect x="66" y="58" width="60" height="24" rx="4" fill="#0a0f1c" stroke="#ffd98a" stroke-opacity="0.35"/>
+    <g fill="#fff6d6">
+      <circle cx="78" cy="66" r="2.3"/><circle cx="94" cy="66" r="2.3"/><circle cx="110" cy="66" r="2.3"/>
+      <circle cx="78" cy="76" r="2.3"/><circle cx="94" cy="76" r="2.3"/><circle cx="110" cy="76" r="2.3"/>
+    </g>
+  </g>
+  <g>
+    <path d="M556 236 L556 76 M538 76 L574 76" stroke="#0b1020" stroke-width="5" stroke-linecap="round"/>
+    <rect x="526" y="50" width="60" height="24" rx="4" fill="#0a0f1c" stroke="#ffd98a" stroke-opacity="0.35"/>
+    <g fill="#fff6d6">
+      <circle cx="538" cy="58" r="2.3"/><circle cx="554" cy="58" r="2.3"/><circle cx="570" cy="58" r="2.3"/>
+      <circle cx="538" cy="68" r="2.3"/><circle cx="554" cy="68" r="2.3"/><circle cx="570" cy="68" r="2.3"/>
+    </g>
+  </g>
+
+  <!-- field -->
+  <path d="M0 236 L640 236 L640 360 L0 360 Z" fill="url(#field)"/>
+  <g opacity="0.5">
+    <path d="M320 344 L36 236 L152 236 Z" fill="#256a44"/>
+    <path d="M320 344 L266 236 L382 236 Z" fill="#1b5134"/>
+    <path d="M320 344 L496 236 L612 236 Z" fill="#256a44"/>
+  </g>
+
+  <!-- outfield wall -->
+  <path d="M26 244 Q 160 228 320 232 Q 480 228 616 244" fill="none" stroke="#dfe6ee" stroke-width="3" stroke-opacity="0.8"/>
+  <path d="M26 244 L26 232 M108 237 L108 226 M190 233 L190 222 M272 231 L272 220 M352 231 L352 220 M434 233 L434 222 M516 237 L516 226 M598 243 L598 232" stroke="#dfe6ee" stroke-width="2" stroke-opacity="0.45"/>
+
+  <!-- infield dirt and bases -->
+  <path d="M320 350 L392 300 L320 258 L248 300 Z" fill="url(#dirt)" opacity="0.95"/>
+  <path d="M320 350 L392 300 M392 300 L320 258 M320 258 L248 300 M248 300 L320 350" stroke="#f4ead8" stroke-width="2" stroke-opacity="0.5" fill="none"/>
+  <g fill="#f4ead8">
+    <rect x="387" y="296" width="9" height="9" transform="rotate(45 391.5 300.5)"/>
+    <rect x="315" y="254" width="9" height="9" transform="rotate(45 319.5 258.5)"/>
+    <rect x="243" y="296" width="9" height="9" transform="rotate(45 247.5 300.5)"/>
+  </g>
+  <path d="M314 346 L326 346 L328 352 L320 357 L312 352 Z" fill="#f4ead8"/>
+
+  <!-- foul lines -->
+  <path d="M320 352 L40 236 M320 352 L610 238" stroke="#f4ead8" stroke-width="2" stroke-opacity="0.35" fill="none"/>
+
+  <!-- batter silhouette -->
+  <g filter="url(#shadow)">
+    <ellipse cx="176" cy="342" rx="62" ry="10" fill="#06110b" opacity="0.45"/>
+    <path d="M150 340 L150 286 L164 286 L164 340 Z" fill="#d9cdb6"/>
+    <path d="M178 340 L178 286 L192 286 L192 340 Z" fill="#d9cdb6"/>
+    <path d="M158 300 L158 340 L150 340 L150 300 Z" fill="#121722" opacity="0.85"/>
+    <path d="M135 292 Q 130 258 148 246 L 196 246 Q 212 258 208 292 L 200 306 L 142 306 Z" fill="#243450"/>
+    <path d="M196 246 Q 208 256 206 276" stroke="#f0d9a8" stroke-opacity="0.4" stroke-width="2" fill="none"/>
+    <text x="172" y="288" font-family="system-ui, 'Segoe UI', sans-serif" font-size="17" font-weight="900" fill="#f0d9a8" text-anchor="middle">9</text>
+    <circle cx="172" cy="228" r="18" fill="#182338"/>
+    <path d="M154 232 L154 238 L190 238 L190 232 Z" fill="#f0d9a8" opacity="0.75"/>
+    <path d="M190 236 Q 208 240 212 254 Q 198 250 188 246 Z" fill="#121a2a"/>
+    <!-- arms and bat -->
+    <path d="M198 258 L226 274" stroke="#243450" stroke-width="11" stroke-linecap="round"/>
+    <path d="M160 258 L188 272" stroke="#243450" stroke-width="11" stroke-linecap="round"/>
+    <g transform="rotate(-38 226 276)">
+      <rect x="216" y="271" width="96" height="9" rx="4.5" fill="#c99058"/>
+      <rect x="300" y="271" width="16" height="9" rx="4.5" fill="#e2b37c"/>
+      <rect x="206" y="272" width="14" height="7" rx="3.5" fill="#5c3a20"/>
+    </g>
+    <circle cx="226" cy="276" r="7" fill="#e8e2d2"/>
+  </g>
+
+  <!-- ball trail and ball -->
+  <path d="M330 318 C 390 258 424 190 452 128" fill="none" stroke="#ffe4a8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.75"/>
+  <circle cx="452" cy="128" r="60" fill="url(#ballGlow)"/>
+  <circle cx="452" cy="128" r="11" fill="#f7f4ea"/>
+  <path d="M446 121 Q 452 128 446 135 M458 121 Q 452 128 458 135" stroke="#cf4a3c" stroke-width="1.5" fill="none"/>
+
+  <!-- title -->
+  <g>
+    <rect x="36" y="28" width="112" height="24" rx="12" fill="#f8f4e8" opacity="0.1"/>
+    <text x="52" y="45" fill="#f4c99a" font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" letter-spacing="2.5">MINI GAMES</text>
+  </g>
+  <text x="36" y="88" fill="url(#title)" font-family="system-ui, 'Segoe UI', sans-serif" font-size="44" font-weight="900" letter-spacing="2">BASEBALL</text>
+  <text x="38" y="112" fill="#f4d9b8" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" letter-spacing="4">棒球打击 · SUNSET PARK</text>
+  <rect x="38" y="122" width="78" height="4" rx="2" fill="url(#title)"/>
+</svg>
