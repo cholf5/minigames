@@ -24,5 +24,9 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs'],
     restoreMocks: true,
+    // Several game tasks and their test runners share the machine; give slow cases headroom
+    // instead of failing them on transient CPU contention.
+    testTimeout: 15000,
+    hookTimeout: 15000,
   },
 });

@@ -5196,6 +5196,44 @@
 }
 
 /* ---------- Achievement toast ---------- */
+.achievement-toasts {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 7.25rem);
+  left: 50%;
+  z-index: 45;
+  display: flex;
+  width: calc(100vw - 1.5rem);
+  max-width: 22rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Mouse/trackpad below the desktop sidebar breakpoint: keep toasts top-right under the header,
+   where game boards and bottom controls cannot be covered. */
+@media (min-width: 640px) and (pointer: fine) {
+  .achievement-toasts {
+    top: calc(env(safe-area-inset-top) + 7.25rem);
+    left: auto;
+    right: max(1.25rem, env(safe-area-inset-right));
+    width: 21rem;
+    max-width: none;
+    transform: none;
+  }
+}
+
+/* Desktop game pages reserve their right edge for the info sidebar; a corner toast fits inside
+   that dead space instead of hovering over the playfield. */
+@media (min-width: 1024px) and (pointer: fine) {
+  .achievement-toasts {
+    top: auto;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    width: 18rem;
+  }
+}
+
 @keyframes achievement-toast-in {
   from {
     opacity: 0;
@@ -5209,6 +5247,13 @@
 
 .achievement-toast {
   animation: achievement-toast-in 220ms ease-out;
+}
+
+/* Phones dock toasts at the top; keep only the two newest so a burst never covers the stage. */
+@media (max-width: 639px) {
+  .achievement-toasts > :nth-last-child(n + 3) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
