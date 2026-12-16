@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="数桥">
+  <defs>
+    <linearGradient id="hkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03121f"/>
+      <stop offset="0.5" stop-color="#06283b"/>
+      <stop offset="1" stop-color="#041a2c"/>
+    </linearGradient>
+    <radialGradient id="hkGlowA" cx="0.2" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hkGlowB" cx="0.9" cy="0.95" r="0.7">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hkIsland" cx="0.34" cy="0.26" r="0.85">
+      <stop offset="0" stop-color="#1b536d"/>
+      <stop offset="0.62" stop-color="#0c3147"/>
+      <stop offset="1" stop-color="#071f31"/>
+    </radialGradient>
+    <linearGradient id="hkTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <filter id="hkSoftGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="hkShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#020a12" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#hkBg)"/>
+  <rect width="640" height="360" fill="url(#hkGlowA)"/>
+  <rect width="640" height="360" fill="url(#hkGlowB)"/>
+
+  <!-- 波纹与海流 -->
+  <g fill="none" stroke="#67e8f9" stroke-opacity="0.1" stroke-width="1.4">
+    <path d="M0 58c70-18 120 18 190 2s130-26 210-6 160 14 240-4"/>
+    <path d="M0 96c80-16 128 16 196 2s128-22 206-4 162 12 238-2"/>
+    <path d="M0 300c74 16 122-16 192-2s132 22 210 4 160-12 238 4"/>
+    <path d="M0 334c86 14 134-14 200 0s126 18 202 2 162-10 238 2"/>
+  </g>
+  <g fill="#7dd3fc" fill-opacity="0.16">
+    <circle cx="88" cy="286" r="2"/>
+    <circle cx="150" cy="318" r="1.5"/>
+    <circle cx="580" cy="70" r="2"/>
+    <circle cx="614" cy="216" r="1.5"/>
+    <circle cx="556" cy="330" r="1.4"/>
+    <circle cx="34" cy="188" r="1.6"/>
+  </g>
+
+  <!-- 标题 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="52" y="118" font-size="62" font-weight="800" fill="url(#hkTitle)">数桥</text>
+    <text x="56" y="152" font-size="15" letter-spacing="6" fill="#7dd3fc" fill-opacity="0.72">HASHIWOKAKERO</text>
+    <text x="56" y="188" font-size="14" fill="#bae6fd" fill-opacity="0.82">数字即桥数 · 连成一片海</text>
+
+    <g transform="translate(56 232)">
+      <rect width="128" height="34" rx="17" fill="#0b2a3d" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.32"/>
+      <text x="16" y="22" font-size="13" fill="#e0f2fe">单桥 · 双桥 · 连通</text>
+    </g>
+    <g transform="translate(56 286)" fill="#94a3b8" font-size="12">
+      <text x="0" y="0">简单 5×5</text>
+      <text x="76" y="0">普通 7×7</text>
+      <text x="152" y="0">困难 9×9</text>
+    </g>
+  </g>
+
+  <!-- 岛屿与桥梁 -->
+  <g filter="url(#hkShadow)">
+    <g stroke="#7dd3fc" stroke-linecap="round" filter="url(#hkSoftGlow)">
+      <line x1="364" y1="126" x2="484" y2="126" stroke-width="5"/>
+      <line x1="364" y1="138" x2="484" y2="138" stroke-width="5"/>
+      <line x1="342" y1="146" x2="342" y2="226" stroke-width="5"/>
+      <line x1="494" y1="146" x2="494" y2="226" stroke-width="5"/>
+      <line x1="364" y1="246" x2="484" y2="246" stroke-width="5"/>
+    </g>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-opacity="0.9">
+      <line x1="430" y1="180" x2="430" y2="196"/>
+    </g>
+  </g>
+
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <g>
+      <circle cx="342" cy="120" r="28" fill="url(#hkIsland)" stroke="#67e8f9" stroke-width="2.4"/>
+      <circle cx="342" cy="120" r="33" fill="none" stroke="#67e8f9" stroke-opacity="0.28" stroke-width="1.4" stroke-dasharray="4 6"/>
+      <text x="342" y="129" font-size="25" font-weight="700" fill="#e0f2fe">3</text>
+    </g>
+    <g>
+      <circle cx="506" cy="120" r="28" fill="url(#hkIsland)" stroke="#67e8f9" stroke-width="2.4"/>
+      <text x="506" y="129" font-size="25" font-weight="700" fill="#e0f2fe">2</text>
+    </g>
+    <g>
+      <circle cx="342" cy="252" r="28" fill="url(#hkIsland)" stroke="#5eead4" stroke-width="2.4"/>
+      <circle cx="342" cy="252" r="33" fill="none" stroke="#5eead4" stroke-opacity="0.24" stroke-width="1.4"/>
+      <text x="342" y="261" font-size="25" font-weight="700" fill="#d1fae5">2</text>
+    </g>
+    <g>
+      <circle cx="506" cy="252" r="28" fill="url(#hkIsland)" stroke="#67e8f9" stroke-width="2.4"/>
+      <text x="506" y="261" font-size="25" font-weight="700" fill="#e0f2fe">4</text>
+    </g>
+    <g opacity="0.92">
+      <circle cx="424" cy="186" r="18" fill="url(#hkIsland)" stroke="#fbbf24" stroke-opacity="0.7" stroke-width="1.8"/>
+      <text x="424" y="193" font-size="17" font-weight="700" fill="#fef3c7">1</text>
+    </g>
+  </g>
+
+  <g fill="#67e8f9" fill-opacity="0.7">
+    <circle cx="424" cy="122" r="2.2"/>
+    <circle cx="424" cy="142" r="2.2"/>
+    <circle cx="342" cy="186" r="2.2"/>
+    <circle cx="494" cy="252" r="2.2"/>
+  </g>
+</svg>
