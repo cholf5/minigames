@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="滑块拼图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061316"/>
+      <stop offset="0.52" stop-color="#0a1e22"/>
+      <stop offset="1" stop-color="#060e11"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6b3"/>
+      <stop offset="0.5" stop-color="#f6b95f"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8f7de"/>
+      <stop offset="0.52" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0f9e6f"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="470" cy="170" r="168" fill="#14b8a6" opacity="0.16"/>
+  <circle cx="96" cy="330" r="150" fill="#f59e0b" opacity="0.1"/>
+  <circle cx="70" cy="40" r="90" fill="#38bdf8" opacity="0.07"/>
+
+  <!-- 棋盘 -->
+  <g transform="translate(346 44) rotate(2.4 130 130)">
+    <rect x="-10" y="-8" width="280" height="278" rx="26" fill="#04100f" stroke="#5eead4" stroke-opacity="0.24" stroke-width="1.5"/>
+    <rect x="-10" y="-8" width="280" height="278" rx="26" fill="none" stroke="#000000" stroke-opacity="0.4" stroke-width="1"/>
+
+    <!-- 空槽 -->
+    <g fill="#071619" stroke="#0e2a2d" stroke-width="1">
+      <rect x="8" y="8" width="76" height="76" rx="14"/>
+      <rect x="92" y="8" width="76" height="76" rx="14"/>
+      <rect x="176" y="8" width="76" height="76" rx="14"/>
+      <rect x="8" y="92" width="76" height="76" rx="14"/>
+      <rect x="92" y="92" width="76" height="76" rx="14"/>
+      <rect x="176" y="92" width="76" height="76" rx="14"/>
+      <rect x="8" y="176" width="76" height="76" rx="14"/>
+      <rect x="92" y="176" width="76" height="76" rx="14"/>
+      <rect x="176" y="176" width="76" height="76" rx="14"/>
+    </g>
+
+    <!-- 空格 -->
+    <rect x="92" y="92" width="76" height="76" rx="14" fill="#0a2226"/>
+    <rect x="103" y="103" width="54" height="54" rx="10" fill="#0d2b2f" stroke="#2dd4bf" stroke-opacity="0.22"/>
+
+    <!-- 1 已归位（青瓷） -->
+    <g transform="translate(8 8)" filter="url(#glow)">
+      <rect y="4" width="76" height="76" rx="14" fill="#0b6b4e"/>
+      <rect width="76" height="76" rx="14" fill="url(#teal)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.3"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#052e22">1</text>
+    </g>
+
+    <!-- 2 -->
+    <g transform="translate(92 8)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">2</text>
+    </g>
+
+    <!-- 3 -->
+    <g transform="translate(176 8)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">3</text>
+    </g>
+
+    <!-- 4 -->
+    <g transform="translate(8 92)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">4</text>
+    </g>
+
+    <!-- 6 -->
+    <g transform="translate(176 92)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">6</text>
+    </g>
+
+    <!-- 7 已归位（青瓷） -->
+    <g transform="translate(8 176)" filter="url(#glow)">
+      <rect y="4" width="76" height="76" rx="14" fill="#0b6b4e"/>
+      <rect width="76" height="76" rx="14" fill="url(#teal)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.3"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#052e22">7</text>
+    </g>
+
+    <!-- 8 -->
+    <g transform="translate(92 176)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">8</text>
+    </g>
+
+    <!-- 5 -->
+    <g transform="translate(176 176)">
+      <rect y="4" width="76" height="76" rx="14" fill="#9a4d0b"/>
+      <rect width="76" height="76" rx="14" fill="url(#amber)"/>
+      <rect x="1" y="1" width="74" height="16" rx="9" fill="#ffffff" opacity="0.28"/>
+      <text x="38" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="900" fill="#3a2206">5</text>
+    </g>
+  </g>
+
+  <!-- 左侧标题 -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="40" y="50" width="170" height="34" rx="17" fill="#0a1d21" fill-opacity="0.85" stroke="#5eead4" stroke-opacity="0.4"/>
+    <text x="58" y="73" fill="#99f6e4" font-size="12" font-weight="700" letter-spacing="2.4">PUZZLE · CLASSIC</text>
+
+    <text x="37" y="166" fill="url(#titleGrad)" font-size="56" font-weight="900" letter-spacing="-1">滑块拼图</text>
+    <text x="41" y="200" fill="#93b3ac" font-size="14" font-weight="600" letter-spacing="2">SLIDE · ORDER · SOLVE</text>
+    <text x="41" y="226" fill="#6f8d87" font-size="13" font-weight="500">把数字滑回原位，越快越好</text>
+
+    <g transform="translate(41 246)">
+      <g>
+        <rect width="58" height="32" rx="10" fill="#0a1d21" stroke="#5eead4" stroke-opacity="0.32"/>
+        <text x="29" y="21" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">3×3</text>
+      </g>
+      <g transform="translate(66 0)">
+        <rect width="58" height="32" rx="10" fill="#0a1d21" stroke="#fbbf24" stroke-opacity="0.32"/>
+        <text x="29" y="21" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">4×4</text>
+      </g>
+      <g transform="translate(132 0)">
+        <rect width="58" height="32" rx="10" fill="#0a1d21" stroke="#fb923c" stroke-opacity="0.32"/>
+        <text x="29" y="21" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="700">5×5</text>
+      </g>
+    </g>
+
+    <g transform="translate(41 300)">
+      <circle cx="4" cy="-4" r="3" fill="#5eead4"/>
+      <text x="16" y="0" fill="#6f8d87" font-size="11.5" font-weight="600" letter-spacing="1.2">TAP · SLIDE · SOLVE</text>
+    </g>
+  </g>
+</svg>
