@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="街道穿越">
+  <defs>
+    <linearGradient id="shBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050812"/>
+      <stop offset="0.55" stop-color="#081226"/>
+      <stop offset="1" stop-color="#04101c"/>
+    </linearGradient>
+    <radialGradient id="shGlowA" cx="0.16" cy="0.08" r="0.62">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shGlowB" cx="0.92" cy="0.94" r="0.6">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.55" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="shWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d3554"/>
+      <stop offset="1" stop-color="#06182a"/>
+    </linearGradient>
+    <linearGradient id="shRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2434"/>
+      <stop offset="1" stop-color="#111826"/>
+    </linearGradient>
+    <linearGradient id="shGrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a2c"/>
+      <stop offset="1" stop-color="#102b1f"/>
+    </linearGradient>
+    <linearGradient id="shLog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d69a58"/>
+      <stop offset="0.5" stop-color="#b87a3c"/>
+      <stop offset="1" stop-color="#8a5527"/>
+    </linearGradient>
+    <linearGradient id="shFrog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde3b8"/>
+      <stop offset="0.55" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="shSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#02060f" flood-opacity="0.55"/>
+    </filter>
+    <filter id="shTitleGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#fdba74" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" rx="26" fill="url(#shBg)"/>
+  <rect width="640" height="360" rx="26" fill="url(#shGlowA)"/>
+  <rect width="640" height="360" rx="26" fill="url(#shGlowB)"/>
+
+  <!-- 远处城市剪影 -->
+  <g fill="#0a1424" opacity="0.9">
+    <rect x="30" y="70" width="26" height="90" rx="3"/>
+    <rect x="62" y="52" width="18" height="108" rx="3"/>
+    <rect x="88" y="84" width="30" height="76" rx="3"/>
+    <rect x="424" y="40" width="22" height="70" rx="3"/>
+    <rect x="452" y="64" width="16" height="46" rx="2"/>
+    <rect x="578" y="54" width="24" height="76" rx="3"/>
+  </g>
+  <g fill="#7dd3fc" opacity="0.35">
+    <rect x="36" y="82" width="4" height="4" rx="1"/>
+    <rect x="46" y="96" width="4" height="4" rx="1"/>
+    <rect x="68" y="68" width="3" height="3" rx="1"/>
+    <rect x="95" y="96" width="4" height="4" rx="1"/>
+    <rect x="430" y="52" width="3" height="3" rx="1"/>
+    <rect x="584" y="66" width="3" height="3" rx="1"/>
+  </g>
+
+  <!-- 游戏场地 -->
+  <g filter="url(#shSoft)">
+    <rect x="42" y="40" width="280" height="280" rx="16" fill="#0b1a24" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2"/>
+
+    <!-- 顶部目标港湾 -->
+    <rect x="42" y="40" width="280" height="21.5" fill="#0c1d16"/>
+    <g>
+      <rect x="45.2" y="43" width="18" height="16" rx="4" fill="#0d9488" fill-opacity="0.6" stroke="#99f6e4" stroke-opacity="0.8"/>
+      <rect x="109.8" y="43" width="18" height="16" rx="4" fill="#0d9488" fill-opacity="0.6" stroke="#99f6e4" stroke-opacity="0.8"/>
+      <rect x="238.4" y="43" width="18" height="16" rx="4" fill="#0d9488" fill-opacity="0.6" stroke="#99f6e4" stroke-opacity="0.8"/>
+      <rect x="174.2" y="43" width="18" height="16" rx="4" fill="#04120e" stroke="#5eead4" stroke-opacity="0.4"/>
+      <rect x="302.8" y="43" width="18" height="16" rx="4" fill="#04120e" stroke="#5eead4" stroke-opacity="0.4"/>
+    </g>
+    <g fill="#5eead4" opacity="0.75">
+      <circle cx="54" cy="51" r="2.2"/><circle cx="118.6" cy="51" r="2.2"/><circle cx="247.2" cy="51" r="2.2"/>
+    </g>
+
+    <!-- 河流 -->
+    <rect x="42" y="61.5" width="280" height="107.7" fill="url(#shWater)"/>
+    <g stroke="#7dd3fc" stroke-opacity="0.16" stroke-width="1" fill="none">
+      <path d="M46 78c22 3 42-3 64 0s42 3 64 0 42-3 64 0 42 3 80 0"/>
+      <path d="M46 112c22-3 42 3 64 0s42-3 64 0 42 3 64 0 42-3 80 0"/>
+      <path d="M46 146c22 3 42-3 64 0s42 3 64 0 42-3 64 0 42 3 80 0"/>
+    </g>
+
+    <!-- 浮木 -->
+    <g>
+      <rect x="58" y="70" width="78" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+      <rect x="184" y="70" width="64" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+      <rect x="248" y="104" width="58" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+      <rect x="70" y="104" width="72" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+      <rect x="112" y="138" width="82" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+      <rect x="240" y="138" width="62" height="12" rx="5" fill="url(#shLog)" stroke="#3f2412" stroke-width="1.2"/>
+    </g>
+    <g stroke="#5c3414" stroke-opacity="0.5" stroke-width="1">
+      <line x1="68" y1="74" x2="126" y2="74"/><line x1="194" y1="74" x2="238" y2="74"/>
+      <line x1="80" y1="108" x2="132" y2="108"/><line x1="258" y1="108" x2="296" y2="108"/>
+      <line x1="122" y1="142" x2="184" y2="142"/><line x1="250" y1="142" x2="292" y2="142"/>
+    </g>
+    <g fill="#5eead4" opacity="0.6">
+      <circle cx="120" cy="75" r="1.6"/><circle cx="230" cy="109" r="1.6"/><circle cx="170" cy="143" r="1.6"/>
+    </g>
+
+    <!-- 中央草地 -->
+    <rect x="42" y="169.2" width="280" height="21.6" fill="url(#shGrass)"/>
+    <rect x="42" y="169.2" width="280" height="2" fill="#4ade80" fill-opacity="0.35"/>
+    <rect x="42" y="188.8" width="280" height="2" fill="#4ade80" fill-opacity="0.35"/>
+    <g fill="#fbbf24" opacity="0.55">
+      <circle cx="74" cy="181" r="2"/><circle cx="170" cy="178" r="2"/><circle cx="266" cy="183" r="2"/>
+    </g>
+
+    <!-- 马路 -->
+    <rect x="42" y="190.8" width="280" height="107.7" fill="url(#shRoad)"/>
+    <rect x="42" y="190.8" width="280" height="2" fill="#facc15" fill-opacity="0.35"/>
+    <rect x="42" y="296.5" width="280" height="2" fill="#facc15" fill-opacity="0.35"/>
+    <g stroke="#e2e8f0" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="9 9">
+      <line x1="42" y1="212.3" x2="322" y2="212.3"/>
+      <line x1="42" y1="233.8" x2="322" y2="233.8"/>
+      <line x1="42" y1="255.3" x2="322" y2="255.3"/>
+      <line x1="42" y1="276.8" x2="322" y2="276.8"/>
+    </g>
+
+    <!-- 车辆 -->
+    <g>
+      <g>
+        <rect x="60" y="198" width="52" height="12" rx="4" fill="#38bdf8" stroke="#02060f" stroke-width="1"/>
+        <rect x="92" y="200" width="14" height="8" rx="3" fill="#081222"/>
+        <circle cx="64" cy="205" r="1.6" fill="#fef9c3"/>
+        <circle cx="108" cy="205" r="1.4" fill="#f87171"/>
+      </g>
+      <g>
+        <rect x="196" y="219" width="70" height="13" rx="4" fill="#f472b6" stroke="#02060f" stroke-width="1"/>
+        <rect x="202" y="221.5" width="16" height="8" rx="3" fill="#081222"/>
+        <circle cx="260" cy="225" r="1.6" fill="#fef9c3"/>
+        <circle cx="200" cy="225" r="1.4" fill="#f87171"/>
+      </g>
+      <g>
+        <rect x="104" y="241" width="48" height="12" rx="4" fill="#fbbf24" stroke="#02060f" stroke-width="1"/>
+        <rect x="108" y="243" width="13" height="8" rx="3" fill="#081222"/>
+        <circle cx="147" cy="247" r="1.6" fill="#fef9c3"/>
+        <circle cx="108" cy="247" r="1.4" fill="#f87171"/>
+      </g>
+      <g>
+        <rect x="238" y="263" width="58" height="12" rx="4" fill="#a3e635" stroke="#02060f" stroke-width="1"/>
+        <rect x="242" y="265" width="14" height="8" rx="3" fill="#081222"/>
+        <circle cx="291" cy="269" r="1.6" fill="#fef9c3"/>
+        <circle cx="242" cy="269" r="1.4" fill="#f87171"/>
+      </g>
+    </g>
+
+    <!-- 起点 -->
+    <rect x="42" y="298.5" width="280" height="21.5" fill="url(#shGrass)"/>
+    <g stroke="#a7f3d0" stroke-opacity="0.18" stroke-width="1">
+      <line x1="63.5" y1="300" x2="63.5" y2="320"/>
+      <line x1="85" y1="300" x2="85" y2="320"/>
+      <line x1="106.5" y1="300" x2="106.5" y2="320"/>
+      <line x1="128" y1="300" x2="128" y2="320"/>
+      <line x1="149.5" y1="300" x2="149.5" y2="320"/>
+      <line x1="171" y1="300" x2="171" y2="320"/>
+      <line x1="192.5" y1="300" x2="192.5" y2="320"/>
+      <line x1="214" y1="300" x2="214" y2="320"/>
+      <line x1="235.5" y1="300" x2="235.5" y2="320"/>
+      <line x1="257" y1="300" x2="257" y2="320"/>
+      <line x1="278.5" y1="300" x2="278.5" y2="320"/>
+      <line x1="300" y1="300" x2="300" y2="320"/>
+    </g>
+
+    <!-- 小跃（主角） -->
+    <g transform="translate(182 306)">
+      <ellipse cx="0" cy="14" rx="9" ry="2.6" fill="#02080f" opacity="0.45"/>
+      <path d="M-4 2C-13 1-16 7-17 12c6 0 10-1 14-5Z" fill="#2dd4bf" opacity="0.9"/>
+      <path d="M-6-9-3-15 1-9Z" fill="#fb923c"/>
+      <path d="M6-9 3-15-1-9Z" fill="#fb923c"/>
+      <circle cx="0" cy="0" r="8.6" fill="url(#shFrog)" stroke="#431407" stroke-width="1"/>
+      <ellipse cx="0" cy="3.4" rx="4.4" ry="3.4" fill="#fff7ed" opacity="0.92"/>
+      <circle cx="-3.1" cy="-2" r="2.8" fill="#f8fafc"/>
+      <circle cx="3.1" cy="-2" r="2.8" fill="#f8fafc"/>
+      <circle cx="-2.9" cy="-1.7" r="1.3" fill="#0f172a"/>
+      <circle cx="3.3" cy="-1.7" r="1.3" fill="#0f172a"/>
+      <rect x="-5.6" y="3" width="11.2" height="2.4" rx="1.2" fill="#14b8a6"/>
+      <ellipse cx="-3" cy="8" rx="2" ry="1.1" fill="#7c2d12"/>
+      <ellipse cx="3" cy="8" rx="2" ry="1.1" fill="#7c2d12"/>
+    </g>
+  </g>
+
+  <!-- 右侧文案 -->
+  <g filter="url(#shTitleGlow)">
+    <text x="360" y="128" fill="url(#shTitle)" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="46" font-weight="800" letter-spacing="3">街道穿越</text>
+  </g>
+  <text x="363" y="156" fill="#7c8ba8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" letter-spacing="6">STREET HOPPER</text>
+  <rect x="363" y="172" width="168" height="2" rx="1" fill="#fdba74" fill-opacity="0.55"/>
+
+  <text x="363" y="204" fill="#dbe5f7" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13">穿过霓虹车流，跃过浮木急流</text>
+  <text x="363" y="226" fill="#dbe5f7" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="13">把五个发光港湾一一填满</text>
+
+  <g font-family="'Segoe UI', 'PingFang SC', system-ui, sans-serif">
+    <rect x="363" y="248" width="70" height="24" rx="12" fill="#fdba74" fill-opacity="0.12" stroke="#fdba74" stroke-opacity="0.4"/>
+    <text x="398" y="264" fill="#fdba74" font-size="11" text-anchor="middle">3 条生命</text>
+    <rect x="441" y="248" width="66" height="24" rx="12" fill="#5eead4" fill-opacity="0.1" stroke="#5eead4" stroke-opacity="0.35"/>
+    <text x="474" y="264" fill="#9ff5e7" font-size="11" text-anchor="middle">5 个港湾</text>
+    <rect x="515" y="248" width="76" height="24" rx="12" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.4"/>
+    <text x="553" y="264" fill="#d8ccff" font-size="11" text-anchor="middle">关卡递增</text>
+  </g>
+
+  <text x="364" y="308" fill="#6b7a96" font-family="'PingFang SC', system-ui, sans-serif" font-size="11" letter-spacing="1.5">街机 · 动作 · 原创夜渡</text>
+
+  <!-- 罗盘 / 小装饰 -->
+  <g transform="translate(566 84)" opacity="0.9">
+    <circle r="26" fill="#0b1424" fill-opacity="0.8" stroke="#5eead4" stroke-opacity="0.3"/>
+    <circle r="18" fill="none" stroke="#5eead4" stroke-opacity="0.16"/>
+    <path d="M0-14 4 0 0 14-4 0Z" fill="#5eead4" fill-opacity="0.75"/>
+    <circle r="2.2" fill="#0b1424"/>
+  </g>
+
+  <g fill="#fde68a">
+    <path d="M338 66l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" opacity="0.85"/>
+    <path d="M612 190l1.6 4.6 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9-4.9-1.6 4.9-1.6Z" opacity="0.6"/>
+    <circle cx="606" cy="320" r="2" opacity="0.5"/>
+    <circle cx="344" cy="330" r="1.6" opacity="0.4"/>
+  </g>
+
+  <rect x="0.5" y="0.5" width="639" height="359" rx="26" fill="none" stroke="#5eead4" stroke-opacity="0.16"/>
+</svg>
