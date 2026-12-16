@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="像素涂色">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b15"/>
+      <stop offset="0.55" stop-color="#0d1428"/>
+      <stop offset="1" stop-color="#090f1f"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="0.5" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16233e"/>
+      <stop offset="1" stop-color="#0c1428"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+    <pattern id="pixelGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" rx="2" fill="#162036"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="92" cy="44" r="150" fill="#8b5cf6" opacity="0.22" filter="url(#soft)"/>
+  <circle cx="590" cy="320" r="170" fill="#22d3ee" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="330" cy="346" r="120" fill="#ff6b81" opacity="0.1" filter="url(#soft)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="48" y="150" font-size="56" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">像素涂色</text>
+    <text x="50" y="187" font-size="14" letter-spacing="5" fill="#93a6c4">PIXEL COLORING</text>
+    <text x="50" y="222" font-size="16" fill="#c3d0e6">选色 · 涂格 · 拼出你的像素画</text>
+    <text x="50" y="300" font-size="12" letter-spacing="2" fill="#7f92b3">12 幅原创作品 · 12×12 到 24×24</text>
+  </g>
+
+  <g>
+    <rect x="352" y="52" width="240" height="240" rx="22" fill="url(#boardGrad)" stroke="#3b4a6e" stroke-width="2"/>
+    <rect x="352" y="52" width="240" height="240" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="6"/>
+
+    <g transform="translate(372 72)">
+      <rect width="200" height="200" rx="10" fill="url(#pixelGrid)"/>
+
+      <g fill="#ff6b81">
+        <rect x="40" y="20" width="38" height="18" rx="3"/>
+        <rect x="120" y="20" width="38" height="18" rx="3"/>
+        <rect x="20" y="40" width="158" height="18" rx="3"/>
+        <rect x="0" y="60" width="198" height="18" rx="3"/>
+        <rect x="0" y="80" width="198" height="18" rx="3"/>
+        <rect x="20" y="100" width="158" height="18" rx="3"/>
+        <rect x="40" y="120" width="118" height="18" rx="3"/>
+        <rect x="60" y="140" width="78" height="18" rx="3"/>
+        <rect x="80" y="160" width="38" height="18" rx="3"/>
+      </g>
+
+      <g fill="#ffd6e0">
+        <rect x="80" y="40" width="38" height="18" rx="3"/>
+        <rect x="40" y="60" width="38" height="18" rx="3"/>
+        <rect x="20" y="80" width="18" height="18" rx="3"/>
+        <rect x="100" y="120" width="18" height="18" rx="3"/>
+        <rect x="60" y="140" width="18" height="18" rx="3"/>
+      </g>
+
+      <g fill="#162036">
+        <rect x="80" y="100" width="18" height="18" rx="3"/>
+        <rect x="140" y="80" width="18" height="18" rx="3"/>
+        <rect x="60" y="140" width="18" height="18" rx="3"/>
+        <rect x="120" y="40" width="18" height="18" rx="3"/>
+      </g>
+
+      <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="700" fill="#8fa0bd" text-anchor="middle">
+        <text x="89" y="113">1</text>
+        <text x="149" y="93">2</text>
+        <text x="69" y="153">1</text>
+        <text x="129" y="53">1</text>
+      </g>
+    </g>
+
+    <g transform="translate(372 306)">
+      <rect width="200" height="24" rx="12" fill="#0c1428" stroke="#2c3b5c" stroke-width="1"/>
+      <circle cx="16" cy="12" r="7" fill="#ff6b81"/>
+      <circle cx="38" cy="12" r="7" fill="#ffd6e0"/>
+      <circle cx="60" cy="12" r="7" fill="#ffd166"/>
+      <circle cx="82" cy="12" r="7" fill="#67e8f9"/>
+      <text x="104" y="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="1.5" fill="#7f92b3">SELECT A COLOR</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M54 264 q18 8 36 0" stroke="#a78bfa" stroke-width="3" filter="url(#glow)"/>
+    <path d="M100 274 q20 -10 40 0" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="M150 264 q16 8 32 0" stroke="#ffd166" stroke-width="2.5" filter="url(#glow)"/>
+  </g>
+  <circle cx="48" cy="264" r="3.4" fill="#ff6b81" opacity="0.9"/>
+  <circle cx="196" cy="272" r="2.8" fill="#22d3ee" opacity="0.8"/>
+  <circle cx="246" cy="250" r="2.2" fill="#ffd166" opacity="0.8"/>
+</svg>
