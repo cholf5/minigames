@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="数字侦探：在档案室中用 A/B 反馈破解不重复的秘密数字">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090b08" />
+      <stop offset="0.5" stop-color="#12150e" />
+      <stop offset="1" stop-color="#070906" />
+    </linearGradient>
+    <radialGradient id="brassGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d8ad5c" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#d8ad5c" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="greenGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5d7a46" stop-opacity="0.26" />
+      <stop offset="1" stop-color="#5d7a46" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0" stop-color="#fff2cc" />
+      <stop offset="0.5" stop-color="#e9c473" />
+      <stop offset="1" stop-color="#b98a32" />
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#b28c4d" />
+      <stop offset="0.5" stop-color="#9a763c" />
+      <stop offset="1" stop-color="#7c5c2c" />
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f8efd9" />
+      <stop offset="0.6" stop-color="#efe2c2" />
+      <stop offset="1" stop-color="#dfcda6" />
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5d894" />
+      <stop offset="0.45" stop-color="#d3a64f" />
+      <stop offset="1" stop-color="#8f6420" />
+    </linearGradient>
+    <radialGradient id="glass" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f7fbff" stop-opacity="0.34" />
+      <stop offset="0.55" stop-color="#b9d5df" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#0d1a18" stop-opacity="0.16" />
+    </radialGradient>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.4" r="1" fill="#f2ead6" fill-opacity="0.07" />
+    </pattern>
+    <pattern id="ruled" width="240" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 19.5 H240" stroke="#8b7448" stroke-opacity="0.22" stroke-width="1" />
+    </pattern>
+    <filter id="folderShadow" x="-30%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+    <filter id="paperShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#3a2a12" flood-opacity="0.45" />
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)" />
+  <ellipse cx="180" cy="40" rx="260" ry="170" fill="url(#brassGlow)" />
+  <ellipse cx="620" cy="330" rx="240" ry="170" fill="url(#greenGlow)" />
+  <rect width="640" height="360" fill="url(#grain)" />
+  <rect width="640" height="360" fill="url(#ruled)" opacity="0.35" />
+
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+    <text x="40" y="70" font-size="35" font-weight="800" letter-spacing="3" fill="url(#goldText)">
+      数字侦探
+    </text>
+    <text x="40" y="94" font-size="11" fill="#b6ab8e" letter-spacing="2.6">
+      DIGIT DETECTIVE · BULLS &amp; COWS
+    </text>
+    <rect x="40" y="106" width="86" height="22" rx="11" fill="#171a12" stroke="#4a432f" />
+    <text x="83" y="121" font-size="10" fill="#cfb87e" letter-spacing="1.6" text-anchor="middle">
+      益智 · 休闲
+    </text>
+
+    <!-- A evidence tag -->
+    <g transform="translate(40 144) rotate(-5)">
+      <rect width="112" height="54" rx="9" fill="#161a13" stroke="#e06a57" stroke-opacity="0.62" />
+      <rect x="0.5" y="0.5" width="111" height="53" rx="8.5" fill="none" stroke="#000000" stroke-opacity="0.3" />
+      <text x="14" y="38" font-size="30" font-weight="900" fill="#ef7a66">A</text>
+      <text x="46" y="27" font-size="11" font-weight="700" fill="#f3e6c8">位置正确</text>
+      <text x="46" y="43" font-size="9" fill="#9f9279" letter-spacing="1">BULL · IN PLACE</text>
+      <circle cx="98" cy="15" r="3.4" fill="#e06a57" />
+    </g>
+
+    <!-- B evidence tag -->
+    <g transform="translate(128 214) rotate(4)">
+      <rect width="118" height="54" rx="9" fill="#161a13" stroke="#e6b45f" stroke-opacity="0.58" />
+      <text x="14" y="38" font-size="30" font-weight="900" fill="#eec06f">B</text>
+      <text x="46" y="27" font-size="11" font-weight="700" fill="#f3e6c8">数字对位置错</text>
+      <text x="46" y="43" font-size="9" fill="#9f9279" letter-spacing="1">COW · MISPLACED</text>
+      <circle cx="104" cy="15" r="3.4" fill="#e6b45f" />
+    </g>
+
+    <text x="40" y="322" font-size="12" fill="#c9bea1" letter-spacing="0.4">
+      3–5 位不重复数字 ·
+      <tspan fill="#e9c473" font-weight="700">有限次推理</tspan>
+      ，锁定全部位置即可结案
+    </text>
+
+    <!-- dossier folder -->
+    <g transform="translate(288 34) rotate(-3.5 150 140)" filter="url(#folderShadow)">
+      <path d="M16 0 H118 L132 18 H16 Z" fill="#8c6c37" />
+      <rect y="12" width="300" height="286" rx="16" fill="url(#folder)" stroke="#c7a260" stroke-opacity="0.45" />
+      <path d="M0 40 H300" stroke="#5f451d" stroke-opacity="0.35" stroke-width="2" />
+
+      <g filter="url(#paperShadow)">
+        <rect x="18" y="26" width="264" height="244" rx="8" fill="url(#paper)" />
+        <path d="M262 26 L282 46 V52 L262 32 Z" fill="#d8c69e" opacity="0.7" />
+      </g>
+
+      <g transform="translate(18 26)">
+        <text x="16" y="28" font-size="8.5" fill="#8b7448" letter-spacing="2.2">CASE FILE // NO. 042</text>
+        <text x="16" y="50" font-size="17" font-weight="800" fill="#2c2417" letter-spacing="1.2">秘密数字档案</text>
+        <path d="M16 59 H248" stroke="#8b7448" stroke-opacity="0.4" stroke-width="1.2" />
+
+        <!-- digit slots -->
+        <g transform="translate(16 72)">
+          <g>
+            <rect width="46" height="60" rx="7" fill="#fdf8ea" stroke="#b9a174" />
+            <text x="23" y="43" font-size="30" font-weight="800" fill="#3a2f1e" text-anchor="middle">7</text>
+          </g>
+          <g transform="translate(58 0)">
+            <rect width="46" height="60" rx="7" fill="#e8dcc0" stroke="#b9a174" stroke-dasharray="4 3" />
+            <text x="23" y="42" font-size="28" font-weight="800" fill="#9b8965" text-anchor="middle">?</text>
+          </g>
+          <g transform="translate(116 0)">
+            <rect width="46" height="60" rx="7" fill="#fdf8ea" stroke="#b9a174" />
+            <text x="23" y="43" font-size="30" font-weight="800" fill="#3a2f1e" text-anchor="middle">3</text>
+          </g>
+          <g transform="translate(174 0)">
+            <rect width="46" height="60" rx="7" fill="#e8dcc0" stroke="#b9a174" stroke-dasharray="4 3" />
+            <text x="23" y="42" font-size="28" font-weight="800" fill="#9b8965" text-anchor="middle">?</text>
+          </g>
+        </g>
+
+        <!-- feedback badges -->
+        <g transform="translate(16 146)">
+          <rect width="54" height="26" rx="13" fill="#f3ded8" stroke="#b64834" stroke-opacity="0.5" />
+          <text x="27" y="18" font-size="11" font-weight="800" fill="#9a3221" text-anchor="middle">A 2</text>
+          <rect x="62" width="54" height="26" rx="13" fill="#f4e8c9" stroke="#a97a25" stroke-opacity="0.5" />
+          <text x="89" y="18" font-size="11" font-weight="800" fill="#7a5410" text-anchor="middle">B 1</text>
+          <text x="126" y="18" font-size="8.5" fill="#8b7448">反馈</text>
+        </g>
+
+        <!-- ruled notes -->
+        <g transform="translate(16 188)">
+          <path d="M0 8 H248 M0 24 H226 M0 40 H238 M0 56 H180" stroke="#8b7448" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <text x="16" y="230" font-size="8" fill="#8b7448" letter-spacing="1.4">
+          DIGITS ARE UNIQUE · LEADING ZERO ALLOWED
+        </text>
+      </g>
+
+      <!-- confidential stamp -->
+      <g transform="translate(206 4) rotate(9)">
+        <rect width="82" height="27" rx="4" fill="none" stroke="#a62c1c" stroke-width="2.2" opacity="0.82" />
+        <text x="41" y="19" font-size="13" font-weight="800" fill="#a62c1c" letter-spacing="5" text-anchor="middle" opacity="0.88">
+          机密
+        </text>
+      </g>
+    </g>
+
+    <!-- magnifier -->
+    <g transform="translate(486 226) rotate(-16)">
+      <path d="M36 36 L78 78" stroke="url(#brass)" stroke-width="17" stroke-linecap="round" />
+      <path d="M36 36 L78 78" stroke="#5b3f14" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
+      <circle cx="0" cy="0" r="58" fill="url(#glass)" stroke="url(#brass)" stroke-width="10" />
+      <circle cx="0" cy="0" r="63" fill="none" stroke="#4a3410" stroke-opacity="0.55" stroke-width="2" />
+      <path d="M-38 -24 A46 46 0 0 1 -10 -47" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+      <text x="0" y="14" font-size="40" font-weight="900" fill="#2c2417" text-anchor="middle" opacity="0.82">?</text>
+      <circle cx="-24" cy="-30" r="4" fill="#ffffff" opacity="0.45" />
+    </g>
+
+    <!-- brass seal -->
+    <g transform="translate(576 62) rotate(8)" filter="url(#softGlow)">
+      <circle r="30" fill="url(#brass)" />
+      <circle r="24" fill="none" stroke="#5b3f14" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="2 3" />
+      <text x="0" y="4" font-size="14" font-weight="900" fill="#3a2808" text-anchor="middle">B&amp;C</text>
+      <text x="0" y="17" font-size="5.5" fill="#5b3f14" letter-spacing="1.1" text-anchor="middle">CASE SEAL</text>
+    </g>
+  </g>
+</svg>
