@@ -1,0 +1,689 @@
+/* Reversi — custom emerald board with a compact, responsive HUD. */
+
+.reversi-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e6f2ee;
+  background: radial-gradient(120% 95% at 50% 0%, #102923 0%, #07110f 55%, #040a0c 100%);
+}
+
+.reversi-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  padding: 8px;
+}
+
+.reversi-panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 6px;
+  width: 100%;
+  max-width: 580px;
+}
+
+.reversi-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reversi-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reversi-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #a7f3d0 0%, #34d399 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reversi-subtitle {
+  flex-shrink: 0;
+  color: #6f938b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .reversi-title {
+    font-size: 26px;
+  }
+}
+
+.reversi-stats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #9fc0b8;
+  white-space: nowrap;
+}
+
+.reversi-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 1px solid rgba(190, 242, 220, 0.12);
+  border-radius: 8px;
+  background: rgba(190, 242, 220, 0.06);
+  line-height: 1.4;
+}
+
+.reversi-stat b {
+  font-variant-numeric: tabular-nums;
+}
+
+.reversi-stat-win {
+  color: #6ee7b7;
+}
+
+.reversi-stat-loss {
+  color: #fda4af;
+}
+
+.reversi-stat-draw {
+  color: #7dd3fc;
+}
+
+.reversi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.reversi-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(190, 242, 220, 0.12);
+  border-radius: 10px;
+  background: rgba(2, 12, 10, 0.55);
+}
+
+.reversi-seg-btn {
+  padding: 4px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #93b3ab;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+
+.reversi-seg-btn:hover {
+  color: #e6f2ee;
+  background: rgba(190, 242, 220, 0.08);
+}
+
+.reversi-seg-btn-active,
+.reversi-seg-btn-active:hover {
+  background: linear-gradient(180deg, #34d399, #0f9d76);
+  color: #04130f;
+  box-shadow: 0 1px 8px rgba(52, 211, 153, 0.35);
+}
+
+.reversi-seg-btn:focus-visible,
+.reversi-btn:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 1px;
+}
+
+.reversi-scoreline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 2px;
+}
+
+.reversi-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #c8ded8;
+  font-variant-numeric: tabular-nums;
+}
+
+.reversi-side b {
+  font-size: 13px;
+}
+
+.reversi-mini-disc {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reversi-mini-black {
+  background: radial-gradient(circle at 34% 30%, #7c8b9c, #1a222d 62%, #04070b);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+.reversi-mini-white {
+  background: radial-gradient(circle at 34% 30%, #ffffff, #eef2f7 58%, #a9b7c7);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.reversi-scorebar {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f2f6fa, #c6d2df);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.reversi-scorebar-black {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, #3c4a5b, #060b11);
+  transition: width 0.3s ease;
+}
+
+.reversi-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 20px;
+  font-size: 12px;
+  color: #a9c7c0;
+}
+
+.reversi-turn-disc {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.reversi-turn-draw {
+  background: linear-gradient(135deg, #1a222d 0 50%, #eef2f7 50% 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.reversi-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reversi-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 1px;
+}
+
+.reversi-thinking i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: reversi-dot 900ms infinite ease-in-out;
+}
+
+.reversi-thinking i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.reversi-thinking i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes reversi-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.reversi-skip {
+  padding: 1px 6px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.reversi-moves {
+  margin-left: auto;
+  color: #73968e;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.reversi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reversi-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(190, 242, 220, 0.14);
+  border-radius: 10px;
+  background: rgba(190, 242, 220, 0.07);
+  color: #e6f2ee;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    transform 0.08s,
+    opacity 0.12s;
+}
+
+.reversi-btn:hover:not(:disabled) {
+  background: rgba(190, 242, 220, 0.13);
+}
+
+.reversi-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.reversi-btn:disabled {
+  opacity: 0.38;
+}
+
+.reversi-btn-on {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.16);
+  color: #a7f3d0;
+}
+
+.reversi-btn-primary {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.98), rgba(13, 148, 112, 0.98));
+  color: #04130f;
+}
+
+.reversi-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #6ee7b7, #10b981);
+}
+
+.reversi-board-wrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.reversi-board-frame {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #082a23;
+  box-shadow:
+    0 20px 46px -18px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(167, 243, 208, 0.1),
+    0 0 40px -12px rgba(52, 211, 153, 0.22);
+}
+
+.reversi-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.reversi-canvas:focus-visible {
+  outline: 2px solid rgba(52, 211, 153, 0.85);
+  outline-offset: -2px;
+}
+
+.reversi-canvas-idle {
+  cursor: default;
+}
+
+.reversi-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(2, 10, 9, 0.58);
+  backdrop-filter: blur(2px);
+  animation: reversi-fade 180ms ease-out;
+}
+
+.reversi-result-card {
+  width: min(276px, 100%);
+  padding: 16px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 16px;
+  background: rgba(9, 24, 21, 0.97);
+  text-align: center;
+  color: #ecfdf5;
+  box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.8);
+  animation: reversi-pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.reversi-result-disc {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.reversi-result-disc.reversi-mini-black,
+.reversi-result-disc.reversi-mini-white {
+  width: 36px;
+  height: 36px;
+}
+
+.reversi-result-draw {
+  background: linear-gradient(135deg, #1a222d 0 50%, #eef2f7 50% 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.reversi-result-title {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #a7f3d0;
+}
+
+.reversi-result-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #9fc0b8;
+}
+
+.reversi-result-scores {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #c8ded8;
+}
+
+.reversi-result-scores b {
+  font-size: 22px;
+  font-weight: 800;
+  color: #f0fdfa;
+  font-variant-numeric: tabular-nums;
+}
+
+.reversi-result-sep {
+  color: #587a72;
+}
+
+.reversi-result-meta {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #7fa39a;
+}
+
+.reversi-result-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.reversi-result-primary,
+.reversi-result-secondary {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.12s,
+    transform 0.08s;
+}
+
+.reversi-result-primary {
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: linear-gradient(180deg, #34d399, #0d9b74);
+  color: #04130f;
+}
+
+.reversi-result-primary:hover {
+  background: linear-gradient(180deg, #6ee7b7, #10b981);
+}
+
+.reversi-result-secondary {
+  border: 1px solid rgba(190, 242, 220, 0.2);
+  background: rgba(190, 242, 220, 0.07);
+  color: #d6ece5;
+}
+
+.reversi-result-secondary:hover {
+  background: rgba(190, 242, 220, 0.13);
+}
+
+.reversi-result-primary:active,
+.reversi-result-secondary:active {
+  transform: scale(0.97);
+}
+
+@keyframes reversi-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reversi-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Narrow phones: tighten spacing so the board keeps a comfortable size. */
+@media (max-width: 380px) {
+  .reversi-shell {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .reversi-title {
+    font-size: 19px;
+  }
+
+  .reversi-subtitle {
+    display: none;
+  }
+
+  .reversi-stats {
+    font-size: 10px;
+  }
+
+  .reversi-seg-btn {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .reversi-btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .reversi-status-row {
+    font-size: 11px;
+  }
+}
+
+/* Short landscape viewports: side panel + board side by side. */
+@media (orientation: landscape) and (max-height: 620px) {
+  .reversi-shell {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 8px;
+  }
+
+  .reversi-panel {
+    width: min(238px, 37vw);
+    max-width: none;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  .reversi-board-wrap {
+    flex: 1;
+    height: 100%;
+  }
+
+  .reversi-title {
+    font-size: 20px;
+  }
+
+  .reversi-subtitle {
+    display: none;
+  }
+}
+
+/* Very short landscape (e.g. 480×320): compact the panel so every control stays visible. */
+@media (orientation: landscape) and (max-height: 420px) {
+  .reversi-shell {
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  .reversi-panel {
+    width: min(228px, 44vw);
+    gap: 4px;
+  }
+
+  .reversi-title {
+    font-size: 17px;
+  }
+
+  .reversi-stats {
+    font-size: 9px;
+  }
+
+  .reversi-stat {
+    padding: 1px 4px;
+  }
+
+  .reversi-controls {
+    gap: 4px;
+  }
+
+  .reversi-seg {
+    padding: 1px;
+  }
+
+  .reversi-seg-btn {
+    padding: 2px 6px;
+    font-size: 10.5px;
+  }
+
+  .reversi-scoreline {
+    padding: 1px 0;
+  }
+
+  .reversi-mini-disc,
+  .reversi-turn-disc {
+    width: 12px;
+    height: 12px;
+  }
+
+  .reversi-status-row {
+    gap: 4px;
+    min-height: 16px;
+    font-size: 10.5px;
+  }
+
+  .reversi-moves {
+    font-size: 9.5px;
+  }
+
+  .reversi-actions {
+    gap: 4px;
+  }
+
+  .reversi-btn {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reversi-thinking i,
+  .reversi-overlay,
+  .reversi-result-card {
+    animation: none;
+  }
+
+  .reversi-scorebar-black {
+    transition: none;
+  }
+}
