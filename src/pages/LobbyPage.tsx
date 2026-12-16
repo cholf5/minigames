@@ -16,7 +16,12 @@ import type { GameMetadata } from '../core/GameModule';
 import { recentPlays, type RecentPlay } from '../core/RecentPlays';
 import { formatRelativeTime } from '../core/time';
 import { CATEGORIES, type CategoryId } from '../games/categories';
-import { describeFilters, filterGames, normalizeQuery } from '../games/filterGames';
+import {
+  countGamesByCategory,
+  describeFilters,
+  filterGames,
+  normalizeQuery,
+} from '../games/filterGames';
 import { gameRegistry } from '../games/registry';
 
 function SectionHeading({
@@ -90,6 +95,8 @@ export function LobbyPage() {
     () => allGames.filter((game) => favoriteSet.has(game.id)).length,
     [allGames, favoriteSet],
   );
+
+  const categoryCounts = useMemo(() => countGamesByCategory(allGames), [allGames]);
 
   const filteredGames = useMemo(
     () =>
@@ -239,13 +246,20 @@ export function LobbyPage() {
               type="button"
               aria-pressed={activeCategory === null}
               onClick={() => setActiveCategory(null)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
                 activeCategory === null
                   ? 'border-transparent bg-accent text-white shadow-md shadow-accent/25'
                   : 'border-border bg-surface text-muted hover:border-accent/40 hover:text-fg'
               }`}
             >
               全部
+              <span
+                className={`ml-1.5 rounded-full px-1.5 text-[11px] leading-4 ${
+                  activeCategory === null ? 'bg-white/20 text-white' : 'bg-surface-2 text-muted'
+                }`}
+              >
+                {allGames.length}
+              </span>
             </button>
             {CATEGORIES.map((category) => {
               const active = activeCategory === category.id;
@@ -255,13 +269,20 @@ export function LobbyPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setActiveCategory(active ? null : category.id)}
-                  className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     active
                       ? 'border-transparent bg-accent text-white shadow-md shadow-accent/25'
                       : 'border-border bg-surface text-muted hover:border-accent/40 hover:text-fg'
                   }`}
                 >
                   {category.label}
+                  <span
+                    className={`ml-1.5 rounded-full px-1.5 text-[11px] leading-4 ${
+                      active ? 'bg-white/20 text-white' : 'bg-surface-2 text-muted'
+                    }`}
+                  >
+                    {categoryCounts[category.id]}
+                  </span>
                   <span className="ml-1 hidden text-[11px] opacity-70 sm:inline">
                     {category.name}
                   </span>

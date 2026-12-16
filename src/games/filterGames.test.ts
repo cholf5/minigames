@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { makeMetadata } from '../test/helpers';
-import { describeFilters, filterGames, hasActiveFilters, normalizeQuery } from './filterGames';
+import {
+  countGamesByCategory,
+  describeFilters,
+  filterGames,
+  hasActiveFilters,
+  normalizeQuery,
+} from './filterGames';
 
 const games = [
   makeMetadata('snake', {
@@ -21,6 +27,40 @@ const games = [
 ];
 
 const ids = (list: { id: string }[]) => list.map((game) => game.id);
+
+describe('countGamesByCategory', () => {
+  it('counts every category once per game and ignores unknown categories', () => {
+    expect(countGamesByCategory(games)).toEqual({
+      arcade: 2,
+      puzzle: 2,
+      action: 0,
+      strategy: 0,
+      casual: 0,
+      classic: 2,
+    });
+
+    const duplicated = makeMetadata('dup', { category: ['arcade', 'arcade', 'unknown'] });
+    expect(countGamesByCategory([duplicated])).toEqual({
+      arcade: 1,
+      puzzle: 0,
+      action: 0,
+      strategy: 0,
+      casual: 0,
+      classic: 0,
+    });
+  });
+
+  it('returns zero counts for an empty catalogue', () => {
+    expect(countGamesByCategory([])).toEqual({
+      arcade: 0,
+      puzzle: 0,
+      action: 0,
+      strategy: 0,
+      casual: 0,
+      classic: 0,
+    });
+  });
+});
 
 describe('filterGames', () => {
   it('returns all games without filters', () => {

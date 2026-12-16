@@ -77,7 +77,9 @@ export function AchievementToasts() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed inset-x-3 bottom-3 z-[60] flex flex-col items-end gap-2 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[22rem]"
+      // Layout lives in .achievement-toasts: phones and touch tablets dock under the sticky
+      // header, pointer devices use the bottom-right corner above the safe area.
+      className="achievement-toasts"
     >
       {items.map((item) => (
         <div

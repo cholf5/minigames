@@ -1,5 +1,20 @@
 import type { GameMetadata } from '../core/GameModule';
-import { getCategory } from './categories';
+import { CATEGORIES, getCategory, isCategoryId, type CategoryId } from './categories';
+
+export type CategoryCounts = Record<CategoryId, number>;
+
+/** Count games per category; a game listed twice in one category is counted once. */
+export function countGamesByCategory(games: readonly GameMetadata[]): CategoryCounts {
+  const counts = Object.fromEntries(
+    CATEGORIES.map((category) => [category.id, 0]),
+  ) as CategoryCounts;
+  for (const game of games) {
+    for (const id of new Set(game.category)) {
+      if (isCategoryId(id)) counts[id] += 1;
+    }
+  }
+  return counts;
+}
 
 export interface GameFilterOptions {
   query?: string;
