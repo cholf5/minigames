@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="霓虹蛇王">
+  <defs>
+    <linearGradient id="sa-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#03060d"/>
+      <stop offset="0.55" stop-color="#070b19"/>
+      <stop offset="1" stop-color="#0c0822"/>
+    </linearGradient>
+    <linearGradient id="sa-panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061017"/>
+      <stop offset="0.5" stop-color="#080c1f"/>
+      <stop offset="1" stop-color="#0e0924"/>
+    </linearGradient>
+    <linearGradient id="sa-title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9f99d"/>
+      <stop offset="0.55" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="sa-snake" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfccb"/>
+      <stop offset="0.45" stop-color="#a3e635"/>
+      <stop offset="0.8" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="sa-food" cx="0.35" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#fff1f2"/>
+      <stop offset="0.45" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#9f1239"/>
+    </radialGradient>
+    <radialGradient id="sa-gold" cx="0.5" cy="0.45" r="0.8">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="sa-block" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7f1d1d"/>
+      <stop offset="0.6" stop-color="#4c0519"/>
+      <stop offset="1" stop-color="#311252"/>
+    </linearGradient>
+    <filter id="sa-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="sa-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#2dd4bf" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+    <pattern id="sa-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sa-bg)"/>
+  <rect width="640" height="360" fill="url(#sa-dots)"/>
+  <circle cx="70" cy="30" r="150" fill="#a3e635" opacity="0.12"/>
+  <circle cx="600" cy="340" r="170" fill="#818cf8" opacity="0.16"/>
+
+  <!-- Left copy -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="48" y="62" fill="#a3e635" font-size="12" font-weight="700" letter-spacing="4">ARCADE · ACTION</text>
+    <text x="46" y="132" fill="url(#sa-title)" font-size="56" font-weight="900" letter-spacing="2">霓虹蛇王</text>
+    <text x="48" y="166" fill="#94a3b8" font-size="13" font-weight="700" letter-spacing="4">NEON SNAKE ARENA</text>
+    <text x="48" y="210" fill="#dbe4f0" font-size="14" font-weight="600">穿屏环绕 · 越长越快 · 别咬到自己</text>
+    <text x="48" y="236" fill="#94a3b8" font-size="12.5">金色果实冲刺加分，紫色护盾抵挡一次撞击</text>
+
+    <g>
+      <rect x="48" y="266" width="100" height="34" rx="10" fill="#0b1420" stroke="#a3e635" stroke-opacity="0.4"/>
+      <text x="98" y="287" fill="#ecfccb" font-size="12" font-weight="700" text-anchor="middle">珊瑚果实 +10</text>
+      <rect x="158" y="266" width="100" height="34" rx="10" fill="#150f24" stroke="#fbbf24" stroke-opacity="0.45"/>
+      <text x="208" y="287" fill="#fef3c7" font-size="12" font-weight="700" text-anchor="middle">金色果实 +50</text>
+      <rect x="268" y="266" width="78" height="34" rx="10" fill="#140f24" stroke="#c084fc" stroke-opacity="0.5"/>
+      <text x="307" y="287" fill="#f3e8ff" font-size="12" font-weight="700" text-anchor="middle">护盾 ×1</text>
+    </g>
+
+    <g>
+      <text x="48" y="332" fill="#64748b" font-size="10" font-weight="700" letter-spacing="2">BEST SCORE</text>
+      <text x="132" y="333" fill="#f8fafc" font-size="16" font-weight="800">24,680</text>
+      <text x="216" y="332" fill="#64748b" font-size="10" font-weight="700" letter-spacing="2">LENGTH</text>
+      <text x="288" y="333" fill="#2dd4bf" font-size="16" font-weight="800">48</text>
+    </g>
+  </g>
+
+  <!-- Arena panel -->
+  <g transform="translate(340 14)">
+    <rect x="0" y="0" width="272" height="320" rx="24" fill="url(#sa-panel)" stroke="#a3e635" stroke-opacity="0.4"/>
+    <rect x="5" y="5" width="262" height="310" rx="20" fill="url(#sa-grid)"/>
+    <rect x="5" y="5" width="262" height="310" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+
+    <!-- corner brackets -->
+    <g stroke="#c084fc" stroke-opacity="0.75" stroke-width="2" fill="none">
+      <path d="M16 44 L16 16 L44 16"/>
+      <path d="M228 16 L256 16 L256 44"/>
+      <path d="M16 276 L16 304 L44 304"/>
+      <path d="M228 304 L256 304 L256 276"/>
+    </g>
+
+    <!-- HUD chips -->
+    <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+      <rect x="22" y="22" width="76" height="26" rx="8" fill="#050a14" fill-opacity="0.85" stroke="#a3e635" stroke-opacity="0.3"/>
+      <text x="32" y="39" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="1">SCORE</text>
+      <text x="70" y="40" fill="#ecfccb" font-size="13" font-weight="800">1,240</text>
+      <rect x="106" y="22" width="66" height="26" rx="8" fill="#050a14" fill-opacity="0.85" stroke="#2dd4bf" stroke-opacity="0.3"/>
+      <text x="116" y="39" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="1">LEN</text>
+      <text x="142" y="40" fill="#99f6e4" font-size="13" font-weight="800">26</text>
+      <rect x="180" y="22" width="70" height="26" rx="8" fill="#050a14" fill-opacity="0.85" stroke="#818cf8" stroke-opacity="0.35"/>
+      <text x="190" y="39" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="1">SPEED</text>
+      <text x="228" y="40" fill="#c7d2fe" font-size="12" font-weight="800">×1.6</text>
+    </g>
+
+    <!-- Obstacle blocks -->
+    <g filter="url(#sa-glow)">
+      <g transform="translate(46 190)">
+        <rect width="38" height="38" rx="8" fill="url(#sa-block)" stroke="#fb7185" stroke-opacity="0.85"/>
+        <path d="M4 34 L26 4 M14 38 L38 10" stroke="#f43f5e" stroke-opacity="0.25" stroke-width="3"/>
+      </g>
+      <g transform="translate(168 232)">
+        <rect width="34" height="34" rx="8" fill="url(#sa-block)" stroke="#fb7185" stroke-opacity="0.85"/>
+        <path d="M4 30 L22 4 M12 34 L34 8" stroke="#f43f5e" stroke-opacity="0.25" stroke-width="3"/>
+      </g>
+    </g>
+
+    <!-- Food -->
+    <g filter="url(#sa-glow)">
+      <circle cx="214" cy="86" r="16" fill="#fb7185" opacity="0.18"/>
+      <circle cx="214" cy="86" r="9" fill="url(#sa-food)"/>
+      <circle cx="211" cy="83" r="2.2" fill="#ffffff" opacity="0.9"/>
+      <path d="M214 77 L214 70" stroke="#fb7185" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Gold fruit -->
+    <g transform="translate(74 86)" filter="url(#sa-glow)">
+      <circle r="19" fill="#fbbf24" opacity="0.16"/>
+      <path d="M0 -13 L3.8 -4.1 L13.4 -4.1 L5.7 2 L8.5 11 L0 5.6 L-8.5 11 L-5.7 2 L-13.4 -4.1 L-3.8 -4.1 Z" fill="url(#sa-gold)" stroke="#fff7ed" stroke-opacity="0.7"/>
+    </g>
+
+    <!-- Snake body -->
+    <g filter="url(#sa-glow)" stroke="none">
+      <circle cx="118" cy="268" r="10" fill="#6366f1"/>
+      <circle cx="139" cy="264" r="10.5" fill="#6d6cf5"/>
+      <circle cx="159" cy="254" r="11" fill="#4fb6e0"/>
+      <circle cx="175" cy="238" r="11" fill="#35cbb8"/>
+      <circle cx="185" cy="218" r="11" fill="#2dd4bf"/>
+      <circle cx="189" cy="196" r="11" fill="#4edc9d"/>
+      <circle cx="187" cy="174" r="11" fill="#76e776"/>
+      <circle cx="181" cy="153" r="11" fill="#8fee66"/>
+      <circle cx="171" cy="134" r="11" fill="#a3e635"/>
+      <circle cx="156" cy="119" r="11" fill="#b6ef4d"/>
+      <circle cx="138" cy="110" r="11.5" fill="#c8f56b"/>
+      <circle cx="120" cy="107" r="12" fill="#d9f99d"/>
+    </g>
+
+    <!-- Head -->
+    <g transform="translate(120 107)" filter="url(#sa-glow)">
+      <circle r="15" fill="url(#sa-snake)"/>
+      <circle cx="-7" cy="-5" r="4" fill="#f8fafc"/>
+      <circle cx="-9" cy="-5" r="1.9" fill="#0b1120"/>
+      <circle cx="3" cy="-9" r="4" fill="#f8fafc"/>
+      <circle cx="1" cy="-9" r="1.9" fill="#0b1120"/>
+      <path d="M-15 4 L-26 7 M-26 7 L-30 3 M-26 7 L-30 11" stroke="#fb7185" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Shield pickup -->
+    <g transform="translate(216 168)" filter="url(#sa-glow)">
+      <circle r="18" fill="#c084fc" opacity="0.18"/>
+      <path d="M0 -11 L10 -6 L10 2 Q0 12 -10 2 L-10 -6 Z" fill="#311252" stroke="#c084fc" stroke-width="2"/>
+      <path d="M-4 0 L0 4 L5 -3" stroke="#f3e8ff" stroke-width="1.6" fill="none"/>
+    </g>
+
+    <text x="136" y="316" fill="#64748b" font-size="9" font-weight="700" letter-spacing="3" text-anchor="middle" font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">WRAP · GROW · SURVIVE</text>
+  </g>
+</svg>
