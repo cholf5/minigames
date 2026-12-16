@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="诗词填空：墨色夜空下的宣纸诗笺，竖排唐诗名句与朱砂印章">
+  <defs>
+    <linearGradient id="pfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08110e" />
+      <stop offset="0.55" stop-color="#101d18" />
+      <stop offset="1" stop-color="#0a1411" />
+    </linearGradient>
+    <radialGradient id="pfJadeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5b9476" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#5b9476" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pfCinnabarGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b8543a" stop-opacity="0.26" />
+      <stop offset="1" stop-color="#b8543a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pfPaper" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#f4ecd9" />
+      <stop offset="0.55" stop-color="#ece2cb" />
+      <stop offset="1" stop-color="#e2d6bb" />
+    </linearGradient>
+    <linearGradient id="pfTitle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f2e2" />
+      <stop offset="0.6" stop-color="#e6dfcd" />
+      <stop offset="1" stop-color="#d9b979" />
+    </linearGradient>
+    <linearGradient id="pfGoldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9b979" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#d9b979" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="pfGrain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#e6dfcd" fill-opacity="0.1" />
+      <circle cx="15" cy="17" r="0.7" fill="#e6dfcd" fill-opacity="0.06" />
+    </pattern>
+    <pattern id="pfPaperGrain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 9 H18 M9 0 V18" stroke="#8d836c" stroke-opacity="0.05" stroke-width="0.6" />
+    </pattern>
+    <filter id="pfCardShadow" x="-30%" y="-25%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020705" flood-opacity="0.7" />
+    </filter>
+    <filter id="pfSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#pfBg)" />
+  <rect width="640" height="360" fill="url(#pfGrain)" />
+  <ellipse cx="120" cy="30" rx="280" ry="200" fill="url(#pfJadeGlow)" />
+  <ellipse cx="600" cy="330" rx="260" ry="190" fill="url(#pfCinnabarGlow)" />
+
+  <!-- 远山墨影 -->
+  <g opacity="0.5" filter="url(#pfSoft)">
+    <path d="M-20 330 Q110 250 220 316 Q300 358 400 320 L400 380 L-20 380 Z" fill="#16271f" />
+    <path d="M180 350 Q320 286 430 342 Q520 382 660 330 L660 390 L180 390 Z" fill="#0d1a14" />
+  </g>
+
+  <!-- 左侧标题 -->
+  <g font-family="'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif">
+    <rect x="44" y="42" width="164" height="27" rx="13.5" fill="#d9b979" fill-opacity="0.1" stroke="#d9b979" stroke-opacity="0.45" />
+    <text x="58" y="60" font-size="11" font-weight="700" letter-spacing="1.5" fill="#d9b979">公版古诗 · 名句填空</text>
+
+    <text x="42" y="134" font-size="46" font-weight="700" letter-spacing="6" fill="url(#pfTitle)">诗词填空</text>
+    <rect x="46" y="148" width="210" height="2" rx="1" fill="url(#pfGoldLine)" />
+
+    <text x="47" y="172" font-size="10.5" font-weight="700" letter-spacing="5.5" fill="#8f9c92">POETRY FILL</text>
+
+    <text x="46" y="204" font-size="15" font-weight="600" letter-spacing="1.5" fill="#e6dfcd">补全一句，重逢千年</text>
+    <text x="46" y="226" font-size="11" font-weight="500" fill="#93a094">十题 · 每题二十秒 · 连击加分</text>
+
+    <!-- 标签 -->
+    <g font-size="11" font-weight="700">
+      <rect x="46" y="244" width="56" height="25" rx="12.5" fill="#d56a51" fill-opacity="0.12" stroke="#d56a51" stroke-opacity="0.5" />
+      <text x="60" y="261" fill="#e09681">唐诗</text>
+      <rect x="110" y="244" width="56" height="25" rx="12.5" fill="#82ba99" fill-opacity="0.12" stroke="#82ba99" stroke-opacity="0.45" />
+      <text x="124" y="261" fill="#a9d3b8">宋词</text>
+      <rect x="174" y="244" width="56" height="25" rx="12.5" fill="#d9b979" fill-opacity="0.12" stroke="#d9b979" stroke-opacity="0.45" />
+      <text x="188" y="261" fill="#e3c98f">名句</text>
+    </g>
+
+    <g transform="translate(46 292)">
+      <rect width="238" height="24" rx="12" fill="#0e1a15" stroke="#e0d6be" stroke-opacity="0.18" />
+      <text x="12" y="16" font-size="10" font-weight="700" letter-spacing="0.5" fill="#94a196">提示两次 · 排除一个错误选项</text>
+    </g>
+  </g>
+
+  <!-- 右侧诗笺 -->
+  <g transform="rotate(-1.6 470 180)" filter="url(#pfCardShadow)">
+    <rect x="336" y="26" width="270" height="306" rx="12" fill="url(#pfPaper)" />
+    <rect x="336" y="26" width="270" height="306" rx="12" fill="url(#pfPaperGrain)" />
+    <rect x="345" y="35" width="252" height="288" rx="8" fill="none" stroke="#8a7f66" stroke-opacity="0.34" />
+    <rect x="351" y="41" width="240" height="276" rx="6" fill="none" stroke="#8a7f66" stroke-opacity="0.16" />
+
+    <text x="366" y="62" font-family="'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif" font-size="12.5" font-weight="700" letter-spacing="2" fill="#6a614e">静夜思 · 李白</text>
+    <rect x="366" y="70" width="204" height="1" fill="#8a7f66" fill-opacity="0.3" />
+
+    <!-- 竖排诗句（右侧两列完整，左列留空一字） -->
+    <g font-family="'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif" font-size="23" font-weight="600" fill="#333027" text-anchor="middle">
+      <!-- 床前明月光 -->
+      <text x="562" y="106">床</text>
+      <text x="562" y="137">前</text>
+      <text x="562" y="168">明</text>
+      <text x="562" y="199">月</text>
+      <text x="562" y="230">光</text>
+      <!-- 疑是地上霜 -->
+      <text x="514" y="106">疑</text>
+      <text x="514" y="137">是</text>
+      <text x="514" y="168">地</text>
+      <text x="514" y="199">上</text>
+      <text x="514" y="230">霜</text>
+      <!-- 举头望明月 -->
+      <text x="466" y="106">举</text>
+      <text x="466" y="137">头</text>
+      <text x="466" y="168">望</text>
+      <text x="466" y="199">明</text>
+      <text x="466" y="230">月</text>
+      <!-- 低头思故□ -->
+      <text x="418" y="106">低</text>
+      <text x="418" y="137">头</text>
+      <text x="418" y="168">思</text>
+      <text x="418" y="199">故</text>
+      <rect x="406" y="208" width="24" height="28" rx="3" fill="#a8442f" fill-opacity="0.08" stroke="#a8442f" stroke-width="1.4" stroke-dasharray="4 3" />
+      <path d="M411 226 H425" stroke="#a8442f" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+
+    <!-- 印章 -->
+    <g transform="translate(379 276)">
+      <rect width="40" height="40" rx="3" fill="#a8442f" />
+      <rect x="3" y="3" width="34" height="34" rx="1.5" fill="none" stroke="#f4ecd9" stroke-opacity="0.55" />
+      <text x="20" y="28" font-family="'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif" font-size="21" font-weight="700" text-anchor="middle" fill="#f4ecd9">诗</text>
+    </g>
+    <text x="430" y="292" font-family="'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif" font-size="10" fill="#7b725d" letter-spacing="1">从名句里找回那个字</text>
+    <text x="430" y="307" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.5" fill="#8d836c" letter-spacing="1.2">十题 · 四选一 · 限时作答</text>
+  </g>
+
+  <!-- 装饰 -->
+  <g>
+    <circle cx="588" cy="52" r="3" fill="#d9b979" opacity="0.75" />
+    <circle cx="612" cy="96" r="1.8" fill="#e09681" opacity="0.6" />
+    <path d="M304 250 l2.4 6.6 6.6 2.4 -6.6 2.4 -2.4 6.6 -2.4 -6.6 -6.6 -2.4 6.6 -2.4 Z" fill="#d9b979" opacity="0.65" />
+    <path d="M296 84 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8 Z" fill="#e09681" opacity="0.5" />
+    <circle cx="72" cy="338" r="1.6" fill="#a9d3b8" opacity="0.5" />
+  </g>
+</svg>
