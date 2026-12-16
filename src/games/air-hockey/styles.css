@@ -1,0 +1,196 @@
+/* 桌上冰球 — neon rink cabinet with a compact toolbar above the Phaser canvas. */
+.air-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: #e2e8f0;
+  background-color: #050912;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 15% 88%, rgba(34, 211, 238, 0.09), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(244, 114, 182, 0.09), transparent 62%);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.air-toolbar {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 10px;
+  box-sizing: border-box;
+}
+
+.air-brand {
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.air-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(10, 18, 36, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.air-chip,
+.air-restart {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.air-chip {
+  height: 25px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.air-chip:hover {
+  color: #e2e8f0;
+}
+
+.air-chip.air-chip-active {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.28), rgba(139, 92, 246, 0.42));
+  color: #ecfeff;
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.45);
+}
+
+.air-restart {
+  height: 29px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(10, 18, 36, 0.72);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.air-restart:hover {
+  border-color: rgba(103, 232, 249, 0.5);
+  color: #ecfeff;
+}
+
+.air-chip:active,
+.air-restart:active {
+  transform: scale(0.96);
+}
+
+.air-chip:focus-visible,
+.air-restart:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+.air-chip:disabled,
+.air-restart:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.air-toolbar-paused {
+  pointer-events: none;
+}
+
+.air-host {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  touch-action: none;
+}
+
+.air-host canvas {
+  display: block;
+  touch-action: none;
+}
+
+.air-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  .air-toolbar {
+    gap: 5px;
+    padding: 4px 6px;
+  }
+
+  .air-brand {
+    display: none;
+  }
+
+  .air-chip {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .air-restart {
+    height: 27px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (pointer: coarse) {
+  .air-chip {
+    min-height: 34px;
+    min-width: 40px;
+    padding: 0 9px;
+  }
+
+  .air-restart {
+    min-height: 36px;
+    min-width: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .air-chip,
+  .air-restart {
+    transition: none;
+  }
+}
