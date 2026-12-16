@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" role="img" aria-label="点球大战封面：夜场球门下，门将飞身扑救，足球飞向球门死角">
+  <defs>
+    <linearGradient id="pk-sky" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#04101d"/>
+      <stop offset="0.55" stop-color="#071a2c"/>
+      <stop offset="1" stop-color="#0a2439"/>
+    </linearGradient>
+    <linearGradient id="pk-stand" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06111d"/>
+      <stop offset="0.6" stop-color="#0a1d2e"/>
+      <stop offset="1" stop-color="#0d2536"/>
+    </linearGradient>
+    <linearGradient id="pk-turf" x1="0" y1="330" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b2e22"/>
+      <stop offset="0.5" stop-color="#104834"/>
+      <stop offset="1" stop-color="#12603f"/>
+    </linearGradient>
+    <radialGradient id="pk-glow" cx="0" cy="0" r="1" gradientTransform="translate(400 150) rotate(90) scale(300 170)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#ffe9a8" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pk-ball" cx="0" cy="0" r="1" gradientTransform="translate(268 188) rotate(50) scale(34)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#e7eff6"/>
+      <stop offset="1" stop-color="#b9cbd9"/>
+    </radialGradient>
+    <radialGradient id="pk-vignette" cx="0" cy="0" r="1" gradientTransform="translate(400 250) rotate(90) scale(430 310)" gradientUnits="userSpaceOnUse">
+      <stop offset="0.55" stop-color="#02070d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02070d" stop-opacity="0.7"/>
+    </radialGradient>
+    <linearGradient id="pk-post" x1="190" y1="0" x2="610" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dfeef8"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#adc3d3"/>
+    </linearGradient>
+    <pattern id="pk-crowd" width="14" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#244157"/>
+      <circle cx="9" cy="8" r="1.8" fill="#31566f"/>
+      <circle cx="12" cy="2" r="1.2" fill="#1c3448"/>
+      <circle cx="5" cy="10" r="1.1" fill="#3c657e" opacity="0.8"/>
+    </pattern>
+    <clipPath id="pk-net-clip">
+      <rect x="194" y="154" width="412" height="196"/>
+    </clipPath>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#pk-sky)"/>
+
+  <!-- floodlight haze -->
+  <rect width="800" height="330" fill="url(#pk-glow)"/>
+
+  <!-- stands -->
+  <rect width="800" height="330" fill="url(#pk-stand)"/>
+  <g opacity="0.9">
+    <rect x="0" y="44" width="800" height="86" fill="url(#pk-crowd)"/>
+    <rect x="0" y="150" width="800" height="74" fill="url(#pk-crowd)" opacity="0.75"/>
+  </g>
+  <g stroke="#02070d" stroke-width="4" opacity="0.6">
+    <path d="M0 38 H800"/>
+    <path d="M0 142 H800"/>
+    <path d="M0 232 H800"/>
+  </g>
+  <g opacity="0.65">
+    <rect x="-10" y="58" width="196" height="20" fill="#0e4a48"/>
+    <rect x="206" y="58" width="128" height="20" fill="#3a2a0e"/>
+    <rect x="498" y="58" width="160" height="20" fill="#3a1420"/>
+    <rect x="678" y="58" width="150" height="20" fill="#0c2a42"/>
+    <g fill="#e9f6ff" opacity="0.35">
+      <rect x="10" y="65" width="42" height="6"/>
+      <rect x="222" y="65" width="30" height="6"/>
+      <rect x="514" y="65" width="38" height="6"/>
+      <rect x="694" y="65" width="44" height="6"/>
+    </g>
+  </g>
+  <g fill="#5eead4" opacity="0.12">
+    <rect x="0" y="176" width="90" height="10"/>
+    <rect x="120" y="192" width="150" height="10"/>
+    <rect x="620" y="184" width="180" height="10"/>
+  </g>
+
+  <!-- floodlight towers -->
+  <g>
+    <path d="M58 300 L74 96 L88 300 Z" fill="#061019"/>
+    <rect x="40" y="78" width="64" height="18" rx="3" fill="#101d2a"/>
+    <rect x="44" y="82" width="56" height="10" rx="2" fill="#fff6d8" opacity="0.9"/>
+    <path d="M42 96 L74 76 L106 96 Z" fill="#fff3c4" opacity="0.08"/>
+  </g>
+  <g>
+    <path d="M712 300 L728 96 L742 300 Z" fill="#061019"/>
+    <rect x="696" y="78" width="64" height="18" rx="3" fill="#101d2a"/>
+    <rect x="700" y="82" width="56" height="10" rx="2" fill="#fff6d8" opacity="0.9"/>
+    <path d="M698 96 L730 76 L762 96 Z" fill="#fff3c4" opacity="0.08"/>
+  </g>
+
+  <!-- goal net -->
+  <rect x="194" y="154" width="412" height="196" fill="#04101b" opacity="0.55"/>
+  <g clip-path="url(#pk-net-clip)" stroke="#d6eeff" stroke-width="1" opacity="0.22">
+    <g>
+      <path d="M202 154 V350"/><path d="M222 154 V350"/><path d="M242 154 V350"/>
+      <path d="M262 154 V350"/><path d="M282 154 V350"/><path d="M302 154 V350"/>
+      <path d="M322 154 V350"/><path d="M342 154 V350"/><path d="M362 154 V350"/>
+      <path d="M382 154 V350"/><path d="M402 154 V350"/><path d="M422 154 V350"/>
+      <path d="M442 154 V350"/><path d="M462 154 V350"/><path d="M482 154 V350"/>
+      <path d="M502 154 V350"/><path d="M522 154 V350"/><path d="M542 154 V350"/>
+      <path d="M562 154 V350"/><path d="M582 154 V350"/><path d="M602 154 V350"/>
+    </g>
+    <g>
+      <path d="M194 164 H606"/><path d="M194 181 H606"/><path d="M194 198 H606"/>
+      <path d="M194 215 H606"/><path d="M194 232 H606"/><path d="M194 249 H606"/>
+      <path d="M194 266 H606"/><path d="M194 283 H606"/><path d="M194 300 H606"/>
+      <path d="M194 317 H606"/><path d="M194 334 H606"/>
+    </g>
+  </g>
+  <!-- net sag -->
+  <g clip-path="url(#pk-net-clip)" stroke="#d6eeff" stroke-width="1" opacity="0.14">
+    <path d="M194 250 Q400 262 606 250"/>
+    <path d="M194 292 Q400 304 606 292"/>
+    <path d="M340 154 Q352 250 340 350"/>
+    <path d="M470 154 Q482 250 470 350"/>
+  </g>
+  <rect x="194" y="154" width="412" height="196" stroke="#a8c0d2" stroke-opacity="0.35"/>
+
+  <!-- goal frame -->
+  <rect x="184" y="146" width="12" height="208" fill="url(#pk-post)"/>
+  <rect x="604" y="146" width="12" height="208" fill="url(#pk-post)"/>
+  <rect x="184" y="146" width="432" height="12" fill="url(#pk-post)"/>
+  <rect x="604" y="150" width="4" height="196" fill="#0a1520" opacity="0.25"/>
+
+  <!-- ball flying to the top-left corner -->
+  <g>
+    <path d="M400 402 C 356 330, 302 270, 272 198" stroke="#eef6ff" stroke-opacity="0.16" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <ellipse cx="272" cy="222" rx="30" ry="9" fill="#02070d" opacity="0.35"/>
+    <circle cx="268" cy="188" r="26" fill="url(#pk-ball)"/>
+    <g fill="#16222e">
+      <path d="M268 176 l8 6 -3 10 -10 0 -3 -10 Z"/>
+      <path d="M246 179 l4 8 -7 6 -6 -8 Z"/>
+      <path d="M290 180 l-4 8 7 6 6 -8 Z"/>
+      <path d="M252 206 l7 6 -2 9 -9 1 -3 -9 Z"/>
+      <path d="M284 207 l-7 6 2 9 9 1 3 -9 Z"/>
+    </g>
+    <path d="M245 198 a26 26 0 0 1 8 -22" stroke="#a9bdcc" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="258" cy="176" r="6" fill="#ffffff" opacity="0.5"/>
+  </g>
+
+  <!-- diving keeper -->
+  <g transform="rotate(-24 500 300)">
+    <!-- trail -->
+    <path d="M392 322 Q 430 300 470 296" stroke="#f43f5e" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+    <!-- legs -->
+    <path d="M452 326 L 478 316" stroke="#4c0519" stroke-width="17" stroke-linecap="round"/>
+    <path d="M452 326 L 486 340" stroke="#4c0519" stroke-width="15" stroke-linecap="round"/>
+    <path d="M486 340 L 500 338" stroke="#0a1520" stroke-width="10" stroke-linecap="round"/>
+    <!-- shorts -->
+    <rect x="446" y="300" width="34" height="30" rx="10" fill="#4c0519"/>
+    <!-- torso -->
+    <path d="M470 300 C 488 278, 512 270, 540 274 L 548 300 C 522 300, 494 306, 476 314 Z" fill="#f43f5e"/>
+    <path d="M474 312 C 498 300, 522 296, 548 298 L 550 306 C 524 306, 500 312, 480 322 Z" fill="#9f1239"/>
+    <!-- arms -->
+    <path d="M534 282 C 558 272, 578 262, 592 250" stroke="#f43f5e" stroke-width="13" stroke-linecap="round"/>
+    <path d="M536 294 C 562 288, 586 280, 604 272" stroke="#f43f5e" stroke-width="12" stroke-linecap="round"/>
+    <!-- gloves -->
+    <circle cx="594" cy="248" r="11" fill="#f8fafc"/>
+    <circle cx="606" cy="270" r="11" fill="#f8fafc"/>
+    <circle cx="594" cy="248" r="4" fill="#f43f5e"/>
+    <circle cx="606" cy="270" r="4" fill="#f43f5e"/>
+    <!-- head -->
+    <circle cx="552" cy="268" r="15" fill="#c98f66"/>
+    <path d="M538 262 a15 15 0 0 1 28 -1" fill="#151d27"/>
+    <!-- jersey number -->
+    <g fill="#ffffff" opacity="0.75">
+      <rect x="504" y="286" width="3" height="10" rx="1"/>
+      <rect x="510" y="286" width="3" height="10" rx="1"/>
+    </g>
+  </g>
+
+  <!-- turf -->
+  <path d="M0 330 H800 V500 H0 Z" fill="url(#pk-turf)"/>
+  <g opacity="0.6">
+    <path d="M0 336 H800 V352 H0 Z" fill="#c6ffdd" fill-opacity="0.04"/>
+    <path d="M0 368 H800 V396 H0 Z" fill="#c6ffdd" fill-opacity="0.05"/>
+    <path d="M0 426 H800 V470 H0 Z" fill="#c6ffdd" fill-opacity="0.05"/>
+  </g>
+  <path d="M0 330 H800" stroke="#5eead4" stroke-opacity="0.35" stroke-width="2.5"/>
+  <g stroke="#e2f6ff" stroke-opacity="0.38" stroke-width="2">
+    <path d="M276 330 L 232 396 H 568 L 524 330"/>
+    <path d="M137 330 L 48 448 H 752 L 663 330"/>
+  </g>
+  <ellipse cx="400" cy="404" rx="11" ry="3.5" fill="#e2f6ff" opacity="0.55"/>
+  <path d="M300 404 a 110 38 0 0 1 200 0" stroke="#e2f6ff" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- foreground grass texture -->
+  <g stroke="#d6ffe8" stroke-opacity="0.08" stroke-width="1.5">
+    <path d="M80 486 l3 -10"/><path d="M146 478 l-3 -12"/><path d="M212 490 l4 -9"/>
+    <path d="M288 474 l2 -11"/><path d="M360 488 l-3 -10"/><path d="M438 480 l3 -13"/>
+    <path d="M512 490 l-2 -9"/><path d="M586 476 l3 -12"/><path d="M664 488 l-3 -10"/>
+    <path d="M736 482 l2 -11"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="800" height="500" fill="url(#pk-vignette)"/>
+</svg>
