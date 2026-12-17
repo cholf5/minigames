@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="方块拼图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080f24"/>
+      <stop offset="0.52" stop-color="#101c3e"/>
+      <stop offset="1" stop-color="#0a1228"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="0.34" stop-color="#ff8f6b"/>
+      <stop offset="0.62" stop-color="#ff7bc0"/>
+      <stop offset="0.84" stop-color="#8f6cff"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#263b7c"/>
+      <stop offset="0.5" stop-color="#182a5e"/>
+      <stop offset="1" stop-color="#111c44"/>
+    </linearGradient>
+    <linearGradient id="tCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3aa"/>
+      <stop offset="0.5" stop-color="#ff6b6b"/>
+      <stop offset="1" stop-color="#d8434f"/>
+    </linearGradient>
+    <linearGradient id="tYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset="0.5" stop-color="#f7cf3a"/>
+      <stop offset="1" stop-color="#c79a12"/>
+    </linearGradient>
+    <linearGradient id="tViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cdbaff"/>
+      <stop offset="0.5" stop-color="#8f6cff"/>
+      <stop offset="1" stop-color="#5d38d1"/>
+    </linearGradient>
+    <linearGradient id="tGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6ef8b"/>
+      <stop offset="0.5" stop-color="#6fd04a"/>
+      <stop offset="1" stop-color="#3d9a2b"/>
+    </linearGradient>
+    <linearGradient id="tBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a3d4ff"/>
+      <stop offset="0.5" stop-color="#4a9df8"/>
+      <stop offset="1" stop-color="#2269cc"/>
+    </linearGradient>
+    <linearGradient id="tPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb8da"/>
+      <stop offset="0.5" stop-color="#ff6fb5"/>
+      <stop offset="1" stop-color="#cf3f86"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blockShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#020714" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="80" cy="34" r="150" fill="#8f6cff" opacity="0.24" filter="url(#soft)"/>
+  <circle cx="590" cy="330" r="170" fill="#2dd4bf" opacity="0.16" filter="url(#soft)"/>
+  <circle cx="340" cy="350" r="120" fill="#ff6fb5" opacity="0.12" filter="url(#soft)"/>
+
+  <!-- 左侧标题 -->
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="42" y="148" font-size="62" font-weight="900" letter-spacing="4" fill="url(#titleGrad)">方块拼图</text>
+    <text x="46" y="180" font-size="11.5" font-weight="700" letter-spacing="3.4" fill="#9ba9d6">BLOCK FIT · POLYOMINO PUZZLE</text>
+    <text x="46" y="222" font-size="16" fill="#d7e0fb">把每一块，放到刚刚好的位置</text>
+  </g>
+
+  <!-- 信息胶囊 -->
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="11.5" font-weight="700">
+    <rect x="44" y="250" width="122" height="30" rx="15" fill="#121e48" stroke="#3d519c" stroke-width="1.2"/>
+    <circle cx="62" cy="265" r="4.5" fill="#ff6b6b"/>
+    <circle cx="76" cy="265" r="4.5" fill="#f7cf3a"/>
+    <circle cx="90" cy="265" r="4.5" fill="#6fd04a"/>
+    <circle cx="104" cy="265" r="4.5" fill="#8f6cff"/>
+    <text x="114" y="269" font-size="10.5" fill="#dfe6ff">12 关</text>
+
+    <rect x="44" y="290" width="140" height="30" rx="15" fill="#121e48" stroke="#3d519c" stroke-width="1.2"/>
+    <text x="60" y="309" font-size="10.5" fill="#dfe6ff">21 种多连方块</text>
+    <circle cx="166" cy="304" r="3.4" fill="#2dd4bf"/>
+  </g>
+
+  <!-- 漂浮的装饰方块 -->
+  <g opacity="0.95" filter="url(#blockShadow)">
+    <g transform="rotate(-12 74 76)">
+      <rect x="52" y="54" width="15" height="15" rx="4" fill="#ff6b6b"/>
+      <rect x="67" y="54" width="15" height="15" rx="4" fill="#ff6b6b"/>
+      <rect x="82" y="54" width="15" height="15" rx="4" fill="#ff6b6b"/>
+      <rect x="67" y="69" width="15" height="15" rx="4" fill="#ff6b6b"/>
+    </g>
+    <g transform="rotate(14 298 62)">
+      <rect x="286" y="44" width="13" height="13" rx="3.4" fill="#2dd4bf"/>
+      <rect x="286" y="57" width="13" height="13" rx="3.4" fill="#2dd4bf"/>
+      <rect x="299" y="57" width="13" height="13" rx="3.4" fill="#2dd4bf"/>
+      <rect x="299" y="70" width="13" height="13" rx="3.4" fill="#2dd4bf"/>
+    </g>
+    <g transform="rotate(-10 318 104)">
+      <rect x="306" y="96" width="13" height="13" rx="3.4" fill="#f7cf3a"/>
+      <rect x="319" y="96" width="13" height="13" rx="3.4" fill="#f7cf3a"/>
+      <rect x="319" y="109" width="13" height="13" rx="3.4" fill="#ff9f43"/>
+      <rect x="332" y="109" width="13" height="13" rx="3.4" fill="#ff9f43"/>
+    </g>
+  </g>
+
+  <!-- 棋盘卡片 -->
+  <g>
+    <rect x="352" y="34" width="256" height="292" rx="26" fill="url(#panelGrad)" stroke="#4a63b4" stroke-width="2"/>
+    <rect x="358" y="40" width="244" height="280" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
+    <rect x="370" y="46" width="220" height="220" rx="14" fill="#0a1430" stroke="#1d2c60" stroke-width="1.5"/>
+
+    <!-- 障碍块与目标凹槽（5×5，格 40，原点 380,56） -->
+    <g>
+      <!-- 障碍：(0,0) (4,0) (0,4) (1,4) (4,4) -->
+      <g fill="#28376c" stroke="#485a9c" stroke-width="1.4">
+        <rect x="382" y="58" width="35" height="35" rx="7"/>
+        <rect x="542" y="58" width="35" height="35" rx="7"/>
+        <rect x="382" y="218" width="35" height="35" rx="7"/>
+        <rect x="422" y="218" width="35" height="35" rx="7"/>
+        <rect x="542" y="218" width="35" height="35" rx="7"/>
+      </g>
+      <!-- 目标凹槽（未铺满的格） -->
+      <g fill="#162450" stroke="#2c3d7a" stroke-width="1.2">
+        <rect x="422" y="98" width="35" height="35" rx="7"/>
+        <rect x="462" y="58" width="35" height="35" rx="7"/>
+        <rect x="462" y="98" width="35" height="35" rx="7"/>
+        <rect x="462" y="138" width="35" height="35" rx="7"/>
+        <rect x="502" y="58" width="35" height="35" rx="7"/>
+        <rect x="502" y="98" width="35" height="35" rx="7"/>
+        <rect x="502" y="138" width="35" height="35" rx="7"/>
+        <rect x="382" y="138" width="35" height="35" rx="7"/>
+        <rect x="382" y="178" width="35" height="35" rx="7"/>
+        <rect x="422" y="178" width="35" height="35" rx="7"/>
+        <rect x="462" y="178" width="35" height="35" rx="7"/>
+        <rect x="502" y="178" width="35" height="35" rx="7"/>
+        <rect x="542" y="178" width="35" height="35" rx="7"/>
+        <rect x="462" y="218" width="35" height="35" rx="7"/>
+      </g>
+      <!-- 已放置的彩色方块 -->
+      <g filter="url(#blockShadow)">
+        <!-- 珊瑚 O4 (r1-2, c0-1) -->
+        <g fill="url(#tCoral)" stroke="#a82f3b" stroke-width="1.2">
+          <rect x="382" y="98" width="35" height="35" rx="7"/>
+          <rect x="422" y="98" width="35" height="35" rx="7"/>
+          <rect x="382" y="138" width="35" height="35" rx="7"/>
+          <rect x="422" y="138" width="35" height="35" rx="7"/>
+        </g>
+        <!-- 明黄 T4（r0 c1-3 + r1 c2） -->
+        <g fill="url(#tYellow)" stroke="#a67c0e" stroke-width="1.2">
+          <rect x="422" y="58" width="35" height="35" rx="7"/>
+          <rect x="462" y="58" width="35" height="35" rx="7"/>
+          <rect x="502" y="58" width="35" height="35" rx="7"/>
+          <rect x="462" y="98" width="35" height="35" rx="7"/>
+        </g>
+        <!-- 紫罗兰 O4（r1-2, c3-4） -->
+        <g fill="url(#tViolet)" stroke="#4c2ab5" stroke-width="1.2">
+          <rect x="502" y="98" width="35" height="35" rx="7"/>
+          <rect x="542" y="98" width="35" height="35" rx="7"/>
+          <rect x="502" y="138" width="35" height="35" rx="7"/>
+          <rect x="542" y="138" width="35" height="35" rx="7"/>
+        </g>
+        <!-- 翠绿 L4（r2c2 + r3c0-2） -->
+        <g fill="url(#tGreen)" stroke="#2f7a22" stroke-width="1.2">
+          <rect x="462" y="138" width="35" height="35" rx="7"/>
+          <rect x="382" y="178" width="35" height="35" rx="7"/>
+          <rect x="422" y="178" width="35" height="35" rx="7"/>
+          <rect x="462" y="178" width="35" height="35" rx="7"/>
+        </g>
+        <!-- 天蓝 L3（r3c3-4 + r4c3） -->
+        <g fill="url(#tBlue)" stroke="#1c54a6" stroke-width="1.2">
+          <rect x="502" y="178" width="35" height="35" rx="7"/>
+          <rect x="542" y="178" width="35" height="35" rx="7"/>
+          <rect x="502" y="218" width="35" height="35" rx="7"/>
+        </g>
+        <!-- 樱粉单格（r4c2） -->
+        <rect x="462" y="218" width="35" height="35" rx="7" fill="url(#tPink)" stroke="#a62f69" stroke-width="1.2"/>
+      </g>
+      <!-- 高光 -->
+      <g fill="#ffffff" fill-opacity="0.3">
+        <rect x="387" y="103" width="11" height="4" rx="2"/>
+        <rect x="427" y="63" width="11" height="4" rx="2"/>
+        <rect x="507" y="103" width="11" height="4" rx="2"/>
+        <rect x="387" y="183" width="11" height="4" rx="2"/>
+        <rect x="507" y="183" width="11" height="4" rx="2"/>
+        <rect x="467" y="223" width="11" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <!-- 底部托盘装饰 -->
+    <g>
+      <rect x="372" y="276" width="52" height="40" rx="11" fill="#101c44" stroke="#35498f" stroke-width="1.2"/>
+      <g fill="#ff9f43">
+        <rect x="382" y="285" width="9" height="9" rx="2.4"/>
+        <rect x="391" y="285" width="9" height="9" rx="2.4"/>
+        <rect x="391" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="400" y="294" width="9" height="9" rx="2.4"/>
+      </g>
+      <rect x="432" y="276" width="52" height="40" rx="11" fill="#101c44" stroke="#35498f" stroke-width="1.2"/>
+      <g fill="#2dd4bf">
+        <rect x="442" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="451" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="460" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="469" y="285" width="9" height="9" rx="2.4"/>
+      </g>
+      <rect x="492" y="276" width="52" height="40" rx="11" fill="#101c44" stroke="#35498f" stroke-width="1.2"/>
+      <g fill="#ff6fb5">
+        <rect x="504" y="285" width="9" height="9" rx="2.4"/>
+        <rect x="513" y="285" width="9" height="9" rx="2.4"/>
+        <rect x="504" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="513" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="504" y="303" width="9" height="9" rx="2.4"/>
+      </g>
+      <rect x="552" y="276" width="36" height="40" rx="11" fill="#101c44" stroke="#35498f" stroke-width="1.2"/>
+      <g fill="#f7cf3a">
+        <rect x="561" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="570" y="294" width="9" height="9" rx="2.4"/>
+        <rect x="561" y="285" width="9" height="9" rx="2.4"/>
+        <rect x="570" y="285" width="9" height="9" rx="2.4"/>
+      </g>
+    </g>
+
+    <!-- 完成徽章 -->
+    <g>
+      <circle cx="590" cy="52" r="15" fill="#0a1430" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
+      <path d="M582.5 52.4 L588 58 L598 47" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 底部装饰线 -->
+  <g fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" opacity="0.55">
+    <path d="M46 342 q10 -6 20 0 t20 0 t20 0 t20 0"/>
+  </g>
+</svg>
