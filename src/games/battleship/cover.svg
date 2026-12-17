@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="海战棋 Battleship">
+  <defs>
+    <linearGradient id="bsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#04101f"/>
+      <stop offset="0.52" stop-color="#081c33"/>
+      <stop offset="1" stop-color="#030a15"/>
+    </linearGradient>
+    <radialGradient id="bsGlowA" cx="0.1" cy="0.02" r="0.72">
+      <stop offset="0" stop-color="#45d8ff" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#45d8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bsGlowB" cx="0.95" cy="1" r="0.68">
+      <stop offset="0" stop-color="#2a6de0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#2a6de0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bsTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2fbff"/>
+      <stop offset="0.52" stop-color="#7fe8ff"/>
+      <stop offset="1" stop-color="#5fa8ff"/>
+    </linearGradient>
+    <linearGradient id="bsHull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43a3cd"/>
+      <stop offset="0.55" stop-color="#277599"/>
+      <stop offset="1" stop-color="#1a5678"/>
+    </linearGradient>
+    <linearGradient id="bsHullSunk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#963447"/>
+      <stop offset="1" stop-color="#571524"/>
+    </linearGradient>
+    <radialGradient id="bsSweep" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#58e1ff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#58e1ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bsGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#9cc8f0" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="bsCells" width="25" height="25" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" rx="4" fill="#0d2d49" stroke="#69b9e6" stroke-opacity="0.16"/>
+    </pattern>
+    <filter id="bsShadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#01040c" flood-opacity="0.65"/>
+    </filter>
+    <filter id="bsGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="bsStar">
+      <path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" fill="#ffb347"/>
+      <circle r="2" fill="#fff4d8"/>
+    </g>
+    <g id="bsSplash">
+      <circle r="5.2" fill="none" stroke="#8fd6f3" stroke-width="2"/>
+      <circle r="1.6" fill="#8fd6f3"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bsBg)"/>
+  <rect width="640" height="360" fill="url(#bsGlowA)"/>
+  <rect width="640" height="360" fill="url(#bsGlowB)"/>
+  <rect width="640" height="360" fill="url(#bsGrid)"/>
+
+  <!-- 左侧标题区 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="44" y="116" font-size="62" font-weight="800" letter-spacing="2" fill="url(#bsTitle)">海战棋</text>
+    <text x="47" y="146" font-size="12" font-weight="700" letter-spacing="3.4" fill="#45d8ff" fill-opacity="0.9">NAVAL RADAR · BATTLESHIP</text>
+    <text x="47" y="180" font-size="15" fill="#c8daec">8×8 海域 · 五艘战舰 · 回合各打一炮</text>
+    <text x="47" y="202" font-size="12.5" fill="#86a3bd">命中追踪 · 方向追击 · 先击沉全部敌舰者获胜</text>
+
+    <g>
+      <rect x="44" y="224" width="94" height="28" rx="14" fill="#0d2741" stroke="#45d8ff" stroke-opacity="0.55"/>
+      <text x="91" y="242.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#a6f0ff">简单 · 随机</text>
+      <rect x="146" y="224" width="94" height="28" rx="14" fill="#0d2741" stroke="#5fa8ff" stroke-opacity="0.6"/>
+      <text x="193" y="242.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#c7e1ff">普通 · 追踪</text>
+      <rect x="248" y="224" width="124" height="28" rx="14" fill="#1c2638" stroke="#ffb454" stroke-opacity="0.68"/>
+      <text x="310" y="242.5" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffd79b">困难 · 方向 + 奇偶</text>
+    </g>
+
+    <!-- 五艘舰船剪影 -->
+    <g transform="translate(48 292)">
+      <rect x="0" y="0" width="74" height="13" rx="6" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.65"/>
+      <circle cx="18" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="37" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="56" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <rect x="86" y="0" width="55" height="13" rx="6" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.65"/>
+      <circle cx="100" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="114" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="128" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <rect x="153" y="0" width="55" height="13" rx="6" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.65"/>
+      <circle cx="167" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="180.5" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="194" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <rect x="220" y="0" width="36" height="13" rx="6" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.65"/>
+      <circle cx="231" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="245" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <rect x="268" y="0" width="36" height="13" rx="6" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.65"/>
+      <circle cx="279" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <circle cx="293" cy="6.5" r="2.6" fill="#c4f2ff" fill-opacity="0.55"/>
+      <text x="318" y="10.5" font-size="10" font-weight="700" letter-spacing="1.4" fill="#6f8fa9">FLEET 4·3·3·2·2</text>
+    </g>
+  </g>
+
+  <!-- 右侧雷达棋盘 -->
+  <g filter="url(#bsShadow)">
+    <rect x="386" y="70" width="226" height="226" rx="18" fill="#071a2e" fill-opacity="0.9" stroke="#45d8ff" stroke-opacity="0.34"/>
+  </g>
+  <rect x="393" y="77" width="212" height="212" rx="13" fill="#0a2238"/>
+  <rect x="393" y="77" width="212" height="212" rx="13" fill="url(#bsSweep)"/>
+
+  <!-- 8×8 格 -->
+  <rect x="400" y="88" width="197" height="197" fill="url(#bsCells)"/>
+
+  <!-- 雷达圈与准星 -->
+  <g fill="none" stroke="#45d8ff" stroke-opacity="0.24">
+    <circle cx="498.5" cy="186.5" r="54"/>
+    <circle cx="498.5" cy="186.5" r="96" stroke-opacity="0.15"/>
+    <path d="M498.5 78V295M402 186.5H597" stroke-opacity="0.12" stroke-dasharray="3 5"/>
+  </g>
+  <g transform="translate(498.5 186.5)">
+    <path d="M0 0 L-58 -72 A92 92 0 0 1 18 -90 Z" fill="#45d8ff" fill-opacity="0.1"/>
+  </g>
+
+  <!-- 我方舰队：战列舰（4 格横） -->
+  <rect x="424" y="137" width="99" height="24" rx="9" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.6"/>
+  <g fill="#c4f2ff" fill-opacity="0.45">
+    <circle cx="442" cy="149" r="3"/>
+    <circle cx="473" cy="149" r="3"/>
+    <circle cx="504" cy="149" r="3"/>
+  </g>
+  <!-- 战列舰命中点 -->
+  <circle cx="461" cy="149" r="15" fill="none" stroke="#ffb347" stroke-opacity="0.4"/>
+  <use href="#bsStar" transform="translate(461 149) scale(0.82)"/>
+  <use href="#bsStar" transform="translate(486 149) scale(0.82)"/>
+
+  <!-- 驱逐舰（3 格横，已击沉：多格高亮 + 叉号） -->
+  <rect x="424" y="212" width="74" height="24" rx="9" fill="url(#bsHullSunk)" stroke="#ff7e8e" stroke-opacity="0.6"/>
+  <g fill="none" stroke="#ffd9de" stroke-width="3.2" stroke-linecap="round">
+    <path d="M430 218l12 12M442 218l-12 12"/>
+    <path d="M455 218l12 12M467 218l-12 12"/>
+    <path d="M480 218l12 12M492 218l-12 12"/>
+  </g>
+
+  <!-- 巡洋舰（3 格竖） -->
+  <rect x="549" y="187" width="24" height="74" rx="9" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.6"/>
+  <g fill="#c4f2ff" fill-opacity="0.45">
+    <circle cx="561" cy="205" r="3"/>
+    <circle cx="561" cy="224" r="3"/>
+    <circle cx="561" cy="243" r="3"/>
+  </g>
+
+  <!-- 潜艇（2 格横） -->
+  <rect x="399" y="262" width="49" height="24" rx="9" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.6"/>
+  <circle cx="423.5" cy="274" r="3" fill="#c4f2ff" fill-opacity="0.45"/>
+
+  <!-- 鱼雷艇（2 格竖） -->
+  <rect x="549" y="87" width="24" height="49" rx="9" fill="url(#bsHull)" stroke="#9ce8ff" stroke-opacity="0.6"/>
+  <circle cx="561" cy="111.5" r="3" fill="#c4f2ff" fill-opacity="0.45"/>
+
+  <!-- 落空水花 -->
+  <use href="#bsSplash" transform="translate(411 99)"/>
+  <use href="#bsSplash" transform="translate(486 99)"/>
+  <use href="#bsSplash" transform="translate(536 149)"/>
+  <use href="#bsSplash" transform="translate(411 174)"/>
+  <use href="#bsSplash" transform="translate(461 199)"/>
+  <use href="#bsSplash" transform="translate(586 174)"/>
+  <use href="#bsSplash" transform="translate(511 249)"/>
+  <use href="#bsSplash" transform="translate(436 274)"/>
+
+  <!-- 棋盘四角准星 -->
+  <g fill="none" stroke="#45d8ff" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7">
+    <path d="M393 95V86h9"/>
+    <path d="M596 95V86h-9"/>
+    <path d="M393 278v9h9"/>
+    <path d="M596 278v9h-9"/>
+  </g>
+  <g filter="url(#bsGlow)">
+    <circle cx="586" cy="274" r="3.4" fill="#45d8ff"/>
+  </g>
+</svg>
