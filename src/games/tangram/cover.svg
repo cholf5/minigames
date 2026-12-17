@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="七巧板">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07151e"/>
+      <stop offset="0.52" stop-color="#0c202c"/>
+      <stop offset="1" stop-color="#071119"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.5" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#b59bfd"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17303e"/>
+      <stop offset="1" stop-color="#0c1b26"/>
+    </linearGradient>
+    <linearGradient id="gL1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc4bf"/>
+      <stop offset="0.5" stop-color="#ff7d75"/>
+      <stop offset="1" stop-color="#df4f4c"/>
+    </linearGradient>
+    <linearGradient id="gL2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe1b5"/>
+      <stop offset="0.5" stop-color="#ffab52"/>
+      <stop offset="1" stop-color="#df7f22"/>
+    </linearGradient>
+    <linearGradient id="gM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4c2"/>
+      <stop offset="0.5" stop-color="#ffe066"/>
+      <stop offset="1" stop-color="#e1b11c"/>
+    </linearGradient>
+    <linearGradient id="gS1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cbf9d1"/>
+      <stop offset="0.5" stop-color="#8ee69c"/>
+      <stop offset="1" stop-color="#47b963"/>
+    </linearGradient>
+    <linearGradient id="gS2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8ddff"/>
+      <stop offset="0.5" stop-color="#57b0f7"/>
+      <stop offset="1" stop-color="#2180d3"/>
+    </linearGradient>
+    <linearGradient id="gSQ" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfd3ff"/>
+      <stop offset="0.5" stop-color="#b59bfd"/>
+      <stop offset="1" stop-color="#8362d9"/>
+    </linearGradient>
+    <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd2e0"/>
+      <stop offset="0.5" stop-color="#f988ae"/>
+      <stop offset="1" stop-color="#d34b7e"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="pieceShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#020a10" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <circle cx="84" cy="40" r="150" fill="#2dd4bf" opacity="0.2" filter="url(#soft)"/>
+  <circle cx="592" cy="322" r="170" fill="#fb923c" opacity="0.15" filter="url(#soft)"/>
+  <circle cx="330" cy="352" r="120" fill="#8b5cf6" opacity="0.12" filter="url(#soft)"/>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="46" y="144" font-size="62" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">七巧板</text>
+    <text x="50" y="186" font-size="14" letter-spacing="8" fill="#93b3b8">TANGRAM PUZZLE</text>
+    <text x="50" y="226" font-size="16" fill="#d3e6e4">七块彩纸 · 拼出万千剪影</text>
+  </g>
+
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12">
+    <rect x="48" y="262" width="118" height="28" rx="14" fill="#0e2330" stroke="#2c5663" stroke-width="1"/>
+    <circle cx="66" cy="276" r="5" fill="#ff7d75"/>
+    <circle cx="82" cy="276" r="5" fill="#ffab52"/>
+    <circle cx="98" cy="276" r="5" fill="#ffe066"/>
+    <circle cx="114" cy="276" r="5" fill="#8ee69c"/>
+    <text x="128" y="280" font-size="11" fill="#9fc4c6">7 块拼块</text>
+
+    <rect x="48" y="300" width="128" height="28" rx="14" fill="#0e2330" stroke="#2c5663" stroke-width="1"/>
+    <text x="66" y="318" font-size="11" fill="#9fc4c6">9 个原创剪影</text>
+    <circle cx="160" cy="314" r="3.4" fill="#5eead4"/>
+  </g>
+
+  <!-- 拼图板 -->
+  <g>
+    <rect x="372" y="58" width="236" height="244" rx="26" fill="url(#panelGrad)" stroke="#3b6672" stroke-width="2"/>
+    <rect x="378" y="64" width="224" height="232" rx="21" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="5"/>
+    <g fill="#bfe7e3" opacity="0.35">
+      <circle cx="398" cy="88" r="1.7"/>
+      <circle cx="444" cy="88" r="1.7"/>
+      <circle cx="490" cy="88" r="1.7"/>
+      <circle cx="536" cy="88" r="1.7"/>
+      <circle cx="582" cy="88" r="1.7"/>
+      <circle cx="398" cy="134" r="1.7"/>
+      <circle cx="444" cy="134" r="1.7"/>
+      <circle cx="490" cy="134" r="1.7"/>
+      <circle cx="536" cy="134" r="1.7"/>
+      <circle cx="582" cy="134" r="1.7"/>
+      <circle cx="398" cy="180" r="1.7"/>
+      <circle cx="444" cy="180" r="1.7"/>
+      <circle cx="490" cy="180" r="1.7"/>
+      <circle cx="536" cy="180" r="1.7"/>
+      <circle cx="582" cy="180" r="1.7"/>
+      <circle cx="398" cy="226" r="1.7"/>
+      <circle cx="444" cy="226" r="1.7"/>
+      <circle cx="490" cy="226" r="1.7"/>
+      <circle cx="536" cy="226" r="1.7"/>
+      <circle cx="582" cy="226" r="1.7"/>
+      <circle cx="398" cy="272" r="1.7"/>
+      <circle cx="444" cy="272" r="1.7"/>
+      <circle cx="490" cy="272" r="1.7"/>
+      <circle cx="536" cy="272" r="1.7"/>
+      <circle cx="582" cy="272" r="1.7"/>
+    </g>
+
+    <g filter="url(#pieceShadow)" stroke-linejoin="round" stroke-width="3">
+      <polygon points="398,88 490,88 398,180" fill="url(#gM)" stroke="#65500a"/>
+      <polygon points="490,88 582,88 536,134" fill="url(#gS1)" stroke="#16522b"/>
+      <polygon points="490,88 536,134 490,180 444,134" fill="url(#gSQ)" stroke="#392978"/>
+      <polygon points="444,134 444,226 398,272 398,180" fill="url(#gP)" stroke="#741b42"/>
+      <polygon points="444,226 444,134 490,180" fill="url(#gS2)" stroke="#0d3b67"/>
+      <polygon points="582,88 582,272 490,180" fill="url(#gL2)" stroke="#6f3607"/>
+      <polygon points="582,272 398,272 490,180" fill="url(#gL1)" stroke="#6d1c1b"/>
+    </g>
+
+    <!-- 内圈高光 -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.34" stroke-width="1.6" stroke-linejoin="round">
+      <polygon points="404,98 474,98 404,166"/>
+      <polygon points="494,95 518,112 494,130 470,112"/>
+      <polygon points="573,112 573,250 512,182"/>
+      <polygon points="405,271 490,271 566,271" stroke-opacity="0.18"/>
+    </g>
+
+    <!-- 完成小徽章 -->
+    <g>
+      <circle cx="490" cy="180" r="15" fill="#081219" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.86" stroke-width="2"/>
+      <path d="M482.5 180.4 L488 186 L498 175" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- 漂浮的小拼块装饰 -->
+  <g opacity="0.9">
+    <polygon points="338,44 358,44 358,64" fill="#5eead4" opacity="0.75" transform="rotate(14 348 54)"/>
+    <polygon points="612,30 628,38 620,54" fill="#ffd166" opacity="0.85" transform="rotate(-12 620 42)"/>
+    <polygon points="60,70 78,88 60,106 42,88" fill="#f988ae" opacity="0.5" transform="rotate(18 60 88)"/>
+  </g>
+
+  <g fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" opacity="0.6">
+    <path d="M52 338 q10 -6 20 0 t20 0 t20 0 t20 0" />
+  </g>
+</svg>
