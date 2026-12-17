@@ -1,0 +1,1327 @@
+/* 数和（kakuro）—— 原创纸墨水晶数字盘视觉：墨玉线索格 + 暖纸/霜晶白格，全部为本地样式。 */
+
+.kak-root {
+  /* Dark theme (default) */
+  --kak-bg-1: #081013;
+  --kak-bg-2: #0f1e23;
+  --kak-bg-3: #091417;
+  --kak-glow-a: rgba(95, 224, 192, 0.16);
+  --kak-glow-b: rgba(245, 197, 107, 0.13);
+  --kak-glow-c: rgba(155, 232, 212, 0.05);
+  --kak-dots: rgba(196, 232, 222, 0.05);
+  --kak-text: #f2efe4;
+  --kak-muted: #8fa8a1;
+  --kak-title-a: #f7f0da;
+  --kak-title-b: #f5c56b;
+  --kak-title-c: #5fe0c0;
+  --kak-subtitle: rgba(143, 234, 210, 0.62);
+  --kak-panel: rgba(10, 24, 28, 0.74);
+  --kak-panel-2: rgba(9, 22, 26, 0.6);
+  --kak-border: rgba(140, 220, 200, 0.16);
+  --kak-accent: #5fe0c0;
+  --kak-accent-2: #f5c56b;
+  --kak-new-bg: linear-gradient(160deg, rgba(18, 110, 92, 0.5), rgba(8, 52, 44, 0.78));
+  --kak-new-border: rgba(95, 224, 192, 0.42);
+  --kak-new-text: #e7fff7;
+  --kak-btn-bg: rgba(11, 27, 31, 0.82);
+  --kak-btn-hover: rgba(20, 46, 50, 0.92);
+  --kak-btn-border: rgba(140, 220, 200, 0.2);
+  --kak-btn-text: #cfe9e0;
+  --kak-active-bg: linear-gradient(160deg, #0f766e, #115e59);
+  --kak-active-text: #f0fdfa;
+  --kak-active-border: rgba(95, 224, 192, 0.85);
+  --kak-tag-bg: rgba(14, 42, 40, 0.82);
+  --kak-tag-border: rgba(140, 220, 200, 0.28);
+  --kak-tag-text: #a9e3d0;
+  --kak-key-bg: linear-gradient(180deg, #17323a, #0e2126);
+  --kak-key-border: rgba(140, 220, 200, 0.28);
+  --kak-key-text: #f4f1e4;
+  --kak-key-erase-bg: linear-gradient(180deg, #33261a, #22180f);
+  --kak-key-erase-border: rgba(245, 197, 107, 0.36);
+  --kak-key-erase-text: #f8d48a;
+  --kak-board-bg: #0a1519;
+  --kak-board-ring: rgba(140, 220, 200, 0.22);
+  --kak-board-shadow: rgba(0, 6, 8, 0.6);
+  --kak-board-glow-a: rgba(95, 224, 192, 0.08);
+  --kak-board-glow-b: rgba(245, 197, 107, 0.06);
+  --kak-cell-1: #1a3037;
+  --kak-cell-2: #122228;
+  --kak-cell-border: rgba(170, 226, 210, 0.14);
+  --kak-value: #f7f2e2;
+  --kak-value-glow: rgba(95, 224, 192, 0.3);
+  --kak-peer-1: #1c3840;
+  --kak-peer-2: #142a30;
+  --kak-same-bg: #1d3f42;
+  --kak-same-text: #f8d48a;
+  --kak-selected-bg: linear-gradient(180deg, #2f8f7c, #1d6156);
+  --kak-selected-text: #ffffff;
+  --kak-selected-ring: #8ff0d6;
+  --kak-selected-glow: rgba(95, 224, 192, 0.45);
+  --kak-conflict-bg: #4a1f29;
+  --kak-conflict-text: #ffe4e6;
+  --kak-conflict-ring: #fb7185;
+  --kak-focus-ring: #f5c56b;
+  --kak-clue-1: #0e1b20;
+  --kak-clue-2: #091317;
+  --kak-clue-border: rgba(140, 220, 200, 0.16);
+  --kak-clue-line: rgba(214, 232, 222, 0.22);
+  --kak-clue-across: #f8d48a;
+  --kak-clue-down: #86ecd2;
+  --kak-clue-related-bg: #16303a;
+  --kak-clue-related-border: rgba(95, 224, 192, 0.8);
+  --kak-clue-related-glow: rgba(95, 224, 192, 0.2);
+  --kak-ok-bg: rgba(52, 211, 153, 0.24);
+  --kak-ok-text: #8ef5c8;
+  --kak-ok-border: rgba(52, 211, 153, 0.75);
+  --kak-bad-bg: rgba(251, 113, 133, 0.24);
+  --kak-bad-text: #ffb3c0;
+  --kak-bad-border: rgba(251, 113, 133, 0.85);
+  --kak-note: #86a69f;
+  --kak-note-match: #f8d48a;
+  --kak-status-dot: #5fe0c0;
+  --kak-status-ok: #34d399;
+  --kak-status-warn: #fb7185;
+  --kak-status-note: #f5c56b;
+  --kak-overlay: rgba(4, 10, 12, 0.72);
+  --kak-veil-bg: rgba(4, 12, 14, 0.42);
+  --kak-veil-text: #e7fff7;
+  --kak-card: #0d2026;
+  --kak-card-border: rgba(140, 220, 200, 0.28);
+  --kak-card-shadow: rgba(0, 6, 8, 0.64);
+  --kak-card-sub: #9fbdb5;
+  --kak-card-chip: rgba(8, 26, 30, 0.8);
+  --kak-win-btn-bg: rgba(11, 31, 35, 0.88);
+  --kak-win-btn-border: rgba(140, 220, 200, 0.28);
+  --kak-win-btn-text: #e7f6f1;
+  --kak-record-bg: rgba(245, 197, 107, 0.14);
+  --kak-record-border: rgba(245, 197, 107, 0.44);
+  --kak-record-text: #fbe3a8;
+  --kak-toast-bg: rgba(9, 27, 31, 0.96);
+  --kak-toast-text: #eefaf5;
+  --kak-toast-border: rgba(140, 220, 200, 0.34);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--kak-text);
+  font-family: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  background:
+    radial-gradient(120% 90% at 10% -10%, var(--kak-glow-a), transparent 55%),
+    radial-gradient(110% 100% at 94% 112%, var(--kak-glow-b), transparent 60%),
+    radial-gradient(70% 55% at 55% 45%, var(--kak-glow-c), transparent 70%),
+    linear-gradient(165deg, var(--kak-bg-1) 0%, var(--kak-bg-2) 48%, var(--kak-bg-3) 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+:root[data-theme='light'] .kak-root {
+  --kak-bg-1: #f8f2e4;
+  --kak-bg-2: #f1e8d4;
+  --kak-bg-3: #fbf7ec;
+  --kak-glow-a: rgba(13, 148, 136, 0.14);
+  --kak-glow-b: rgba(217, 119, 6, 0.12);
+  --kak-glow-c: rgba(15, 118, 110, 0.06);
+  --kak-dots: rgba(15, 92, 80, 0.07);
+  --kak-text: #1b2926;
+  --kak-muted: #5a6f69;
+  --kak-title-a: #0f5c50;
+  --kak-title-b: #0e8574;
+  --kak-title-c: #b45309;
+  --kak-subtitle: rgba(15, 92, 80, 0.62);
+  --kak-panel: rgba(255, 253, 247, 0.88);
+  --kak-panel-2: rgba(255, 253, 247, 0.72);
+  --kak-border: rgba(15, 92, 80, 0.16);
+  --kak-accent: #0d9488;
+  --kak-accent-2: #b45309;
+  --kak-new-bg: linear-gradient(160deg, #ffffff, #dff5ef);
+  --kak-new-border: rgba(13, 148, 136, 0.4);
+  --kak-new-text: #0f5c50;
+  --kak-btn-bg: rgba(255, 253, 247, 0.94);
+  --kak-btn-hover: #f1faf6;
+  --kak-btn-border: rgba(13, 148, 136, 0.24);
+  --kak-btn-text: #164e45;
+  --kak-active-bg: linear-gradient(160deg, #0f8f80, #0f6b62);
+  --kak-active-text: #ffffff;
+  --kak-active-border: rgba(15, 92, 80, 0.85);
+  --kak-tag-bg: #e1f3ee;
+  --kak-tag-border: rgba(15, 118, 110, 0.3);
+  --kak-tag-text: #0f5c50;
+  --kak-key-bg: linear-gradient(180deg, #ffffff, #edf5ef);
+  --kak-key-border: rgba(13, 148, 136, 0.28);
+  --kak-key-text: #142c27;
+  --kak-key-erase-bg: linear-gradient(180deg, #fff8ea, #f6e8cc);
+  --kak-key-erase-border: rgba(180, 83, 9, 0.34);
+  --kak-key-erase-text: #92400e;
+  --kak-board-bg: #fdfaf1;
+  --kak-board-ring: rgba(15, 92, 80, 0.24);
+  --kak-board-shadow: rgba(72, 58, 32, 0.2);
+  --kak-board-glow-a: rgba(13, 148, 136, 0.07);
+  --kak-board-glow-b: rgba(217, 119, 6, 0.07);
+  --kak-cell-1: #fffefb;
+  --kak-cell-2: #f3ecdc;
+  --kak-cell-border: rgba(15, 92, 80, 0.18);
+  --kak-value: #152622;
+  --kak-value-glow: rgba(15, 118, 110, 0.14);
+  --kak-peer-1: #ecf8f4;
+  --kak-peer-2: #dcefe8;
+  --kak-same-bg: #fbe7c4;
+  --kak-same-text: #92400e;
+  --kak-selected-bg: linear-gradient(180deg, #7fd8c4, #45b39d);
+  --kak-selected-text: #052a24;
+  --kak-selected-ring: #0f766e;
+  --kak-selected-glow: rgba(13, 148, 136, 0.32);
+  --kak-conflict-bg: #ffe0e5;
+  --kak-conflict-text: #b91c1c;
+  --kak-conflict-ring: #e11d48;
+  --kak-focus-ring: #b45309;
+  --kak-clue-1: #26332f;
+  --kak-clue-2: #17211f;
+  --kak-clue-border: rgba(10, 40, 36, 0.5);
+  --kak-clue-line: rgba(244, 236, 214, 0.26);
+  --kak-clue-across: #f9d58c;
+  --kak-clue-down: #8be9d1;
+  --kak-clue-related-bg: #2f463f;
+  --kak-clue-related-border: rgba(94, 234, 212, 0.9);
+  --kak-clue-related-glow: rgba(94, 234, 212, 0.25);
+  --kak-ok-bg: rgba(52, 211, 153, 0.32);
+  --kak-ok-text: #d1fae5;
+  --kak-ok-border: rgba(110, 231, 183, 0.85);
+  --kak-bad-bg: rgba(251, 113, 133, 0.34);
+  --kak-bad-text: #ffe4e6;
+  --kak-bad-border: rgba(253, 164, 175, 0.9);
+  --kak-note: #6d837c;
+  --kak-note-match: #b45309;
+  --kak-status-dot: #0d9488;
+  --kak-status-ok: #059669;
+  --kak-status-warn: #e11d48;
+  --kak-status-note: #b45309;
+  --kak-overlay: rgba(40, 32, 16, 0.42);
+  --kak-veil-bg: rgba(253, 250, 241, 0.55);
+  --kak-veil-text: #0f443c;
+  --kak-card: #fffdf7;
+  --kak-card-border: rgba(15, 92, 80, 0.26);
+  --kak-card-shadow: rgba(72, 58, 32, 0.28);
+  --kak-card-sub: #55675f;
+  --kak-card-chip: #f4f0e3;
+  --kak-win-btn-bg: #ffffff;
+  --kak-win-btn-border: rgba(15, 118, 110, 0.28);
+  --kak-win-btn-text: #0f443c;
+  --kak-record-bg: rgba(180, 83, 9, 0.1);
+  --kak-record-border: rgba(180, 83, 9, 0.34);
+  --kak-record-text: #92400e;
+  --kak-toast-bg: rgba(255, 253, 247, 0.97);
+  --kak-toast-text: #1b2926;
+  --kak-toast-border: rgba(15, 118, 110, 0.28);
+}
+
+/* 纸纹 / 晶砂点阵（纯 CSS，不加载任何资源） */
+.kak-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--kak-dots) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 72%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 72%);
+}
+
+.kak-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 布局 ---------- */
+
+.kak-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-areas:
+    'hud'
+    'board'
+    'dock';
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 10px;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-layout {
+  gap: 3px;
+  padding: 6px;
+}
+
+.kak-layout.is-wide {
+  grid-template-areas:
+    'board hud'
+    'board dock';
+  grid-template-columns: minmax(0, 1fr) clamp(228px, 34%, 300px);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 10px;
+  padding: 12px;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-layout.is-wide {
+  column-gap: 10px;
+  row-gap: 5px;
+  padding: 8px;
+}
+
+.kak-hud {
+  grid-area: hud;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-hud {
+  gap: 3px;
+}
+
+.kak-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kak-title-block {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kak-title {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(
+    110deg,
+    var(--kak-title-a),
+    var(--kak-title-b) 55%,
+    var(--kak-title-c)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-title {
+  font-size: 20px;
+}
+
+.kak-subtitle {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--kak-subtitle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kak-puzzle-tag {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--kak-tag-border);
+  background: var(--kak-tag-bg);
+  color: var(--kak-tag-text);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kak-new-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--kak-new-border);
+  background: var(--kak-new-bg);
+  color: var(--kak-new-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 110ms ease,
+    opacity 150ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-new-btn {
+  height: 27px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.kak-new-btn:hover:not(:disabled) {
+  border-color: var(--kak-accent);
+}
+
+.kak-new-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.kak-new-btn:focus-visible,
+.kak-diff-btn:focus-visible,
+.kak-key:focus-visible,
+.kak-action:focus-visible,
+.kak-win-btn:focus-visible,
+.kak-text-btn:focus-visible {
+  outline: 2px solid var(--kak-focus-ring);
+  outline-offset: 2px;
+}
+
+.kak-difficulties {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+}
+
+.kak-diff-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 10px;
+  border: 1px solid var(--kak-btn-border);
+  background: var(--kak-panel-2);
+  color: var(--kak-btn-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-diff-btn {
+  height: 27px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.kak-diff-btn:hover:not(:disabled) {
+  border-color: var(--kak-accent);
+}
+
+.kak-diff-btn[aria-pressed='true'] {
+  border-color: var(--kak-active-border);
+  background: var(--kak-active-bg);
+  color: var(--kak-active-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.kak-diff-size {
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+.kak-stats {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+}
+
+.kak-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--kak-border);
+  background: var(--kak-panel-2);
+  overflow: hidden;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-stat {
+  padding: 2px 6px 3px;
+  border-radius: 8px;
+}
+
+.kak-stat-label {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--kak-muted);
+  white-space: nowrap;
+}
+
+.kak-stat-value {
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--kak-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-stat-value {
+  font-size: 12px;
+}
+
+/* ---------- 棋盘 ---------- */
+
+.kak-board-wrap {
+  grid-area: board;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.kak-board {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--kak-size, 5), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--kak-size, 5), minmax(0, 1fr));
+  padding: 5px;
+  border-radius: 18px;
+  border: 1px solid var(--kak-board-ring);
+  background:
+    radial-gradient(120% 95% at 10% 0%, var(--kak-board-glow-a), transparent 62%),
+    radial-gradient(105% 95% at 100% 100%, var(--kak-board-glow-b), transparent 62%),
+    var(--kak-board-bg);
+  box-shadow:
+    0 18px 42px var(--kak-board-shadow),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  touch-action: manipulation;
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-board {
+  padding: 4px;
+  border-radius: 15px;
+}
+
+.kak-board-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kak-veil-bg);
+  color: var(--kak-veil-text);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  pointer-events: none;
+  backdrop-filter: blur(1.5px);
+}
+
+.kak-board.is-paused .kak-cell,
+.kak-board.is-paused .kak-clue {
+  filter: blur(1.4px) saturate(0.7);
+  opacity: 0.62;
+}
+
+/* ---------- 线索格（墨玉斜线双数字） ---------- */
+
+.kak-clue {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  margin: 1.5px;
+  border-radius: 7px;
+  border: 1px solid var(--kak-clue-border);
+  background: linear-gradient(155deg, var(--kak-clue-1), var(--kak-clue-2));
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-clue {
+  margin: 1px;
+  border-radius: 6px;
+}
+
+.kak-clue.is-blank {
+  opacity: 0.86;
+}
+
+.kak-clue.is-related {
+  border-color: var(--kak-clue-related-border);
+  background: var(--kak-clue-related-bg);
+  box-shadow:
+    0 0 0 1px var(--kak-clue-related-border),
+    0 0 12px var(--kak-clue-related-glow);
+}
+
+.kak-clue.has-ok {
+  border-color: var(--kak-ok-border);
+}
+
+.kak-clue.has-bad {
+  border-color: var(--kak-bad-border);
+}
+
+.kak-clue-line {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.kak-clue-line line {
+  stroke: var(--kak-clue-line);
+  stroke-width: 1.1;
+}
+
+.kak-clue-num {
+  position: absolute;
+  display: block;
+  padding: 1px 2px;
+  border-radius: 4px;
+  font-size: var(--kak-clue-font, 12px);
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.kak-clue-across {
+  top: 3%;
+  right: 5%;
+  color: var(--kak-clue-across);
+}
+
+.kak-clue-down {
+  bottom: 3%;
+  left: 5%;
+  color: var(--kak-clue-down);
+}
+
+.kak-clue-num.is-related:not(.is-ok):not(.is-bad) {
+  filter: brightness(1.14);
+}
+
+.kak-clue-num.is-ok {
+  background: var(--kak-ok-bg);
+  color: var(--kak-ok-text);
+  box-shadow: inset 0 0 0 1px var(--kak-ok-border);
+}
+
+.kak-clue-num.is-bad {
+  background: var(--kak-bad-bg);
+  color: var(--kak-bad-text);
+  box-shadow: inset 0 0 0 1px var(--kak-bad-border);
+}
+
+/* ---------- 白格 ---------- */
+
+.kak-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  margin: 1.5px;
+  padding: 0;
+  border: 1px solid var(--kak-cell-border);
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--kak-cell-1), var(--kak-cell-2));
+  color: var(--kak-value);
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-cell {
+  margin: 1px;
+  border-radius: 6px;
+}
+
+.kak-cell:disabled {
+  cursor: default;
+}
+
+.kak-cell:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--kak-focus-ring);
+  z-index: 2;
+}
+
+.kak-cell.is-peer {
+  background: linear-gradient(180deg, var(--kak-peer-1), var(--kak-peer-2));
+}
+
+.kak-cell.is-same {
+  background: var(--kak-same-bg);
+}
+
+.kak-cell.is-same .kak-value {
+  color: var(--kak-same-text);
+}
+
+.kak-cell.is-conflict {
+  background: var(--kak-conflict-bg);
+  border-color: var(--kak-conflict-ring);
+  color: var(--kak-conflict-text);
+}
+
+.kak-cell.is-conflict .kak-value {
+  color: var(--kak-conflict-text);
+}
+
+.kak-cell.is-selected {
+  background: var(--kak-selected-bg);
+  border-color: var(--kak-selected-ring);
+  color: var(--kak-selected-text);
+  box-shadow:
+    inset 0 0 0 2.5px var(--kak-selected-ring),
+    0 0 16px var(--kak-selected-glow);
+  z-index: 3;
+}
+
+.kak-cell.is-selected .kak-value {
+  color: var(--kak-selected-text);
+  text-shadow: none;
+}
+
+.kak-cell.is-selected.is-conflict {
+  background: var(--kak-conflict-bg);
+  border-color: var(--kak-conflict-ring);
+  color: var(--kak-conflict-text);
+  box-shadow:
+    inset 0 0 0 2.5px var(--kak-conflict-ring),
+    0 0 16px rgba(251, 113, 133, 0.35);
+}
+
+.kak-cell.is-selected.is-conflict .kak-value {
+  color: var(--kak-conflict-text);
+}
+
+.kak-cell.is-shaking {
+  animation: kak-shake 380ms ease;
+}
+
+@keyframes kak-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-2px);
+  }
+  40% {
+    transform: translateX(2px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(1px);
+  }
+}
+
+.kak-value {
+  position: relative;
+  z-index: 1;
+  font-size: var(--kak-value-font, 24px);
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  text-shadow: 0 0 14px var(--kak-value-glow);
+}
+
+.kak-cell.is-filled .kak-value {
+  animation: kak-drop-in 160ms ease;
+}
+
+@keyframes kak-drop-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(-3px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kak-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  padding: 1px 2px;
+  pointer-events: none;
+}
+
+.kak-note {
+  display: block;
+  min-height: 1em;
+  font-size: var(--kak-note-font, 8px);
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+}
+
+.kak-note.is-on {
+  color: var(--kak-note);
+}
+
+.kak-note.is-on.is-match {
+  color: var(--kak-note-match);
+  font-weight: 800;
+}
+
+/* ---------- 数字盘与操作 ---------- */
+
+.kak-dock {
+  grid-area: dock;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-dock {
+  gap: 3px;
+}
+
+.kak-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  height: 16px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--kak-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-status {
+  height: 13px;
+  line-height: 13px;
+  font-size: 10px;
+}
+
+.kak-status-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kak-status-dot);
+}
+
+.kak-status-dot.is-done {
+  background: var(--kak-status-ok);
+}
+
+.kak-status-dot.is-warn {
+  background: var(--kak-status-warn);
+}
+
+.kak-status-dot.is-note {
+  background: var(--kak-status-note);
+}
+
+.kak-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kak-keypad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-keypad {
+  gap: 2px;
+}
+
+.kak-key {
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--kak-key-border);
+  background: var(--kak-key-bg);
+  color: var(--kak-key-text);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 90ms ease,
+    opacity 150ms ease,
+    color 120ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-key {
+  height: 33px;
+  font-size: 17px;
+  border-radius: 9px;
+}
+
+.kak-key.is-erase {
+  border-color: var(--kak-key-erase-border);
+  background: var(--kak-key-erase-bg);
+  color: var(--kak-key-erase-text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-key.is-erase {
+  font-size: 15px;
+}
+
+.kak-key:hover:not(:disabled) {
+  border-color: var(--kak-accent);
+}
+
+.kak-key:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.kak-root[data-notes-mode='true'] .kak-key:not(.is-erase) {
+  border-style: dashed;
+  border-color: var(--kak-accent);
+  color: var(--kak-accent);
+  font-size: 17px;
+}
+
+.kak-actions {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kak-action {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 38px;
+  padding: 0 2px;
+  border-radius: 10px;
+  border: 1px solid var(--kak-btn-border);
+  background: var(--kak-btn-bg);
+  color: var(--kak-btn-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 90ms ease,
+    opacity 150ms ease;
+}
+
+.kak-root:is(.is-compact, .is-short) .kak-action {
+  height: 30px;
+  font-size: 11px;
+  gap: 2px;
+  border-radius: 8px;
+}
+
+.kak-action:hover:not(:disabled) {
+  background: var(--kak-btn-hover);
+  border-color: var(--kak-accent);
+}
+
+.kak-action:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.kak-action.is-active {
+  border-color: var(--kak-active-border);
+  background: var(--kak-active-bg);
+  color: var(--kak-active-text);
+}
+
+.kak-root button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kak-root[data-paused='true'] .kak-new-btn,
+.kak-root[data-paused='true'] .kak-diff-btn {
+  opacity: 0.45;
+}
+
+/* ---------- 浮动提示 / 结算 ---------- */
+
+.kak-toast {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 35;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--kak-toast-border);
+  background: var(--kak-toast-bg);
+  color: var(--kak-toast-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  animation: kak-toast-in 180ms ease;
+}
+
+@keyframes kak-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.kak-win-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--kak-overlay);
+  overflow-y: auto;
+}
+
+.kak-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kak-confetti span {
+  position: absolute;
+  top: -14px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation: kak-confetti-fall 1.5s ease-in forwards;
+}
+
+@keyframes kak-confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(380px) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.kak-win-card {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 100%);
+  margin: auto;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--kak-card-border);
+  background: var(--kak-card);
+  color: var(--kak-text);
+  text-align: center;
+  box-shadow: 0 24px 56px var(--kak-card-shadow);
+  animation: kak-card-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes kak-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kak-win-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 4px;
+  border-radius: 14px;
+  background: var(--kak-card-chip);
+}
+
+.kak-win-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.kak-win-sub {
+  margin: 3px 0 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--kak-card-sub);
+}
+
+.kak-win-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.kak-win-stats > div {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--kak-border);
+  background: var(--kak-card-chip);
+}
+
+.kak-win-stats span {
+  font-size: 10px;
+  color: var(--kak-card-sub);
+}
+
+.kak-win-stats strong {
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.kak-win-best {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  padding: 0 3px;
+  font-size: 11px;
+  color: var(--kak-card-sub);
+}
+
+.kak-win-best span:last-child {
+  font-weight: 700;
+  color: var(--kak-text);
+}
+
+.kak-win-record {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--kak-record-border);
+  background: var(--kak-record-bg);
+  color: var(--kak-record-text);
+  font-size: 11px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.kak-win-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.kak-win-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 11px;
+  border: 1px solid var(--kak-win-btn-border);
+  background: var(--kak-win-btn-bg);
+  color: var(--kak-win-btn-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 90ms ease;
+}
+
+.kak-win-btn:hover {
+  border-color: var(--kak-accent);
+}
+
+.kak-win-btn:active {
+  transform: translateY(1px);
+}
+
+.kak-win-btn.is-primary {
+  border-color: var(--kak-active-border);
+  background: var(--kak-active-bg);
+  color: var(--kak-active-text);
+}
+
+.kak-text-btn {
+  flex: none;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kak-card-sub);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kak-text-btn:hover {
+  color: var(--kak-text);
+}
+
+/* ---------- 窄屏 & 动效降级 ---------- */
+
+@media (max-width: 360px) {
+  .kak-root:not(.is-short) .kak-stat {
+    padding: 3px 6px 4px;
+  }
+
+  .kak-root:not(.is-short) .kak-action {
+    font-size: 11px;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kak-root *,
+  .kak-root *::before,
+  .kak-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .kak-confetti {
+    display: none;
+  }
+
+  .kak-cell.is-shaking {
+    animation: none;
+  }
+}
