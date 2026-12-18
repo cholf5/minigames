@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="幸运宾果 Lucky Bingo 75">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#231457" />
+      <stop offset="0.52" stop-color="#140c38" />
+      <stop offset="1" stop-color="#080520" />
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffcf5c" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#ffcf5c" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRose" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.36" />
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2bd" />
+      <stop offset="0.45" stop-color="#ffc84d" />
+      <stop offset="1" stop-color="#c07a12" />
+    </linearGradient>
+    <radialGradient id="ballWhite" cx="0.35" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="0.55" stop-color="#fde9bd" />
+      <stop offset="1" stop-color="#d39a3d" />
+    </radialGradient>
+    <radialGradient id="ballRose" cx="0.35" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#ffd7de" />
+      <stop offset="0.55" stop-color="#fb7185" />
+      <stop offset="1" stop-color="#a11d3d" />
+    </radialGradient>
+    <radialGradient id="ballTeal" cx="0.35" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#d5fff8" />
+      <stop offset="0.55" stop-color="#2dd4bf" />
+      <stop offset="1" stop-color="#0f6b66" />
+    </radialGradient>
+    <radialGradient id="ballViolet" cx="0.35" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#e9dcff" />
+      <stop offset="0.55" stop-color="#a78bfa" />
+      <stop offset="1" stop-color="#4c1d95" />
+    </radialGradient>
+    <linearGradient id="cardFace" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fffaf0" />
+      <stop offset="0.6" stop-color="#f8ecd3" />
+      <stop offset="1" stop-color="#e3cfa8" />
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <pattern id="stars" width="44" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="8" r="1" fill="#ffe6a3" opacity="0.55" />
+      <circle cx="30" cy="22" r="0.8" fill="#c4b5fd" opacity="0.5" />
+      <circle cx="18" cy="31" r="0.7" fill="#ffe6a3" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <rect width="320" height="180" rx="18" fill="url(#bg)" />
+  <rect width="320" height="180" rx="18" fill="url(#stars)" />
+  <circle cx="64" cy="78" r="78" fill="url(#glowGold)" />
+  <circle cx="244" cy="72" r="78" fill="url(#glowRose)" />
+  <circle cx="160" cy="150" r="86" fill="url(#glowTeal)" />
+
+  <rect x="6" y="6" width="308" height="168" rx="14" fill="none" stroke="url(#gold)" stroke-opacity="0.36" stroke-width="1.2" />
+  <g fill="#ffd76a">
+    <circle cx="22" cy="14" r="2" /><circle cx="52" cy="14" r="1.6" opacity="0.7" />
+    <circle cx="86" cy="14" r="2" /><circle cx="120" cy="14" r="1.6" opacity="0.7" />
+    <circle cx="200" cy="14" r="1.6" opacity="0.7" /><circle cx="234" cy="14" r="2" />
+    <circle cx="268" cy="14" r="1.6" opacity="0.7" /><circle cx="298" cy="14" r="2" />
+  </g>
+  <g fill="#ffd76a">
+    <circle cx="14" cy="48" r="1.8" opacity="0.8" /><circle cx="14" cy="86" r="2" />
+    <circle cx="14" cy="124" r="1.8" opacity="0.8" />
+    <circle cx="306" cy="48" r="1.8" opacity="0.8" /><circle cx="306" cy="86" r="2" />
+    <circle cx="306" cy="124" r="1.8" opacity="0.8" />
+  </g>
+
+  <!-- 左侧：幸运灯球 -->
+  <g transform="translate(22 26)">
+    <circle cx="46" cy="52" r="40" fill="#0b0623" opacity="0.55" filter="url(#soft)" />
+    <circle cx="44" cy="50" r="38" fill="#160e3f" stroke="url(#gold)" stroke-width="2.2" />
+    <circle cx="44" cy="50" r="31" fill="none" stroke="#c4b5fd" stroke-opacity="0.35" stroke-width="1" />
+    <path d="M13 38 Q44 54 75 38 M13 62 Q44 46 75 62 M44 12 Q26 50 44 88 M44 12 Q62 50 44 88" fill="none" stroke="#c4b5fd" stroke-opacity="0.3" stroke-width="1" />
+    <g>
+      <circle cx="30" cy="34" r="9.5" fill="url(#ballRose)" />
+      <text x="30" y="37.4" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="900" fill="#fff">B7</text>
+      <circle cx="57" cy="29" r="9" fill="url(#ballTeal)" />
+      <text x="57" y="32.2" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="8" font-weight="900" fill="#06322f">I22</text>
+      <circle cx="53" cy="55" r="10" fill="url(#ballViolet)" />
+      <text x="53" y="58.4" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="900" fill="#fff">G54</text>
+      <circle cx="27" cy="59" r="9" fill="url(#ballWhite)" />
+      <text x="27" y="62.2" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="8" font-weight="900" fill="#7a3c00">O70</text>
+    </g>
+    <path d="M70 86 L84 104 L66 98 Z" fill="url(#gold)" stroke="#8a5a12" stroke-width="0.8" />
+    <circle cx="12" cy="18" r="10" fill="url(#ballWhite)" stroke="#ffe6a3" stroke-width="1.4" stroke-dasharray="3 2.4" />
+    <text x="12" y="21.4" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="9" font-weight="900" fill="#7a3c00">N</text>
+  </g>
+
+  <!-- 右侧：嘉年华宾果卡 -->
+  <g transform="translate(182 24) rotate(4 56 58)">
+    <rect x="3" y="5" width="112" height="116" rx="10" fill="#05030f" opacity="0.5" filter="url(#soft)" />
+    <rect width="112" height="116" rx="10" fill="url(#cardFace)" stroke="url(#gold)" stroke-width="2" />
+    <rect x="4" y="4" width="104" height="108" rx="7" fill="none" stroke="#c98a2e" stroke-opacity="0.35" stroke-width="0.8" />
+    <g font-family="system-ui, 'Segoe UI', sans-serif" font-size="11" font-weight="900" text-anchor="middle">
+      <text x="19" y="20" fill="#e11d48">B</text>
+      <text x="37.5" y="20" fill="#d97706">I</text>
+      <text x="56" y="20" fill="#0d9488">N</text>
+      <text x="74.5" y="20" fill="#7c3aed">G</text>
+      <text x="93" y="20" fill="#db2777">O</text>
+    </g>
+    <g font-family="system-ui, 'Segoe UI', sans-serif" font-size="8.4" font-weight="800" text-anchor="middle" fill="#2a1b45">
+      <text x="19" y="36">4</text><text x="37.5" y="36">19</text><text x="56" y="36">34</text><text x="74.5" y="36">49</text><text x="93" y="36">66</text>
+      <text x="19" y="52">11</text><text x="37.5" y="52">25</text><text x="56" y="52">41</text><text x="74.5" y="52">52</text><text x="93" y="52">70</text>
+      <text x="19" y="68">2</text><text x="37.5" y="68">17</text>
+      <text x="74.5" y="68">58</text><text x="93" y="68">63</text>
+      <text x="19" y="84">8</text><text x="37.5" y="84">22</text><text x="56" y="84">39</text><text x="74.5" y="84">47</text><text x="93" y="84">61</text>
+      <text x="19" y="100">14</text><text x="37.5" y="100">29</text><text x="56" y="100">44</text><text x="74.5" y="100">55</text><text x="93" y="100">75</text>
+    </g>
+    <g>
+      <circle cx="37.5" cy="49" r="6.4" fill="url(#gold)" opacity="0.95" />
+      <circle cx="74.5" cy="49" r="6.4" fill="url(#gold)" opacity="0.95" />
+      <circle cx="19" cy="33" r="6.4" fill="url(#gold)" opacity="0.95" />
+      <path d="M15.5 33 l2.4 2.5 4.4 -4.6" fill="none" stroke="#3b2100" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M34 49 l2.4 2.5 4.4 -4.6" fill="none" stroke="#3b2100" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M71 49 l2.4 2.5 4.4 -4.6" fill="none" stroke="#3b2100" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="56" cy="64" r="10.5" fill="#7c3aed" stroke="#ffe08a" stroke-width="1.6" />
+      <text x="56" y="61.4" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="7" font-weight="900" fill="#ffe9b0">FREE</text>
+      <path d="M50.5 66.5 l3 3 6.4 -6.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <path d="M6 48 H109" stroke="#ffc84d" stroke-width="2.4" opacity="0.85" stroke-linecap="round" />
+    <path d="M6 48 H109" stroke="#fff3c4" stroke-width="0.9" opacity="0.8" stroke-linecap="round" />
+  </g>
+
+  <!-- 彩纸碎片 -->
+  <g>
+    <rect x="150" y="28" width="6" height="3" rx="1" fill="#fb7185" transform="rotate(24 150 28)" />
+    <rect x="166" y="42" width="5" height="2.6" rx="1" fill="#2dd4bf" transform="rotate(-18 166 42)" />
+    <rect x="148" y="118" width="6" height="3" rx="1" fill="#a78bfa" transform="rotate(-30 148 118)" />
+    <rect x="288" y="120" width="5" height="2.6" rx="1" fill="#ffc84d" transform="rotate(20 288 120)" />
+    <path d="M160 20 l1.6 4.2 4.2 1.6 -4.2 1.6 -1.6 4.2 -1.6 -4.2 -4.2 -1.6 4.2 -1.6 z" fill="#ffe08a" opacity="0.9" />
+    <path d="M300 94 l1.3 3.4 3.4 1.3 -3.4 1.3 -1.3 3.4 -1.3 -3.4 -3.4 -1.3 3.4 -1.3 z" fill="#ffe08a" opacity="0.8" />
+  </g>
+
+  <!-- 标题 -->
+  <text x="160" y="160" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="23" font-weight="900" fill="url(#gold)" letter-spacing="5">幸运宾果</text>
+  <text x="160" y="173" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="7.5" font-weight="700" fill="#d8c9ff" letter-spacing="4">LUCKY BINGO · 75 BALLS</text>
+
+  <!-- 左上角徽标 -->
+  <g transform="translate(16 14)">
+    <rect width="82" height="20" rx="10" fill="#1c0f45" stroke="#ffc84d" stroke-opacity="0.5" />
+    <circle cx="11" cy="10" r="3" fill="#ffc84d" />
+    <text x="19" y="13.4" font-family="system-ui, 'Segoe UI', sans-serif" font-size="8.5" font-weight="800" fill="#ffe9a8" letter-spacing="1">75 BALLS</text>
+  </g>
+</svg>
