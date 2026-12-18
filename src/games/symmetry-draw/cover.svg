@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="对称画板封面">
+  <defs>
+    <linearGradient id="sdBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b1a"/>
+      <stop offset="0.55" stop-color="#0e1634"/>
+      <stop offset="1" stop-color="#171033"/>
+    </linearGradient>
+    <radialGradient id="sdGlowA" cx="0.16" cy="0.08" r="0.62">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sdGlowB" cx="0.96" cy="0.96" r="0.58">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sdBoard" cx="0.5" cy="0.42" r="0.76">
+      <stop offset="0" stop-color="#1b2558"/>
+      <stop offset="0.58" stop-color="#101838"/>
+      <stop offset="1" stop-color="#080d20"/>
+    </radialGradient>
+    <pattern id="sdDots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="0.85" fill="#a5b4fc" fill-opacity="0.2"/>
+    </pattern>
+    <linearGradient id="sdAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <clipPath id="sdClip">
+      <rect x="86" y="16" width="148" height="148" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <rect width="320" height="180" fill="url(#sdBg)"/>
+  <rect width="320" height="180" fill="url(#sdGlowA)"/>
+  <rect width="320" height="180" fill="url(#sdGlowB)"/>
+
+  <!-- 星点与轨道 -->
+  <g fill="#e0e7ff">
+    <circle cx="18" cy="18" r="1" opacity="0.7"/>
+    <circle cx="46" cy="30" r="0.8" opacity="0.5"/>
+    <circle cx="12" cy="150" r="1.1" opacity="0.55"/>
+    <circle cx="70" cy="160" r="0.8" opacity="0.45"/>
+    <circle cx="252" cy="14" r="0.9" opacity="0.6"/>
+    <circle cx="302" cy="20" r="1.1" opacity="0.7"/>
+    <circle cx="310" cy="160" r="0.9" opacity="0.5"/>
+    <circle cx="244" cy="168" r="0.8" opacity="0.45"/>
+  </g>
+  <g fill="none" stroke="#c7d2fe" stroke-opacity="0.7" stroke-linecap="round">
+    <path d="M34 12v6M31 15h6" stroke-width="1.2"/>
+    <path d="M58 148v5M55.5 150.5h5" stroke-width="1"/>
+    <path d="M296 34v6M293 37h6" stroke-width="1.2"/>
+    <path d="M262 152v4M260 154h4" stroke-width="0.9"/>
+  </g>
+  <circle cx="160" cy="90" r="88" fill="none" stroke="#c7d2fe" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 6"/>
+
+  <!-- 画板 -->
+  <rect x="86" y="21" width="148" height="148" rx="24" fill="#040713" opacity="0.6"/>
+  <rect x="86" y="16" width="148" height="148" rx="24" fill="url(#sdBoard)"/>
+  <rect x="86" y="16" width="148" height="148" rx="24" fill="url(#sdDots)"/>
+
+  <g clip-path="url(#sdClip)">
+    <!-- 镜面轴与辅助圆 -->
+    <g stroke="#c7d2fe" stroke-opacity="0.16" stroke-width="0.8" fill="none">
+      <circle cx="160" cy="90" r="68" stroke-dasharray="2.4 3"/>
+      <circle cx="160" cy="90" r="38" stroke-dasharray="1.6 3.4"/>
+      <path d="M160 10v160M82 90h156M103.6 33.6l112.8 112.8M216.4 33.6 103.6 146.4"/>
+      <path d="M139.7 19.2 180.3 160.8M180.3 19.2 139.7 160.8M94.4 70.3l131.2 39.4M225.6 70.3 94.4 109.7"/>
+    </g>
+
+    <!-- 八角万花筒主花瓣 -->
+    <g transform="rotate(0 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(45 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(90 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(135 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(180 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(225 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(270 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+    <g transform="rotate(315 160 90)">
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#8b5cf6" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/>
+      <path d="M160 90C171 74 172 48 160 26M160 90C149 74 148 48 160 26" fill="none" stroke="#a78bfa" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M160 90C166 80 166 64 160 50M160 90C154 80 154 64 160 50" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="160" cy="24" r="2.1" fill="#fbbf24"/>
+      <circle cx="160" cy="48" r="1.4" fill="#f472b6"/>
+    </g>
+
+    <!-- 花心 -->
+    <circle cx="160" cy="90" r="9" fill="#0d1430" stroke="#c4b5fd" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="160" cy="88.4" r="2.6" fill="#f472b6"/>
+    <circle cx="155.4" cy="92.2" r="1.8" fill="#22d3ee"/>
+    <circle cx="164.6" cy="92.2" r="1.8" fill="#fbbf24"/>
+  </g>
+  <rect x="86" y="16" width="148" height="148" rx="24" fill="none" stroke="#a5b4fc" stroke-opacity="0.28" stroke-width="1.2"/>
+
+  <!-- 左侧调色板卡片 -->
+  <rect x="14" y="48" width="54" height="84" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#c7d2fe" stroke-opacity="0.16"/>
+  <g>
+    <rect x="21" y="56" width="16" height="13" rx="4.5" fill="#8b5cf6"/>
+    <rect x="45" y="56" width="16" height="13" rx="4.5" fill="#06b6d4"/>
+    <rect x="21" y="75" width="16" height="13" rx="4.5" fill="#10b981"/>
+    <rect x="45" y="75" width="16" height="13" rx="4.5" fill="#f59e0b"/>
+    <rect x="21" y="94" width="16" height="13" rx="4.5" fill="#f97316"/>
+    <rect x="45" y="94" width="16" height="13" rx="4.5" fill="#f43f5e"/>
+    <rect x="21" y="113" width="16" height="13" rx="4.5" fill="#ec4899"/>
+    <rect x="45" y="113" width="16" height="13" rx="4.5" fill="#3b82f6"/>
+    <rect x="19.6" y="54.6" width="18.8" height="15.8" rx="5.6" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1.1"/>
+    <path d="m25.2 62.6 1.9 1.9 3.4-3.7" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 右侧笔触与模式徽标 -->
+  <g transform="translate(264 46)">
+    <rect x="0" y="0" width="42" height="40" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#c7d2fe" stroke-opacity="0.16"/>
+    <path d="M21 7v26" stroke="#c7d2fe" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="2 2.6" stroke-linecap="round"/>
+    <path d="M17 13 7 20l10 7V13Z" fill="#8b5cf6" fill-opacity="0.85"/>
+    <path d="M25 13l10 7-10 7V13Z" fill="#22d3ee" fill-opacity="0.85"/>
+  </g>
+  <g transform="translate(258 98)">
+    <rect x="0" y="0" width="48" height="38" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#c7d2fe" stroke-opacity="0.16"/>
+    <path d="M12 25c6-2 10-8 10-15" fill="none" stroke="#f472b6" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 25c6-2 10-8 10-15" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="24" cy="9" r="2.2" fill="#fbbf24"/>
+    <circle cx="34" cy="18" r="1.6" fill="#22d3ee"/>
+    <circle cx="38" cy="27" r="1.3" fill="#a78bfa"/>
+  </g>
+</svg>

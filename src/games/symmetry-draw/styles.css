@@ -1,0 +1,708 @@
+/* 对称画板 — 星空画室：深色夜光画布与浅色晨光画纸两套主题，工具坞在窄屏沉底、宽屏侧置。 */
+.sd-host {
+  width: 100%;
+  height: 100%;
+}
+
+.sd-root {
+  --sd-bg-a: #080c1b;
+  --sd-bg-b: #0d1328;
+  --sd-bg-1: rgba(139, 92, 246, 0.18);
+  --sd-bg-2: rgba(34, 211, 238, 0.14);
+  --sd-panel: rgba(15, 23, 48, 0.78);
+  --sd-panel-solid: #0e1530;
+  --sd-panel-border: rgba(148, 163, 216, 0.16);
+  --sd-panel-shadow: 0 14px 40px -22px rgba(0, 0, 0, 0.85);
+  --sd-dialog-bg: #111a36;
+  --sd-btn: rgba(148, 163, 216, 0.09);
+  --sd-btn-hover: rgba(148, 163, 216, 0.17);
+  --sd-chip: rgba(148, 163, 216, 0.08);
+  --sd-border: rgba(148, 163, 216, 0.16);
+  --sd-fg: #eef2ff;
+  --sd-muted: #93a3c8;
+  --sd-accent: #8b5cf6;
+  --sd-accent-2: #22d3ee;
+  --sd-accent-strong: #c4b5fd;
+  --sd-accent-grad-a: #8b5cf6;
+  --sd-accent-grad-b: #3b82f6;
+  --sd-accent-glow: rgba(124, 92, 255, 0.55);
+  --sd-ring: rgba(167, 139, 250, 0.65);
+  --sd-active-soft: rgba(139, 92, 246, 0.2);
+  --sd-eraser-fg: #fda4af;
+  --sd-board-a: #16204a;
+  --sd-board-b: #090f24;
+  --sd-board-border: rgba(148, 163, 255, 0.22);
+  --sd-board-dot: rgba(165, 180, 252, 0.16);
+  --sd-board-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.08), 0 24px 60px -22px rgba(0, 0, 0, 0.85),
+    0 0 46px -12px rgba(99, 102, 241, 0.32);
+  --sd-toast-bg: rgba(9, 14, 32, 0.88);
+  --sd-toast-fg: #e0e7ff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--sd-fg);
+  font-family:
+    system-ui, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: var(--sd-bg-b);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 12% 0%, var(--sd-bg-1), transparent 62%),
+    radial-gradient(ellipse 55% 48% at 100% 100%, var(--sd-bg-2), transparent 64%),
+    linear-gradient(160deg, var(--sd-bg-a), var(--sd-bg-b));
+}
+
+:root[data-theme='light'] .sd-root {
+  --sd-bg-a: #f5f2ec;
+  --sd-bg-b: #e9eefb;
+  --sd-bg-1: rgba(124, 58, 237, 0.1);
+  --sd-bg-2: rgba(8, 145, 178, 0.1);
+  --sd-panel: rgba(255, 255, 255, 0.86);
+  --sd-panel-solid: #ffffff;
+  --sd-panel-border: rgba(15, 23, 42, 0.09);
+  --sd-panel-shadow: 0 14px 36px -24px rgba(15, 23, 42, 0.28);
+  --sd-dialog-bg: #ffffff;
+  --sd-btn: rgba(15, 23, 42, 0.05);
+  --sd-btn-hover: rgba(15, 23, 42, 0.1);
+  --sd-chip: rgba(15, 23, 42, 0.05);
+  --sd-border: rgba(15, 23, 42, 0.1);
+  --sd-fg: #1e293b;
+  --sd-muted: #5b6b86;
+  --sd-accent: #7c3aed;
+  --sd-accent-2: #0891b2;
+  --sd-accent-strong: #6d28d9;
+  --sd-accent-grad-a: #7c3aed;
+  --sd-accent-grad-b: #0e7490;
+  --sd-accent-glow: rgba(124, 58, 237, 0.35);
+  --sd-ring: rgba(124, 58, 237, 0.5);
+  --sd-active-soft: rgba(124, 58, 237, 0.12);
+  --sd-eraser-fg: #be123c;
+  --sd-board-a: #fffefb;
+  --sd-board-b: #f0ece2;
+  --sd-board-border: rgba(15, 23, 42, 0.12);
+  --sd-board-dot: rgba(15, 23, 42, 0.1);
+  --sd-board-shadow: 0 22px 48px -24px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(15, 23, 42, 0.03);
+  --sd-toast-bg: rgba(15, 23, 42, 0.86);
+  --sd-toast-fg: #f8fafc;
+}
+
+.sd-root button {
+  font-family: inherit;
+}
+
+.sd-root button:focus-visible {
+  outline: 2px solid var(--sd-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- 顶部：统计 + 对称模式 ---------- */
+.sd-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px 6px;
+}
+
+.sd-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sd-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--sd-border);
+  border-radius: 999px;
+  background: var(--sd-chip);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sd-stat-label {
+  color: var(--sd-muted);
+}
+
+.sd-stat strong {
+  color: var(--sd-fg);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sd-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  min-width: 0;
+  padding: 1px;
+}
+
+.sd-mode {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--sd-border);
+  border-radius: 11px;
+  background: var(--sd-btn);
+  color: var(--sd-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.sd-mode:hover {
+  background: var(--sd-btn-hover);
+  color: var(--sd-fg);
+}
+
+.sd-mode.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--sd-accent-grad-a), var(--sd-accent-grad-b));
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 18px -8px var(--sd-accent-glow);
+}
+
+.sd-mode-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+
+.sd-mode-copies {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 主区域：画布舞台 + 工具坞 ---------- */
+.sd-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 8px 8px;
+}
+
+.sd-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sd-artboard {
+  position: relative;
+  flex: 0 0 auto;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--sd-board-border);
+  border-radius: 18px;
+  background-color: var(--sd-board-b);
+  background-image:
+    radial-gradient(var(--sd-board-dot) 1px, transparent 1.25px),
+    radial-gradient(circle at 50% 42%, var(--sd-board-a), var(--sd-board-b) 74%);
+  background-size:
+    2.78% 2.78%,
+    100% 100%;
+  box-shadow: var(--sd-board-shadow);
+}
+
+.sd-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sd-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 5;
+  max-width: min(92%, 420px);
+  padding: 6px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 216, 0.18);
+  border-radius: 999px;
+  background: var(--sd-toast-bg);
+  color: var(--sd-toast-fg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.sd-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 工具坞（默认：窄屏沉底） ---------- */
+.sd-dock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--sd-panel-border);
+  border-radius: 16px;
+  background: var(--sd-panel);
+  box-shadow: var(--sd-panel-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.sd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.sd-group-colors,
+.sd-group-brushes,
+.sd-group-actions {
+  flex: 1 1 100%;
+}
+
+.sd-group-label {
+  display: none;
+  color: var(--sd-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sd-colors {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.sd-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: var(--swatch);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -6px 10px rgba(0, 0, 0, 0.16),
+    inset 0 4px 8px rgba(255, 255, 255, 0.16);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.15s ease;
+}
+
+.sd-swatch.is-active {
+  box-shadow:
+    0 0 0 2px var(--sd-panel-solid),
+    0 0 0 4px var(--sd-fg),
+    0 4px 14px -6px var(--swatch);
+}
+
+.sd-swatch svg {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.sd-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.sd-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sd-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--sd-btn);
+  color: var(--sd-fg);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.sd-tool:hover:not(:disabled) {
+  background: var(--sd-btn-hover);
+}
+
+.sd-tool svg {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+}
+
+.sd-tool.is-active {
+  border-color: var(--sd-ring);
+  background: var(--sd-active-soft);
+  color: var(--sd-accent-strong);
+}
+
+.sd-tool.sd-eraser.is-active {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--sd-eraser-fg);
+}
+
+.sd-tool:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.sd-dot {
+  flex: 0 0 auto;
+  display: inline-block;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.sd-dot[data-size='thin'] {
+  width: 5px;
+  height: 5px;
+}
+
+.sd-dot[data-size='medium'] {
+  width: 8px;
+  height: 8px;
+}
+
+.sd-dot[data-size='thick'] {
+  width: 12px;
+  height: 12px;
+}
+
+.sd-hint {
+  display: none;
+  margin: 2px 0 0;
+  color: var(--sd-muted);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+/* ---------- 清空确认框 ---------- */
+.sd-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(3, 7, 18, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.sd-dialog {
+  width: min(340px, 100%);
+  padding: 18px 18px 14px;
+  border: 1px solid var(--sd-panel-border);
+  border-radius: 18px;
+  background: var(--sd-dialog-bg);
+  color: var(--sd-fg);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+}
+
+.sd-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sd-dialog p {
+  margin: 0 0 14px;
+  color: var(--sd-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.sd-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sd-btn {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.sd-btn-ghost {
+  border-color: var(--sd-border);
+  background: var(--sd-btn);
+  color: var(--sd-fg);
+}
+
+.sd-btn-ghost:hover {
+  background: var(--sd-btn-hover);
+}
+
+.sd-btn-danger {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.sd-btn-danger:hover {
+  background: #be123c;
+}
+
+/* ---------- 宽屏：工具坞侧置 ---------- */
+@media (min-width: 760px) {
+  .sd-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px 8px;
+  }
+
+  .sd-stats {
+    flex: 0 0 auto;
+  }
+
+  .sd-modes {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    overflow: visible;
+  }
+
+  .sd-main {
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 12px 12px;
+  }
+
+  .sd-dock {
+    flex: 0 0 224px;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    width: 224px;
+    gap: 8px;
+    padding: 10px;
+    overflow-y: auto;
+  }
+
+  .sd-group-colors,
+  .sd-group-brushes,
+  .sd-group-actions {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .sd-group-label {
+    display: block;
+  }
+
+  .sd-colors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .sd-swatch {
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .sd-row {
+    gap: 6px;
+  }
+
+  .sd-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sd-tool {
+    height: 34px;
+  }
+}
+
+@media (min-width: 760px) and (min-height: 561px) {
+  .sd-hint {
+    display: block;
+  }
+}
+
+/* 矮屏横屏（如 844×390）：压缩顶部与工具坞，保证画布仍有足够空间 */
+@media (min-width: 760px) and (max-height: 560px) {
+  .sd-head {
+    gap: 8px;
+    padding: 5px 12px 4px;
+  }
+
+  .sd-stats {
+    gap: 4px;
+  }
+
+  .sd-stat {
+    padding: 1px 6px;
+    font-size: 10.5px;
+  }
+
+  .sd-stat strong {
+    font-size: 11.5px;
+  }
+
+  .sd-modes {
+    gap: 4px 5px;
+  }
+
+  .sd-mode {
+    gap: 4px;
+    height: 34px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .sd-mode-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .sd-mode-copies {
+    font-size: 9.5px;
+  }
+
+  .sd-main {
+    gap: 8px;
+    padding: 0 10px 8px;
+  }
+
+  .sd-dock {
+    flex-basis: 204px;
+    width: 204px;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .sd-group-label,
+  .sd-hint {
+    display: none;
+  }
+
+  .sd-swatch {
+    height: 34px;
+  }
+
+  .sd-tool {
+    height: 34px;
+    font-size: 11px;
+  }
+}
+
+/* 超窄屏（如 320px）：模式按钮隐藏份数角标并收紧间距，5 个模式两行全部可见 */
+@media (max-width: 359px) {
+  .sd-head {
+    padding: 7px 8px 5px;
+  }
+
+  .sd-modes {
+    gap: 5px;
+  }
+
+  .sd-mode {
+    gap: 4px;
+    height: 32px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .sd-mode-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .sd-mode-copies {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .sd-canvas {
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-root *,
+  .sd-root *::before,
+  .sd-root *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
