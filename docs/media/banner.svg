@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-label="Mini Games Collection — 100 款开箱即玩的开源 HTML5 小游戏合集">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="0.55" stop-color="#0c1326"/>
+      <stop offset="1" stop-color="#0a1628"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="number" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="0.5" stop-color="#f0f9ff"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <linearGradient id="snake" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.16"/>
+    </pattern>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', system-ui, sans-serif; }
+      .chip { fill: #0f172a; stroke: #8b5cf6; stroke-opacity: 0.45; }
+      .chipText { fill: #dbeafe; font-size: 16px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#dots)"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <circle cx="1080" cy="40" r="300" fill="url(#glowA)"/>
+  <circle cx="1220" cy="330" r="250" fill="url(#glowB)"/>
+  <circle cx="180" cy="360" r="230" fill="url(#glowA)" opacity="0.55"/>
+
+  <!-- Brand mark -->
+  <rect x="64" y="86" width="74" height="74" rx="21" fill="url(#brand)"/>
+  <rect x="74" y="98" width="54" height="38" rx="15" fill="#0b1224" opacity="0.92"/>
+  <path d="M90 108v18M81 117h18" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="112" cy="111" r="3.6" fill="#67e8f9"/>
+  <circle cx="119" cy="120" r="3.6" fill="#a78bfa"/>
+  <rect x="66" y="164" width="70" height="4" rx="2" fill="url(#brand)" opacity="0.55"/>
+
+  <!-- Title and tagline -->
+  <text x="162" y="128" font-size="50" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Mini Games Collection</text>
+  <text x="162" y="170" font-size="23" font-weight="600" fill="#cbd5e1">100 款开箱即玩的开源 HTML5 小游戏合集</text>
+
+  <!-- Feature chips -->
+  <g>
+    <rect class="chip" x="162" y="204" width="118" height="36" rx="18"/>
+    <text class="chipText" x="221" y="228" text-anchor="middle">100 款游戏</text>
+
+    <rect class="chip" x="290" y="204" width="100" height="36" rx="18"/>
+    <text class="chipText" x="340" y="228" text-anchor="middle">6 大分类</text>
+
+    <rect class="chip" x="400" y="204" width="160" height="36" rx="18"/>
+    <text class="chipText" x="480" y="228" text-anchor="middle">纯静态 · 离线可玩</text>
+
+    <rect class="chip" x="570" y="204" width="204" height="36" rx="18"/>
+    <text class="chipText" x="672" y="228" text-anchor="middle">React · Phaser · Canvas</text>
+  </g>
+
+  <circle cx="168" cy="284" r="5" fill="#34d399"/>
+  <text x="184" y="290" font-size="18" font-weight="600" fill="#93c5fd">cholf5.github.io/minigames</text>
+  <text x="450" y="290" font-size="16" font-weight="500" fill="#8fa0bd">打开浏览器，随时来一局</text>
+
+  <!-- Right-hand illustration: big 100 + playful shapes -->
+  <g>
+    <rect x="864" y="46" width="368" height="268" rx="34" fill="#0b1324" fill-opacity="0.72" stroke="#94a3b8" stroke-opacity="0.18"/>
+    <circle cx="1048" cy="140" r="118" fill="url(#glowA)" opacity="0.85"/>
+    <text x="1048" y="198" text-anchor="middle" font-size="150" font-weight="900" fill="url(#number)" letter-spacing="-6">100</text>
+    <text x="1048" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#cbd5e1" letter-spacing="5">GAMES · 6 CATEGORIES</text>
+
+    <!-- Tetris blocks -->
+    <g transform="translate(912 78)">
+      <rect x="0" y="0" width="26" height="26" rx="6" fill="#a78bfa"/>
+      <rect x="28" y="0" width="26" height="26" rx="6" fill="#a78bfa"/>
+      <rect x="56" y="0" width="26" height="26" rx="6" fill="#8b5cf6"/>
+      <rect x="28" y="28" width="26" height="26" rx="6" fill="#c4b5fd"/>
+    </g>
+    <!-- Snake -->
+    <g transform="translate(1140 276)">
+      <rect x="0" y="0" width="24" height="24" rx="7" fill="url(#snake)"/>
+      <rect x="27" y="0" width="24" height="24" rx="7" fill="url(#snake)"/>
+      <rect x="54" y="0" width="24" height="24" rx="7" fill="#a3e635"/>
+      <circle cx="68" cy="8" r="3" fill="#0b1324"/>
+    </g>
+    <!-- Spark -->
+    <path d="M1168 92l7 17 17 7-17 7-7 17-7-17-17-7 17-7 7-17Z" fill="#fbbf24" opacity="0.9"/>
+    <circle cx="920" cy="262" r="12" fill="none" stroke="#22d3ee" stroke-width="3.5" opacity="0.85"/>
+    <circle cx="944" cy="286" r="6" fill="#f472b6" opacity="0.85"/>
+    <path d="M900 250l-14 36M1180 232l18 10" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- Bottom accent line -->
+  <rect x="0" y="356" width="1280" height="4" fill="url(#brand)" opacity="0.85"/>
+</svg>
