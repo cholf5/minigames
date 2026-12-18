@@ -8,16 +8,14 @@
 
 ## 版本状态
 
-### v1.0 — MVP（已完成，部署挂起）
+### v1.0 — MVP（已完成，已部署上线）
 
 已完成：
 
 - 三款游戏：Snake（Phaser 3）、Minesweeper（React）、Tetris（Canvas 2D + 纯引擎）。
 - 平台核心：游戏注册表与按需加载、统一生命周期管理（暂停/继续/重开/退出清理）、本地存储隔离与降级、最近游玩、推荐/分类/搜索、深色与浅色主题、响应式布局、单元测试与 CI 构建流程。
 
-挂起项：
-
-- **GitHub Pages 部署** — 仓库暂时保持 private，由用户决定是否公开；部署配置已就绪，CI 的 Configure Pages 步骤在私有仓库失败属预期。见 [#4](https://github.com/cholf5/minigames/issues/4)。
+部署：GitHub Pages 已上线，<https://cholf5.github.io/minigames/>（此前因仓库私有而挂起的部署项已解决，见 [#4](https://github.com/cholf5/minigames/issues/4)）。
 
 ### v1.1 — 个人化与设置（已完成）
 
@@ -93,15 +91,21 @@
   - UI：`ShareCardDialog` 预览 / 下载 / 分享 / 关闭，支持 Escape、遮罩点击、焦点陷阱与恢复、背景滚动锁定、移动端底部抽屉；成就页总进度区新增「生成分享图」，游戏页 `GameInfo`（桌面侧栏与移动端说明抽屉）新增「生成挑战卡」，按钮在 UI 层播放点击音效。
   - 验证：`pnpm test`（705 项，含 15 项分享 / 图标单测）、`lint`、`typecheck`、`build`、`pnpm run doctor` 全部通过；无头 Chrome 实测成就卡与挑战卡 PNG 均为 1080 宽、magic number 正确、像素非空白，0 解锁与 9 枚解锁两种状态正常，2048（React）与 Snake（Phaser）分享入口正常，Web Share 不支持时按钮隐藏，320 / 390 / 1280 宽无横向溢出，Escape / 遮罩 / 关闭按钮、焦点恢复与滚动锁定正常，关闭后对象 URL 已释放，正常流程控制台无报错。
 
-### v2.0 — 100 款游戏（进行中，60/100）
+### v2.0 — 100 款游戏（已完成，100/100，已上线 GitHub Pages）
 
-目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款。**当前进度 60/100**（还需 40 款），60 款里程碑已在 wave 17 结束时达成，下一阶段 wave 18 继续扩建。多任务并行开发不同游戏，每个任务只改自己的 `src/games/<id>/` 目录。
+目标：在保持按需加载、离线可用与平台体验不变的前提下，把游戏库从 19 款扩充到 100 款。**当前进度 100/100，目标已达成**；在线试玩：<https://cholf5.github.io/minigames/>。游戏按批次扩建（waves 5–22），每款游戏自包含在 `src/games/<id>/` 目录中。
 
 - **自动发现游戏注册**（已完成，见 [#37](https://github.com/cholf5/minigames/issues/37)）：`src/games/registry.ts` 改为 Vite `import.meta.glob` 自动发现——`./*/metadata.ts` 以 `{ eager: true }` 静态导入轻量元数据，`./*/index.ts` 保持懒加载，每款游戏仍是独立 chunk，大厅主包不含 Phaser 与游戏实现；`src/games/discoverGames.ts` 负责目录名 / metadata.id 一致性、重复 id、缺失 index.ts 等校验并按 id 稳定排序；`GameRegistry` 与 `gameRegistry` API 不变，原有 19 款游戏无需改动。
 - **通用 metadata 测试**（已完成）：`src/games/metadata.test.ts` 不再硬编码 id 列表，改为遍历同一组 glob，校验目录名与 id 一致、registry 与各 `metadata.ts` 为同一对象、`metadata.ts` / `index.ts` 一一对应、id 正则、name、description ≥ 10、thumbnail、controls、分类合法且去重、至少一个 featured、顺序稳定且无重复。
-- **并行安全的新增游戏约定**（已完成）：游戏目录即注册，新增游戏只新增 `src/games/<id>/`，不修改 `registry.ts`、`metadata.test.ts`、`src/styles/index.css`、`src/games/soundCues.ts`、`src/core/`、`README.md`、`docs/ROADMAP.md` 等共享文件。游戏目录内自带 CSS（由游戏代码 import）、局部辅助模块、资源与可选音效映射；音效直接调用 16 个全局 cue；专属成就里程碑可选，平台成就按自动发现的注册表计算。
+- **游戏目录自包含约定**（已完成）：游戏目录即注册，新增游戏只需新增 `src/games/<id>/`，无需修改 `registry.ts`、`metadata.test.ts`、`src/styles/index.css`、`src/games/soundCues.ts` 或 `src/core/` 等平台共享文件。游戏目录内自带 CSS（由游戏代码 import）、局部辅助模块、资源与可选音效映射；音效直接调用 16 个全局 cue；专属成就里程碑可选，平台成就按自动发现的注册表计算。
 - **工具链同步**（已完成）：`pnpm new:game` 只生成游戏目录、不再改写注册表与测试，写入失败仅回滚该目录；`pnpm run doctor` 改为检查自动发现约定（registry 两个 glob、无硬编码游戏 id、metadata 测试保持通用）、目录 / id / 必要文件 / 元数据 / 封面，并允许游戏目录内 CSS 与本地音效调用，同时保留外部资源禁令与 `engine.ts` 纯度规则。
-- **验证**（已完成）：`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm run doctor` 全部通过（doctor 当时 19 款游戏 0 错误 0 警告）；生产构建仍为每款游戏独立 chunk，大厅主包不含 Phaser / 游戏实现；用 `pnpm new:game` 生成临时游戏，仅新增目录即在大厅出现并可懒加载游玩，验证后删除且未改动共享文件；当时 19 款游戏在大厅加载、卡片展示、进入游玩与控制台无报错。
+- **验证**（已完成）：`pnpm test`、`pnpm lint`、`pnpm typecheck`、`pnpm build`、`pnpm run doctor` 全部通过；最终 `pnpm run doctor` 扫描 100 款游戏 0 错误 0 警告；生产构建仍为每款游戏独立 chunk，大厅主包不含 Phaser / 游戏实现；`pnpm new:game` 生成临时游戏仅新增目录即可被大厅发现并懒加载游玩，验证后删除且未改动共享文件。
+- **成就与里程碑收尾**（已完成）：
+  - 保留原有 25 个成就的 id 与判定行为不变，成就总数 25 → 41（22 个平台成就 + 19 个游戏专属里程碑），存档结构 `mini-games:achievements` 向后兼容。
+  - 扩展平台分层成就：不同游戏数 25 / 50 / 75 / 100 款、累计游玩 50 / 100 / 250 / 500 次、收藏 10 / 25 款。
+  - 新增 6 个分类全收集成就（街机 / 益智 / 动作 / 策略 / 休闲 / 经典），按当前注册表动态计算目标；每款游戏至少属于一个分类，因此全部 100 款游戏都有成就覆盖（19 款另有专属里程碑），并有单测断言覆盖完整。
+  - 新增 16 个原创矢量成就图标（React 内联 SVG 与 Canvas 分享卡共用 `icons.ts`）；成就分享卡改为自适应网格布局，完整展示 22 + 19 个成就；成就页文案同步更新。
+- **文档与 README 收尾**（已完成）：[docs/GAMES.md](./GAMES.md) 补全全部 100 款游戏；README 重写并加入真实运行截图与动态 GIF（存放于 `docs/media/`）；ROADMAP / AGENTS / QA 同步最新数字与状态。
 
 #### 游戏扩建进度
 
@@ -124,10 +128,15 @@
 | wave 14 | 3 | 数回、反应挑战、数字侦探 | 53 |
 | wave 15 | 2 | 麻将纸牌、国际象棋 | 55 |
 | wave 16 | 3 | 管道连接、成语接龙、弹珠台 | 58 |
-| wave 17 | 2 | 霓虹车道、21 点 | 60 |
+| wave 17 | 4 | 霓虹车道、21 点、果切达人、霓虹蛇王 | 62 |
+| wave 18 | 2 | 知识问答、像素跳跳 | 64 |
+| wave 19 | 3 | 弹弓打靶、坦克对战、诗词填空 | 67 |
+| wave 20 | 4 | 迷你高尔夫、滚珠平衡、棒球打击、点球大战 | 71 |
+| wave 21 | 2 | 像素涂色、冰壶挑战 | 73 |
+| wave 22 | 27 | 猜词救援、聪明格、密码破译、海战棋、摩天楼、数和、七巧板、方块拼图、振翅飞行、光路折射、瞄准训练、沙包投准、叠叠高、猜拳对决、对称画板、拼词挑战、迷你填字、节奏踏步、多米诺接龙、骰子王、幸运宾果、播棋、九子棋、六角棋、汉诺塔、熄灯谜题、独立钻石棋 | 100 |
 
-- 每波按 4 款并行开发；部分波次实际合入少于 4 款，累计以本表为准。彩液分类与自动发现机制同期合入，归入 wave 5 阶段统计。
-- **后续计划**：继续按每波 4 款并行扩建至 100 款，每款游戏只新增自己的 `src/games/<id>/` 目录，由 `pnpm new:game` 脚手架创建并由 `pnpm run doctor` 校验自动发现约定。50 款与 60 款阶段各完成一次文档同步（自动发现、doctor 检查、README / AGENTS.md / ROADMAP / [docs/GAMES.md](./GAMES.md)）；后续每 10 款左右集中同步一次游戏目录与进度，游戏专属里程碑按需补齐，不阻塞扩建。需求与进度继续通过文件顶部的 GitHub Issues 入口跟踪。
+- 累计以本表为准。早期 60 款文档在 wave 17 只登记了 2 款（霓虹车道、21 点），本次同步补录同期已存在的果切达人与霓虹蛇王；wave 18–21 共 11 款按合并记录归类，wave 22 为之后合入的 27 款游戏。
+- 扩建完成后，100 款游戏全部登记在 [docs/GAMES.md](./GAMES.md)。后续新增游戏继续按「目录即注册」流程：`pnpm new:game <id>` 生成目录、实现并自检、再同步文档。需求与进度继续通过文件顶部的 GitHub Issues 入口跟踪。
 
 ### 持续质量项
 

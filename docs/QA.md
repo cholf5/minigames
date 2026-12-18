@@ -4,7 +4,7 @@
 
 对应 Issues：[#7 全屏模式](https://github.com/cholf5/minigames/issues/7) · [#8 真机触屏](https://github.com/cholf5/minigames/issues/8) · [#9 Firefox / Safari 兼容性](https://github.com/cholf5/minigames/issues/9)
 
-> 范围说明：本报告记录 2026-12-15 的 **11 款游戏**基线回归。v1.3 后续批次与 v2.0 扩建新增的游戏（当前共 60 款）沿用同一套通用检查清单，尚未整体重测；新增游戏仍需按「手工检查清单」逐项自查。
+> 范围说明：本报告记录 2026-12-15 的 **11 款游戏**基线回归。v1.3 后续批次与 v2.0 扩建新增的游戏（当前共 100 款）沿用同一套通用检查清单，尚未整体重测；新增游戏仍需按「手工检查清单」逐项自查。v2.0 收尾阶段的静态体检（`pnpm run doctor` 100 款 0 错误 0 警告）、全量单测与成就系统浏览器实测结果见 [ROADMAP.md](./ROADMAP.md)。
 
 ## 1. 验证环境与方法
 
