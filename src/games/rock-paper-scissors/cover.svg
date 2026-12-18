@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="猜拳对决">
+  <defs>
+    <linearGradient id="rps-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050816"/>
+      <stop offset="0.52" stop-color="#0b1226"/>
+      <stop offset="1" stop-color="#1b1040"/>
+    </linearGradient>
+    <radialGradient id="rps-glow-cyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rps-glow-violet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rps-glow-rose" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rps-title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.5" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="rps-floor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="rps-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="rps-soft-glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="rps-disc-shadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#rps-bg)"/>
+  <rect width="640" height="360" fill="url(#rps-dots)"/>
+  <ellipse cx="92" cy="70" rx="230" ry="180" fill="url(#rps-glow-cyan)"/>
+  <ellipse cx="560" cy="300" rx="250" ry="190" fill="url(#rps-glow-violet)"/>
+  <ellipse cx="330" cy="212" rx="230" ry="190" fill="url(#rps-glow-rose)"/>
+
+  <!-- neon ring platform -->
+  <ellipse cx="320" cy="322" rx="262" ry="52" fill="url(#rps-floor)" opacity="0.55"/>
+  <ellipse cx="320" cy="322" rx="262" ry="52" fill="none" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="2.5"/>
+  <ellipse cx="320" cy="328" rx="212" ry="38" fill="none" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="6 9"/>
+  <path d="M64 318 C 64 250 150 212 220 212" fill="none" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M576 318 C 576 250 490 212 420 212" fill="none" stroke="#a78bfa" stroke-opacity="0.24" stroke-width="2"/>
+
+  <!-- title -->
+  <text x="320" y="62" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="44" font-weight="800" letter-spacing="6" fill="url(#rps-title)">猜拳对决</text>
+  <text x="320" y="86" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11.5" letter-spacing="4.2" fill="#93a4c8">ROCK · PAPER · SCISSORS</text>
+
+  <!-- orbit ring behind the centre hand -->
+  <circle cx="320" cy="206" r="118" fill="none" stroke="#a78bfa" stroke-opacity="0.3" stroke-width="1.6" stroke-dasharray="4 10"/>
+
+  <!-- scissors disc (left) -->
+  <g transform="translate(162 226)" filter="url(#rps-disc-shadow)">
+    <circle r="70" fill="#0b1226" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="2.5"/>
+    <circle r="78" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="6"/>
+    <g transform="rotate(-10) translate(-45 -46) scale(0.9)" fill="#0b1226" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="35" y="7" width="15" height="54" rx="7.5" transform="rotate(-17 42.5 58)"/>
+      <rect x="50" y="5" width="15" height="56" rx="7.5" transform="rotate(15 57.5 58)"/>
+      <rect x="30" y="48" width="40" height="38" rx="16"/>
+      <rect x="27" y="63" width="24" height="13" rx="6.5" transform="rotate(-14 39 69)"/>
+    </g>
+  </g>
+
+  <!-- paper disc (right) -->
+  <g transform="translate(478 226)" filter="url(#rps-disc-shadow)">
+    <circle r="70" fill="#0b1226" stroke="#fbbf24" stroke-opacity="0.78" stroke-width="2.5"/>
+    <circle r="78" fill="none" stroke="#fbbf24" stroke-opacity="0.18" stroke-width="6"/>
+    <g transform="rotate(10) translate(-45 -46) scale(0.9)" fill="#0b1226" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="27" y="28" width="11" height="34" rx="5.5"/>
+      <rect x="39" y="18" width="11" height="44" rx="5.5"/>
+      <rect x="51" y="14" width="11" height="48" rx="5.5"/>
+      <rect x="63" y="22" width="11" height="40" rx="5.5"/>
+      <rect x="16" y="46" width="12" height="32" rx="6" transform="rotate(55 22 62)"/>
+      <rect x="26" y="46" width="48" height="42" rx="17"/>
+    </g>
+  </g>
+
+  <!-- rock disc (centre, larger) -->
+  <g transform="translate(320 206)" filter="url(#rps-disc-shadow)">
+    <circle r="86" fill="#0b1226" stroke="#fb7185" stroke-opacity="0.82" stroke-width="3"/>
+    <circle r="96" fill="none" stroke="#fb7185" stroke-opacity="0.2" stroke-width="7"/>
+    <g filter="url(#rps-soft-glow)" transform="translate(-55 -55) scale(1.1)" fill="#0b1226" stroke="#fb7185" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="26" y="27" width="12" height="24" rx="6"/>
+      <rect x="39" y="22" width="12" height="29" rx="6"/>
+      <rect x="52" y="22" width="12" height="29" rx="6"/>
+      <rect x="65" y="27" width="12" height="24" rx="6"/>
+      <rect x="23" y="38" width="55" height="46" rx="18"/>
+      <rect x="31" y="56" width="30" height="16" rx="8" transform="rotate(-6 46 64)"/>
+    </g>
+  </g>
+
+  <!-- sparks -->
+  <g fill="#fcd34d" opacity="0.9" filter="url(#rps-soft-glow)">
+    <path d="M232 116 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+    <path d="M420 148 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#22d3ee"/>
+    <path d="M320 302 l2.6 6.5 6.5 2.6 -6.5 2.6 -2.6 6.5 -2.6 -6.5 -6.5 -2.6 6.5 -2.6 z" fill="#f8fafc" opacity="0.8"/>
+  </g>
+
+  <!-- corner badges -->
+  <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="12" font-weight="700">
+    <rect x="24" y="306" width="104" height="28" rx="14" fill="#0e1630" fill-opacity="0.82" stroke="#22d3ee" stroke-opacity="0.4"/>
+    <text x="76" y="324" text-anchor="middle" fill="#a5f3fc">先胜 3 回合</text>
+    <rect x="512" y="306" width="104" height="28" rx="14" fill="#0e1630" fill-opacity="0.82" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="564" y="324" text-anchor="middle" fill="#ddd6fe">看穿 ×1</text>
+  </g>
+</svg>
