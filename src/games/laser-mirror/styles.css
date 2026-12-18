@@ -1,0 +1,1644 @@
+/* 光路折射（laser-mirror）—— 深空棱镜蓝图风格，全部为本地样式。 */
+
+.lm-root {
+  --lm-bg-0: #060a1c;
+  --lm-bg-1: #0b1434;
+  --lm-bg-2: #111a44;
+  --lm-panel: rgba(13, 22, 56, 0.74);
+  --lm-panel-strong: rgba(9, 15, 40, 0.96);
+  --lm-border: rgba(125, 170, 255, 0.22);
+  --lm-border-strong: rgba(148, 197, 255, 0.46);
+  --lm-fg: #e8f0ff;
+  --lm-muted: #9db0dd;
+  --lm-faint: #7387b8;
+  --lm-accent: #67e8f9;
+  --lm-accent-2: #c084fc;
+  --lm-accent-ink: #041824;
+  --lm-good: #5eead4;
+  --lm-warn: #f5c27a;
+  --lm-danger: #fb7185;
+  --lm-beam: #ff5d8f;
+  --lm-beam-core: #fff3f6;
+  --lm-beam-halo: #ff4d8d;
+  --lm-grid: rgba(112, 150, 255, 0.15);
+  --lm-cell: rgba(17, 28, 68, 0.6);
+  --lm-cell-alt: rgba(22, 35, 82, 0.5);
+  --lm-board-bg: linear-gradient(145deg, #0d1942, #0a1232 55%, #100f36);
+  --lm-wall-a: #2c3b78;
+  --lm-wall-b: #151f4a;
+  --lm-wall-edge: rgba(143, 176, 255, 0.42);
+  --lm-wall-hatch: rgba(186, 230, 253, 0.16);
+  --lm-emitter: #38bdf8;
+  --lm-emitter-ink: #bae6fd;
+  --lm-emitter-bg: #06213c;
+  --lm-mirror-ring: #67e8f9;
+  --lm-mirror-ring-fill: rgba(10, 25, 58, 0.9);
+  --lm-mirror-inner: rgba(103, 232, 249, 0.12);
+  --lm-mirror-base: #e0f2fe;
+  --lm-mirror-shine: #ffffff;
+  --lm-mirror-glow: rgba(103, 232, 249, 0.3);
+  --lm-fixed: #f5c27a;
+  --lm-fixed-fill: rgba(38, 24, 58, 0.86);
+  --lm-fixed-inner: rgba(245, 194, 122, 0.1);
+  --lm-fixed-bar: #fcd34d;
+  --lm-fixed-shine: #fffbeb;
+  --lm-fixed-glow: rgba(245, 194, 122, 0.36);
+  --lm-target-line: #7d93cc;
+  --lm-target-fill: rgba(125, 147, 204, 0.16);
+  --lm-target-lit: #5eead4;
+  --lm-target-lit-ink: #0f3f3b;
+  --lm-target-lit-line: #ecfeff;
+  --lm-hazard-line: #c084fc;
+  --lm-hazard-fill: #31154f;
+  --lm-hazard-fill-hit: #6d1230;
+  --lm-hazard-line-hit: #fda4af;
+  --lm-cursor: #7dd3fc;
+  --lm-cursor-fill: rgba(125, 211, 252, 0.09);
+  --lm-stat-bg: rgba(12, 22, 56, 0.66);
+  --lm-chip-bg: rgba(103, 232, 249, 0.08);
+  --lm-btn-bg: rgba(21, 34, 78, 0.86);
+  --lm-btn-bg-hover: rgba(30, 48, 102, 0.95);
+  --lm-primary-bg: linear-gradient(135deg, #67e8f9, #38bdf8 55%, #818cf8);
+  --lm-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.72);
+  --lm-win-bg: rgba(8, 14, 38, 0.94);
+  --lm-dialog-panel: rgba(9, 15, 40, 0.97);
+  --lm-tile-bg: rgba(17, 29, 68, 0.78);
+  --lm-tile-bg-current: rgba(23, 46, 96, 0.95);
+  --lm-backdrop: rgba(3, 6, 18, 0.68);
+  --lm-dot: rgba(148, 197, 255, 0.07);
+  --lm-pop-glow: rgba(103, 232, 249, 0.12);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'top'
+    'stage'
+    'info';
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 10px 10px;
+  overflow: hidden;
+  color: var(--lm-fg);
+  font-family: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  background:
+    radial-gradient(var(--lm-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.15), transparent 42%),
+    radial-gradient(circle at 96% 100%, rgba(168, 85, 247, 0.14), transparent 46%),
+    linear-gradient(165deg, var(--lm-bg-0) 0%, var(--lm-bg-1) 52%, var(--lm-bg-2) 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lm-root *,
+.lm-root *::before,
+.lm-root *::after {
+  box-sizing: border-box;
+}
+
+.lm-root button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lm-root button:focus-visible {
+  outline: 2px solid var(--lm-accent);
+  outline-offset: 2px;
+}
+
+/* 浅色主题：蓝图纸面配色 */
+:root[data-theme='light'] .lm-root {
+  --lm-bg-0: #f4f8ff;
+  --lm-bg-1: #e9f1ff;
+  --lm-bg-2: #dde8ff;
+  --lm-panel: rgba(255, 255, 255, 0.82);
+  --lm-panel-strong: rgba(255, 255, 255, 0.97);
+  --lm-border: rgba(30, 64, 175, 0.17);
+  --lm-border-strong: rgba(30, 64, 175, 0.36);
+  --lm-fg: #11214d;
+  --lm-muted: #465a8c;
+  --lm-faint: #6d7eab;
+  --lm-accent: #0e7490;
+  --lm-accent-2: #6d28d9;
+  --lm-accent-ink: #ffffff;
+  --lm-good: #0f766e;
+  --lm-warn: #b45309;
+  --lm-danger: #be123c;
+  --lm-beam: #e11d48;
+  --lm-beam-core: #fff5f7;
+  --lm-beam-halo: #e11d48;
+  --lm-grid: rgba(37, 99, 235, 0.15);
+  --lm-cell: rgba(255, 255, 255, 0.55);
+  --lm-cell-alt: rgba(236, 243, 255, 0.62);
+  --lm-board-bg: linear-gradient(145deg, #f8fbff, #eaf1ff 55%, #e4ecff);
+  --lm-wall-a: #b7c8ec;
+  --lm-wall-b: #8ea6d8;
+  --lm-wall-edge: rgba(30, 64, 175, 0.36);
+  --lm-wall-hatch: rgba(30, 64, 175, 0.16);
+  --lm-emitter: #0369a1;
+  --lm-emitter-ink: #0c4a6e;
+  --lm-emitter-bg: #e0f2fe;
+  --lm-mirror-ring: #1d4ed8;
+  --lm-mirror-ring-fill: rgba(239, 246, 255, 0.94);
+  --lm-mirror-inner: rgba(37, 99, 235, 0.1);
+  --lm-mirror-base: #1e3a8a;
+  --lm-mirror-shine: #e0f2fe;
+  --lm-mirror-glow: rgba(37, 99, 235, 0.22);
+  --lm-fixed: #b45309;
+  --lm-fixed-fill: rgba(255, 247, 237, 0.95);
+  --lm-fixed-inner: rgba(217, 119, 6, 0.1);
+  --lm-fixed-bar: #92400e;
+  --lm-fixed-shine: #ffedd5;
+  --lm-fixed-glow: rgba(180, 83, 9, 0.26);
+  --lm-target-line: #64748b;
+  --lm-target-fill: rgba(100, 116, 139, 0.12);
+  --lm-target-lit: #0d9488;
+  --lm-target-lit-ink: #ecfeff;
+  --lm-target-lit-line: #115e59;
+  --lm-hazard-line: #7e22ce;
+  --lm-hazard-fill: #ede9fe;
+  --lm-hazard-fill-hit: #fecdd3;
+  --lm-hazard-line-hit: #be123c;
+  --lm-cursor: #0284c7;
+  --lm-cursor-fill: rgba(2, 132, 199, 0.08);
+  --lm-stat-bg: rgba(255, 255, 255, 0.76);
+  --lm-chip-bg: rgba(14, 116, 144, 0.08);
+  --lm-btn-bg: rgba(255, 255, 255, 0.88);
+  --lm-btn-bg-hover: rgba(239, 246, 255, 0.98);
+  --lm-primary-bg: linear-gradient(135deg, #0891b2, #0e7490 55%, #4f46e5);
+  --lm-shadow: 0 18px 40px -22px rgba(30, 58, 138, 0.4);
+  --lm-win-bg: rgba(255, 255, 255, 0.96);
+  --lm-dialog-panel: rgba(255, 255, 255, 0.98);
+  --lm-tile-bg: rgba(255, 255, 255, 0.84);
+  --lm-tile-bg-current: rgba(224, 242, 254, 0.95);
+  --lm-backdrop: rgba(15, 23, 42, 0.42);
+  --lm-dot: rgba(37, 99, 235, 0.09);
+  background:
+    radial-gradient(var(--lm-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+    radial-gradient(circle at 10% 0%, rgba(14, 116, 144, 0.1), transparent 42%),
+    radial-gradient(circle at 96% 100%, rgba(109, 40, 217, 0.08), transparent 46%),
+    linear-gradient(165deg, var(--lm-bg-0) 0%, var(--lm-bg-1) 52%, var(--lm-bg-2) 100%);
+}
+
+.lm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 顶部栏 ---------- */
+
+.lm-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+  min-width: 0;
+}
+
+.lm-level-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+  padding: 0 8px 0 7px;
+  border-radius: 12px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-panel);
+  color: var(--lm-fg);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.lm-level-btn:hover {
+  background: var(--lm-btn-bg-hover);
+  border-color: var(--lm-border-strong);
+}
+
+.lm-level-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+  color: var(--lm-accent-ink);
+  background: var(--lm-accent);
+  white-space: nowrap;
+}
+
+.lm-level-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.lm-stats {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.lm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: var(--lm-stat-bg);
+  border: 1px solid var(--lm-border);
+  line-height: 1.15;
+}
+
+.lm-stat-label {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--lm-muted);
+  white-space: nowrap;
+}
+
+.lm-stat-value {
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--lm-fg);
+  white-space: nowrap;
+}
+
+/* ---------- 图标 ---------- */
+
+.lm-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lm-icon--chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--lm-muted);
+}
+
+.lm-icon--check {
+  width: 14px;
+  height: 14px;
+  color: var(--lm-good);
+  stroke-width: 2.8;
+}
+
+.lm-icon--lock {
+  width: 13px;
+  height: 13px;
+  color: var(--lm-muted);
+}
+
+/* ---------- 棋盘舞台 ---------- */
+
+.lm-stage {
+  grid-area: stage;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lm-frame {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lm-board {
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--lm-border-strong);
+  background: var(--lm-board-bg);
+  box-shadow:
+    0 22px 46px -22px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  touch-action: none;
+}
+
+.lm-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.lm-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  appearance: none;
+  background: var(--lm-cell);
+  box-shadow: inset 0 0 0 1px var(--lm-grid);
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lm-cell--alt {
+  background: var(--lm-cell-alt);
+}
+
+.lm-root .lm-cell:focus-visible {
+  outline: 2px solid var(--lm-accent);
+  outline-offset: -3px;
+  border-radius: 6px;
+  z-index: 3;
+}
+
+/* 墙壁 */
+.lm-wall {
+  position: relative;
+  width: 84%;
+  height: 84%;
+  border-radius: 22%;
+  background: linear-gradient(180deg, var(--lm-wall-a), var(--lm-wall-b));
+  box-shadow:
+    inset 0 0 0 1px var(--lm-wall-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.32),
+    0 2px 5px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.lm-wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--lm-wall-hatch) 5px 7px);
+}
+
+/* 发射器 */
+.lm-emitter-svg {
+  width: 76%;
+  height: 76%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px var(--lm-emitter));
+}
+
+.lm-emitter-ring {
+  fill: var(--lm-emitter-bg);
+  stroke: var(--lm-emitter);
+  stroke-width: 7;
+}
+
+.lm-emitter-arrow {
+  fill: var(--lm-emitter-ink);
+}
+
+.lm-emitter--up {
+  transform: rotate(0deg);
+}
+
+.lm-emitter--right {
+  transform: rotate(90deg);
+}
+
+.lm-emitter--down {
+  transform: rotate(180deg);
+}
+
+.lm-emitter--left {
+  transform: rotate(270deg);
+}
+
+/* 光晶（靶点） */
+.lm-target-svg {
+  width: 76%;
+  height: 76%;
+  overflow: visible;
+}
+
+.lm-target-halo {
+  fill: var(--lm-target-lit);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lm-target-body {
+  fill: var(--lm-target-fill);
+  stroke: var(--lm-target-line);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  opacity: 0.82;
+  transition:
+    fill 0.18s ease,
+    stroke 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.lm-target-facets {
+  fill: none;
+  stroke: var(--lm-target-line);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.5;
+  transition: stroke 0.18s ease;
+}
+
+.lm-target-spark {
+  fill: transparent;
+  transition: fill 0.18s ease;
+}
+
+.lm-cell--lit .lm-target-halo {
+  opacity: 0.24;
+  animation: lm-target-pulse 1.9s ease-in-out infinite;
+}
+
+.lm-cell--lit .lm-target-body {
+  fill: var(--lm-target-lit);
+  stroke: var(--lm-target-lit-line);
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--lm-target-lit));
+}
+
+.lm-cell--lit .lm-target-facets {
+  stroke: var(--lm-target-lit-ink);
+  opacity: 0.62;
+}
+
+.lm-cell--lit .lm-target-spark {
+  fill: #ffffff;
+}
+
+/* 暗晶（危险格） */
+.lm-hazard-svg {
+  width: 76%;
+  height: 76%;
+  overflow: visible;
+}
+
+.lm-hazard-halo {
+  fill: var(--lm-hazard-line);
+  opacity: 0;
+}
+
+.lm-hazard-body {
+  fill: var(--lm-hazard-fill);
+  stroke: var(--lm-hazard-line);
+  stroke-width: 4.6;
+  stroke-linejoin: round;
+}
+
+.lm-hazard-facets {
+  fill: none;
+  stroke: var(--lm-hazard-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+.lm-cell--hazard-hit {
+  box-shadow:
+    inset 0 0 0 1px var(--lm-danger),
+    inset 0 0 18px rgba(251, 113, 133, 0.28);
+}
+
+.lm-cell--hazard-hit .lm-hazard-halo {
+  opacity: 0.3;
+  animation: lm-hazard-pulse 0.9s ease-in-out infinite;
+}
+
+.lm-cell--hazard-hit .lm-hazard-body {
+  fill: var(--lm-hazard-fill-hit);
+  stroke: var(--lm-hazard-line-hit);
+  filter: drop-shadow(0 0 7px var(--lm-danger));
+}
+
+.lm-cell--hazard-hit .lm-hazard-facets {
+  stroke: var(--lm-hazard-line-hit);
+  opacity: 0.85;
+}
+
+/* 镜子 */
+.lm-mirror-svg {
+  width: 86%;
+  height: 86%;
+  overflow: visible;
+  transition: transform 0.15s ease;
+}
+
+.lm-mirror-ring {
+  fill: var(--lm-mirror-ring-fill);
+  stroke: var(--lm-mirror-ring);
+  stroke-width: 6;
+  transition:
+    stroke 0.15s ease,
+    fill 0.15s ease;
+}
+
+.lm-mirror-ring-inner {
+  fill: none;
+  stroke: var(--lm-fixed);
+  stroke-width: 2.6;
+  stroke-dasharray: 5 6;
+  opacity: 0.65;
+}
+
+.lm-mirror-rotor {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transition: transform 0.18s ease;
+}
+
+.lm-mirror-base {
+  stroke: var(--lm-mirror-base);
+  stroke-width: 10.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--lm-mirror-glow));
+}
+
+.lm-mirror-shine {
+  stroke: var(--lm-mirror-shine);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.lm-mirror-cap {
+  fill: var(--lm-mirror-base);
+}
+
+.lm-cell--rotatable {
+  cursor: pointer;
+}
+
+.lm-cell--rotatable:hover .lm-mirror-svg {
+  transform: scale(1.04);
+}
+
+.lm-cell--rotatable:hover .lm-mirror-ring,
+.lm-cell--rotatable:focus-visible .lm-mirror-ring {
+  stroke: var(--lm-accent);
+  fill: var(--lm-tile-bg-current);
+}
+
+.lm-cell--fixed {
+  cursor: default;
+}
+
+.lm-cell--fixed .lm-mirror-ring {
+  stroke: var(--lm-fixed);
+  fill: var(--lm-fixed-fill);
+}
+
+.lm-cell--fixed .lm-mirror-base {
+  stroke: var(--lm-fixed-bar);
+  filter: drop-shadow(0 0 4px var(--lm-fixed-glow));
+}
+
+.lm-cell--fixed .lm-mirror-shine {
+  stroke: var(--lm-fixed-shine);
+}
+
+.lm-cell--fixed .lm-mirror-cap {
+  fill: var(--lm-fixed-bar);
+}
+
+.lm-fixed-pin {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  width: 17%;
+  height: 17%;
+  min-width: 5px;
+  min-height: 5px;
+  background: var(--lm-fixed);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 0 2px var(--lm-fixed));
+  pointer-events: none;
+}
+
+/* 激光束叠层 */
+.lm-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lm-beam-halo {
+  fill: none;
+  stroke: var(--lm-beam-halo);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.18;
+}
+
+.lm-beam-glow {
+  fill: none;
+  stroke: var(--lm-beam);
+  stroke-width: 0.155;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+  filter: drop-shadow(0 0 2px var(--lm-beam));
+}
+
+.lm-beam-core {
+  fill: none;
+  stroke: var(--lm-beam-core);
+  stroke-width: 0.062;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lm-beam-flow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 0.12 0.48;
+  opacity: 0.9;
+  animation: lm-beam-flow 1.05s linear infinite;
+}
+
+.lm-spark-halo {
+  fill: var(--lm-beam);
+  opacity: 0.5;
+}
+
+.lm-spark-core {
+  fill: #ffffff;
+}
+
+.lm-beam-end {
+  fill: var(--lm-beam-core);
+}
+
+/* 键盘光标 */
+.lm-cursor {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  border: 2px solid var(--lm-cursor);
+  border-radius: 14%;
+  background: var(--lm-cursor-fill);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    0 0 12px -1px var(--lm-cursor),
+    inset 0 0 12px -2px var(--lm-cursor);
+  transition:
+    left 0.12s ease,
+    top 0.12s ease,
+    width 0.12s ease,
+    height 0.12s ease;
+}
+
+/* ---------- 提示信息与操作区 ---------- */
+
+.lm-info {
+  grid-area: info;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lm-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 20px;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--lm-muted);
+}
+
+.lm-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--lm-accent);
+  box-shadow: 0 0 8px var(--lm-accent);
+}
+
+.lm-status-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.lm-status--good {
+  color: var(--lm-good);
+}
+
+.lm-status--good .lm-status-dot {
+  background: var(--lm-good);
+  box-shadow: 0 0 8px var(--lm-good);
+}
+
+.lm-status--danger {
+  color: var(--lm-danger);
+}
+
+.lm-status--danger .lm-status-dot {
+  background: var(--lm-danger);
+  box-shadow: 0 0 8px var(--lm-danger);
+}
+
+.lm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.lm-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--lm-accent);
+  background: var(--lm-chip-bg);
+  border: 1px solid var(--lm-border);
+  white-space: nowrap;
+}
+
+.lm-chip--best {
+  color: var(--lm-warn);
+  border-color: var(--lm-border-strong);
+}
+
+.lm-chip--dim {
+  color: var(--lm-faint);
+}
+
+.lm-chip--warn {
+  color: var(--lm-danger);
+}
+
+.lm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  height: 36px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-btn-bg);
+  color: var(--lm-fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.12s ease,
+    opacity 0.15s ease;
+}
+
+.lm-actions .lm-btn {
+  flex: 1 1 0;
+  padding: 0 8px;
+}
+
+.lm-btn:hover:not(:disabled) {
+  background: var(--lm-btn-bg-hover);
+  border-color: var(--lm-border-strong);
+}
+
+.lm-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lm-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.lm-btn--primary {
+  background: var(--lm-primary-bg);
+  border-color: transparent;
+  color: var(--lm-accent-ink);
+  box-shadow: 0 6px 16px -8px rgba(56, 189, 248, 0.7);
+}
+
+.lm-btn--primary:hover:not(:disabled) {
+  background: var(--lm-primary-bg);
+  border-color: transparent;
+  filter: brightness(1.07);
+}
+
+.lm-btn--ghost {
+  background: transparent;
+}
+
+.lm-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--lm-faint);
+}
+
+/* ---------- 轻提示 ---------- */
+
+.lm-toast {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 30;
+  max-width: calc(100% - 16px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--lm-fg);
+  background: var(--lm-panel-strong);
+  border: 1px solid var(--lm-border-strong);
+  box-shadow: var(--lm-shadow);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: lm-toast-in 0.18s ease;
+}
+
+.lm-toast--warn {
+  color: var(--lm-warn);
+  border-color: var(--lm-warn);
+}
+
+.lm-toast--good {
+  color: var(--lm-good);
+}
+
+/* ---------- 过关面板 ---------- */
+
+.lm-win {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  pointer-events: none;
+}
+
+.lm-win-card {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  width: min(320px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--lm-win-bg);
+  border: 1px solid var(--lm-border-strong);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.8),
+    0 0 0 1px var(--lm-pop-glow),
+    0 0 40px -18px var(--lm-accent);
+  text-align: center;
+  animation: lm-pop 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.lm-win-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--lm-accent);
+}
+
+.lm-win-title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--lm-fg);
+}
+
+.lm-win-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lm-muted);
+}
+
+.lm-win-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lm-win-stats span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 62px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--lm-stat-bg);
+  border: 1px solid var(--lm-border);
+}
+
+.lm-win-stats small {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--lm-muted);
+}
+
+.lm-win-stats b {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lm-fg);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-win-unlock {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lm-good);
+}
+
+.lm-win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.lm-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lm-confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: lm-fall 1.6s ease-out forwards;
+}
+
+.lm-confetti-piece.is-round {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ---------- 关卡选择面板 ---------- */
+
+.lm-dialog {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.lm-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--lm-backdrop);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+}
+
+.lm-dialog-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(560px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--lm-dialog-panel);
+  border: 1px solid var(--lm-border-strong);
+  box-shadow: 0 28px 70px -26px rgba(0, 0, 0, 0.85);
+  animation: lm-pop 0.2s ease;
+}
+
+.lm-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.lm-dialog-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--lm-fg);
+}
+
+.lm-dialog-heading p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lm-muted);
+}
+
+.lm-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-btn-bg);
+  color: var(--lm-fg);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.lm-icon-btn:hover {
+  background: var(--lm-btn-bg-hover);
+  border-color: var(--lm-border-strong);
+}
+
+.lm-level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1px;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 560px) {
+  .lm-level-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lm-level-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 8px 7px;
+  border-radius: 12px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-tile-bg);
+  color: var(--lm-fg);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.12s ease;
+}
+
+.lm-level-tile:hover {
+  border-color: var(--lm-border-strong);
+  background: var(--lm-btn-bg-hover);
+}
+
+.lm-level-tile:active {
+  transform: translateY(1px);
+}
+
+.lm-level-tile.is-current {
+  border-color: var(--lm-accent);
+  background: var(--lm-tile-bg-current);
+  box-shadow: inset 0 0 0 1px var(--lm-accent);
+}
+
+.lm-level-tile.is-complete .lm-tile-num {
+  color: var(--lm-good);
+}
+
+.lm-level-tile.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.lm-tile-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lm-tile-num {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--lm-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lm-tile-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.lm-tile-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+.lm-tile-sub {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lm-muted);
+}
+
+.lm-tile-best {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lm-faint);
+}
+
+.lm-level-tile.is-complete .lm-tile-best {
+  color: var(--lm-warn);
+}
+
+.lm-dialog-foot {
+  flex: 0 0 auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--lm-border);
+}
+
+.lm-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lm-switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lm-switch-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lm-fg);
+}
+
+.lm-switch-note {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--lm-muted);
+}
+
+.lm-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--lm-border-strong);
+  background: var(--lm-stat-bg);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.lm-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--lm-muted);
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease;
+}
+
+.lm-switch.is-on {
+  background: var(--lm-accent);
+  border-color: var(--lm-accent);
+}
+
+.lm-switch.is-on .lm-switch-knob {
+  transform: translateX(18px);
+  background: var(--lm-accent-ink);
+}
+
+/* ---------- 动画 ---------- */
+
+@keyframes lm-beam-flow {
+  from {
+    stroke-dashoffset: 0.6;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lm-target-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.36;
+  }
+}
+
+@keyframes lm-hazard-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes lm-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes lm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lm-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(360px) rotate(var(--lm-rot, 180deg));
+  }
+}
+
+/* 静态模式：关闭光束流动、过渡与装饰动画 */
+.lm-root--still .lm-beam-flow {
+  display: none;
+}
+
+.lm-root--still .lm-cursor,
+.lm-root--still .lm-mirror-rotor,
+.lm-root--still .lm-mirror-svg,
+.lm-root--still .lm-switch-knob,
+.lm-root--still .lm-target-halo,
+.lm-root--still .lm-hazard-halo {
+  animation: none !important;
+  transition: none !important;
+}
+
+.lm-root--still .lm-win-card,
+.lm-root--still .lm-toast,
+.lm-root--still .lm-dialog-panel {
+  animation: none;
+}
+
+.lm-root--still .lm-btn:active:not(:disabled),
+.lm-root--still .lm-level-tile:active {
+  transform: none;
+}
+
+.lm-root--still .lm-cell--rotatable:hover .lm-mirror-svg {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-root *,
+  .lm-root *::before,
+  .lm-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lm-root .lm-beam-flow {
+    display: none;
+  }
+}
+
+/* ---------- 横屏矮视口：棋盘在左，信息与操作在右 ---------- */
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .lm-root {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 196px);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'top top'
+      'stage info';
+    gap: 5px 8px;
+    padding: 5px 8px 6px;
+  }
+
+  .lm-top {
+    flex-wrap: nowrap;
+  }
+
+  .lm-level-btn {
+    height: 34px;
+  }
+
+  .lm-level-title {
+    font-size: 13px;
+  }
+
+  .lm-stat {
+    min-width: 38px;
+    padding: 1px 6px;
+  }
+
+  .lm-stat-value {
+    font-size: 13px;
+  }
+
+  .lm-info {
+    justify-self: stretch;
+    align-self: stretch;
+    max-width: none;
+    gap: 5px;
+    padding: 7px 8px;
+    border-radius: 12px;
+    background: var(--lm-panel);
+    border: 1px solid var(--lm-border);
+    overflow-y: auto;
+  }
+
+  .lm-status {
+    font-size: 11.5px;
+  }
+
+  .lm-actions {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .lm-actions .lm-btn {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 34px;
+  }
+
+  .lm-hint {
+    display: none;
+  }
+
+  .lm-win {
+    padding: 4px;
+  }
+
+  .lm-win-card {
+    width: min(300px, 100%);
+    padding: 10px 12px;
+  }
+
+  .lm-win-title {
+    font-size: 21px;
+  }
+
+  .lm-win-stats {
+    margin-top: 7px;
+  }
+
+  .lm-win-stats span {
+    padding: 3px 8px;
+  }
+
+  .lm-win-unlock {
+    margin-top: 5px;
+  }
+
+  .lm-win-actions {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .lm-win-actions .lm-btn {
+    height: 32px;
+    padding: 0 10px;
+  }
+
+  .lm-dialog-panel {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .lm-level-tile {
+    padding: 6px 7px;
+  }
+}
+
+/* 窄屏微调 */
+@media (max-width: 360px) {
+  .lm-root {
+    padding: 7px 8px 8px;
+    gap: 7px;
+  }
+
+  .lm-level-title {
+    font-size: 13px;
+  }
+
+  .lm-stat {
+    min-width: 36px;
+    padding: 2px 5px;
+  }
+
+  .lm-stat-value {
+    font-size: 13px;
+  }
+
+  .lm-status {
+    font-size: 12px;
+  }
+
+  .lm-btn {
+    font-size: 12px;
+    padding: 6px 8px 6px 8px;
+  }
+
+  .lm-dialog {
+    padding: 6px;
+  }
+
+  .lm-dialog-panel {
+    gap: 8px;
+    padding: 9px 8px;
+  }
+
+  .lm-level-grid {
+    gap: 5px;
+  }
+
+  .lm-level-tile {
+    padding: 7px 5px 6px;
+  }
+
+  .lm-tile-top {
+    gap: 2px;
+  }
+
+  .lm-tile-num {
+    font-size: 10.5px;
+  }
+
+  .lm-tile-name {
+    font-size: 12px;
+  }
+
+  .lm-tile-mark {
+    width: 13px;
+    height: 13px;
+  }
+
+  .lm-level-tile.is-locked .lm-tile-mark {
+    display: none;
+  }
+
+  .lm-tile-sub,
+  .lm-tile-best {
+    font-size: 9.5px;
+  }
+}
