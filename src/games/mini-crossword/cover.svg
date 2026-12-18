@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="迷你填字：夜蓝霓虹填字板与中文线索卡">
+  <defs>
+    <linearGradient id="mcBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070c1c" />
+      <stop offset="0.5" stop-color="#0e1734" />
+      <stop offset="1" stop-color="#191233" />
+    </linearGradient>
+    <radialGradient id="mcGlowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42" />
+      <stop offset="0.55" stop-color="#22d3ee" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mcGlowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mcCell" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#1b2c5a" />
+      <stop offset="1" stop-color="#101c3d" />
+    </linearGradient>
+    <linearGradient id="mcCellSel" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#67e8f9" />
+      <stop offset="1" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="mcBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1438" />
+      <stop offset="1" stop-color="#0a0718" />
+    </linearGradient>
+    <pattern id="mcBlockHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="url(#mcBlock)" />
+      <rect width="2.4" height="8" fill="#c084fc" fill-opacity="0.3" />
+    </pattern>
+    <pattern id="mcDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#93c5fd" fill-opacity="0.14" />
+    </pattern>
+    <linearGradient id="mcCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf5" />
+      <stop offset="1" stop-color="#f1e4c8" />
+    </linearGradient>
+    <linearGradient id="mcAccentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#a78bfa" />
+    </linearGradient>
+    <filter id="mcSoftGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#mcBg)" />
+  <rect width="640" height="360" fill="url(#mcDots)" />
+  <ellipse cx="196" cy="186" rx="250" ry="210" fill="url(#mcGlowCyan)" />
+  <ellipse cx="540" cy="86" rx="190" ry="160" fill="url(#mcGlowViolet)" />
+
+  <!-- 装饰霓虹线框 -->
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="1.4">
+    <rect x="18" y="18" width="604" height="324" rx="22" />
+    <path d="M40 302h58M40 314h34" stroke="#a78bfa" stroke-opacity="0.5" />
+  </g>
+
+  <!-- 填字盘 -->
+  <g transform="translate(58 62)">
+    <rect x="-12" y="-12" width="252" height="252" rx="20" fill="#0a1228" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.6" />
+    <g stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1">
+      <rect x="0" y="0" width="44" height="44" rx="8" fill="url(#mcBlockHatch)" />
+      <rect x="48" y="0" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="96" y="0" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="144" y="0" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="192" y="0" width="44" height="44" rx="8" fill="url(#mcBlockHatch)" />
+      <rect x="0" y="48" width="44" height="44" rx="8" fill="url(#mcCellSel)" stroke="#e0f2fe" stroke-width="1.8" />
+      <rect x="48" y="48" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="96" y="48" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="144" y="48" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="192" y="48" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="0" y="96" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="48" y="96" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="96" y="96" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="144" y="96" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="192" y="96" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="0" y="144" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="48" y="144" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="96" y="144" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="144" y="144" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="192" y="144" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="0" y="192" width="44" height="44" rx="8" fill="url(#mcBlockHatch)" />
+      <rect x="48" y="192" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="96" y="192" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="144" y="192" width="44" height="44" rx="8" fill="url(#mcCell)" />
+      <rect x="192" y="192" width="44" height="44" rx="8" fill="url(#mcBlockHatch)" />
+    </g>
+
+    <!-- 高亮当前词与同字母 -->
+    <g>
+      <rect x="48" y="48" width="44" height="44" rx="8" fill="#22d3ee" fill-opacity="0.22" />
+      <rect x="96" y="48" width="44" height="44" rx="8" fill="#22d3ee" fill-opacity="0.22" />
+      <rect x="144" y="48" width="44" height="44" rx="8" fill="#22d3ee" fill-opacity="0.22" />
+      <rect x="192" y="48" width="44" height="44" rx="8" fill="#22d3ee" fill-opacity="0.22" />
+    </g>
+
+    <!-- 编号 -->
+    <g fill="#7dd3fc" font-family="system-ui, 'Segoe UI', sans-serif" font-size="10" font-weight="700">
+      <text x="53" y="13">1</text>
+      <text x="101" y="13">2</text>
+      <text x="149" y="13">3</text>
+      <text x="5" y="61" fill="#0b2a44">4</text>
+      <text x="197" y="61">5</text>
+      <text x="5" y="109">6</text>
+      <text x="5" y="157">7</text>
+      <text x="53" y="205">8</text>
+    </g>
+
+    <!-- 字母 -->
+    <g font-family="system-ui, 'Segoe UI', sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#eaf6ff">
+      <text x="70" y="31">C</text>
+      <text x="118" y="31">U</text>
+      <text x="166" y="31">B</text>
+      <text x="22" y="79" fill="#062338">S</text>
+      <text x="70" y="79">U</text>
+      <text x="118" y="79">P</text>
+      <text x="166" y="79">E</text>
+      <text x="214" y="79">R</text>
+      <text x="22" y="127">A</text>
+      <text x="70" y="127">P</text>
+      <text x="118" y="127">P</text>
+      <text x="166" y="127">L</text>
+      <text x="214" y="127">E</text>
+      <text x="22" y="175">Y</text>
+      <text x="70" y="175">I</text>
+      <text x="118" y="175">E</text>
+      <text x="166" y="175">L</text>
+      <text x="214" y="175">D</text>
+      <text x="70" y="223">D</text>
+      <text x="118" y="223">R</text>
+      <text x="166" y="223">Y</text>
+    </g>
+  </g>
+
+  <!-- 右侧线索卡 -->
+  <g transform="translate(348 60) rotate(2.5 120 118)">
+    <rect x="0" y="0" width="236" height="238" rx="16" fill="url(#mcCard)" />
+    <rect x="0" y="0" width="236" height="238" rx="16" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.4" />
+    <rect x="18" y="18" width="76" height="22" rx="11" fill="#0e1734" />
+    <text x="56" y="33" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="700" fill="#67e8f9">横向 ACROSS</text>
+    <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#2a1d10">
+      <text x="18" y="68" font-size="13" font-weight="700" fill="#0e7490">1</text>
+      <text x="38" y="68" font-size="13">幼兽；小熊或小狮</text>
+      <text x="18" y="94" font-size="13" font-weight="700" fill="#0e7490">4</text>
+      <text x="38" y="94" font-size="13">超级的；极好的</text>
+      <text x="18" y="120" font-size="13" font-weight="700" fill="#0e7490">6</text>
+      <text x="38" y="120" font-size="13">苹果</text>
+    </g>
+    <path d="M18 138h200" stroke="#b45309" stroke-opacity="0.25" stroke-dasharray="4 5" />
+    <rect x="18" y="150" width="76" height="22" rx="11" fill="#2e1065" />
+    <text x="56" y="165" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="700" fill="#e9d5ff">纵向 DOWN</text>
+    <g font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#2a1d10">
+      <text x="18" y="198" font-size="13" font-weight="700" fill="#6d28d9">1</text>
+      <text x="38" y="198" font-size="13">丘比特（爱神）</text>
+      <text x="18" y="222" font-size="13" font-weight="700" fill="#6d28d9">2</text>
+      <text x="38" y="222" font-size="13">上面的；较高的</text>
+    </g>
+  </g>
+
+  <!-- 标题与徽标 -->
+  <g transform="translate(350 316)">
+    <rect x="0" y="-20" width="212" height="30" rx="15" fill="#0b1228" fill-opacity="0.82" stroke="#22d3ee" stroke-opacity="0.45" />
+    <circle cx="16" cy="-5" r="4.5" fill="#22d3ee" filter="url(#mcSoftGlow)" />
+    <text x="30" y="0" font-family="system-ui, 'Segoe UI', sans-serif" font-size="13" font-weight="800" letter-spacing="2.4" fill="#e0f2fe">MINI CROSSWORD</text>
+  </g>
+  <text x="58" y="334" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#e0f2fe">迷你填字 · 5×5 英文交叉填字</text>
+  <rect x="58" y="342" width="96" height="3" rx="1.5" fill="url(#mcAccentLine)" />
+</svg>
