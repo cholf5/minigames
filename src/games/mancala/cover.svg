@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="播棋 Mancala">
+  <defs>
+    <linearGradient id="mnc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1410" />
+      <stop offset="0.55" stop-color="#120e0b" />
+      <stop offset="1" stop-color="#0a1412" />
+    </linearGradient>
+    <radialGradient id="mnc-glow-a" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.34" />
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mnc-glow-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mnc-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8783f" />
+      <stop offset="0.5" stop-color="#8d5628" />
+      <stop offset="1" stop-color="#5f3717" />
+    </linearGradient>
+    <linearGradient id="mnc-wood-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0a560" />
+      <stop offset="0.5" stop-color="#a8682f" />
+      <stop offset="1" stop-color="#4c2a10" />
+    </linearGradient>
+    <radialGradient id="mnc-pit" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#2a160a" />
+      <stop offset="0.72" stop-color="#3c2110" />
+      <stop offset="1" stop-color="#6b3d1c" />
+    </radialGradient>
+    <radialGradient id="mnc-store" cx="0.5" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#231208" />
+      <stop offset="0.75" stop-color="#35200f" />
+      <stop offset="1" stop-color="#744521" />
+    </radialGradient>
+    <radialGradient id="mnc-amber" cx="0.34" cy="0.28" r="0.75">
+      <stop offset="0" stop-color="#fff3c4" />
+      <stop offset="0.32" stop-color="#fbbf4a" />
+      <stop offset="0.75" stop-color="#ea7a2c" />
+      <stop offset="1" stop-color="#9a3d12" />
+    </radialGradient>
+    <radialGradient id="mnc-cyan" cx="0.34" cy="0.28" r="0.75">
+      <stop offset="0" stop-color="#e6fdff" />
+      <stop offset="0.32" stop-color="#5eead4" />
+      <stop offset="0.75" stop-color="#2b9fd8" />
+      <stop offset="1" stop-color="#174c8c" />
+    </radialGradient>
+    <radialGradient id="mnc-rose" cx="0.34" cy="0.28" r="0.75">
+      <stop offset="0" stop-color="#ffe4e6" />
+      <stop offset="0.36" stop-color="#fb8f7c" />
+      <stop offset="0.78" stop-color="#e0504c" />
+      <stop offset="1" stop-color="#8f2420" />
+    </radialGradient>
+    <filter id="mnc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <rect width="320" height="180" fill="url(#mnc-bg)" />
+  <circle cx="46" cy="28" r="72" fill="url(#mnc-glow-a)" />
+  <circle cx="280" cy="158" r="76" fill="url(#mnc-glow-b)" />
+
+  <!-- wooden board -->
+  <rect x="22" y="34" width="276" height="112" rx="22" fill="#000" opacity="0.45" filter="url(#mnc-soft)" />
+  <rect x="20" y="28" width="280" height="116" rx="22" fill="url(#mnc-wood-edge)" />
+  <rect x="24" y="32" width="272" height="108" rx="19" fill="url(#mnc-wood)" />
+  <path d="M34 44 H286 M34 128 H286" stroke="#fff3d6" stroke-opacity="0.08" stroke-width="2" stroke-linecap="round" />
+  <path d="M34 58 C90 52 130 64 190 57 S260 62 286 56" fill="none" stroke="#3c2110" stroke-opacity="0.22" stroke-width="1.4" />
+  <path d="M34 114 C84 120 150 108 214 116 S266 110 286 115" fill="none" stroke="#3c2110" stroke-opacity="0.22" stroke-width="1.4" />
+
+  <!-- stores -->
+  <ellipse cx="45" cy="86" rx="15" ry="38" fill="url(#mnc-store)" stroke="#e0a560" stroke-opacity="0.45" stroke-width="1.5" />
+  <ellipse cx="275" cy="86" rx="15" ry="38" fill="url(#mnc-store)" stroke="#e0a560" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- north pits -->
+  <g>
+    <circle cx="82" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="112" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="142" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="172" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="202" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="232" cy="62" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+  </g>
+
+  <!-- south pits -->
+  <g>
+    <circle cx="82" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="112" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="142" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="172" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="202" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+    <circle cx="232" cy="110" r="13" fill="url(#mnc-pit)" stroke="#d99a5a" stroke-opacity="0.32" />
+  </g>
+
+  <!-- stones: north (cool) -->
+  <g>
+    <circle cx="78" cy="59" r="3.4" fill="url(#mnc-cyan)" />
+    <circle cx="85" cy="63" r="3.1" fill="url(#mnc-cyan)" />
+    <circle cx="81" cy="67" r="2.8" fill="url(#mnc-cyan)" />
+    <circle cx="109" cy="58" r="3.3" fill="url(#mnc-cyan)" />
+    <circle cx="115" cy="63" r="3.3" fill="url(#mnc-cyan)" />
+    <circle cx="110" cy="66" r="3" fill="url(#mnc-cyan)" />
+    <circle cx="139" cy="60" r="3.4" fill="url(#mnc-cyan)" />
+    <circle cx="146" cy="63" r="3.1" fill="url(#mnc-cyan)" />
+    <circle cx="169" cy="58" r="3.3" fill="url(#mnc-cyan)" />
+    <circle cx="175" cy="63" r="3" fill="url(#mnc-cyan)" />
+    <circle cx="170" cy="67" r="2.8" fill="url(#mnc-cyan)" />
+    <circle cx="199" cy="60" r="3.4" fill="url(#mnc-cyan)" />
+    <circle cx="205" cy="64" r="3.1" fill="url(#mnc-cyan)" />
+    <circle cx="230" cy="59" r="3.2" fill="url(#mnc-cyan)" />
+    <circle cx="235" cy="65" r="3.1" fill="url(#mnc-cyan)" />
+    <circle cx="229" cy="67" r="2.8" fill="url(#mnc-cyan)" />
+  </g>
+
+  <!-- stones: south (warm) -->
+  <g>
+    <circle cx="78" cy="107" r="3.4" fill="url(#mnc-amber)" />
+    <circle cx="86" cy="111" r="3.2" fill="url(#mnc-rose)" />
+    <circle cx="81" cy="116" r="3" fill="url(#mnc-amber)" />
+    <circle cx="110" cy="107" r="3.3" fill="url(#mnc-amber)" />
+    <circle cx="115" cy="113" r="3.1" fill="url(#mnc-rose)" />
+    <circle cx="139" cy="107" r="3.4" fill="url(#mnc-amber)" />
+    <circle cx="144" cy="113" r="3" fill="url(#mnc-amber)" />
+    <circle cx="169" cy="108" r="3.3" fill="url(#mnc-rose)" />
+    <circle cx="176" cy="112" r="3.2" fill="url(#mnc-amber)" />
+    <circle cx="172" cy="117" r="2.8" fill="url(#mnc-amber)" />
+    <circle cx="199" cy="107" r="3.3" fill="url(#mnc-amber)" />
+    <circle cx="204" cy="113" r="3.1" fill="url(#mnc-rose)" />
+    <circle cx="229" cy="108" r="3.3" fill="url(#mnc-amber)" />
+    <circle cx="235" cy="112" r="3.1" fill="url(#mnc-amber)" />
+    <circle cx="231" cy="117" r="2.8" fill="url(#mnc-rose)" />
+  </g>
+
+  <!-- stores filled with gems -->
+  <g>
+    <circle cx="42" cy="60" r="4" fill="url(#mnc-cyan)" />
+    <circle cx="49" cy="67" r="3.6" fill="url(#mnc-cyan)" />
+    <circle cx="41" cy="74" r="3.8" fill="url(#mnc-cyan)" />
+    <circle cx="48" cy="82" r="3.8" fill="url(#mnc-cyan)" />
+    <circle cx="41" cy="90" r="3.8" fill="url(#mnc-cyan)" />
+    <circle cx="48" cy="98" r="3.8" fill="url(#mnc-cyan)" />
+    <circle cx="42" cy="106" r="4" fill="url(#mnc-cyan)" />
+    <circle cx="272" cy="58" r="4" fill="url(#mnc-amber)" />
+    <circle cx="279" cy="66" r="3.8" fill="url(#mnc-amber)" />
+    <circle cx="271" cy="74" r="3.8" fill="url(#mnc-rose)" />
+    <circle cx="279" cy="82" r="3.8" fill="url(#mnc-amber)" />
+    <circle cx="272" cy="90" r="3.8" fill="url(#mnc-amber)" />
+    <circle cx="278" cy="98" r="3.6" fill="url(#mnc-rose)" />
+    <circle cx="272" cy="106" r="4" fill="url(#mnc-amber)" />
+  </g>
+
+  <!-- highlighted landing pit -->
+  <circle cx="172" cy="110" r="16" fill="none" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.6" stroke-dasharray="4 4" />
+  <circle cx="172" cy="110" r="5.2" fill="url(#mnc-amber)" />
+</svg>
