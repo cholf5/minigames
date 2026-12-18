@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="汉诺塔 Hanoi Tower">
+  <defs>
+    <linearGradient id="hnBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#041113"/>
+      <stop offset="0.52" stop-color="#0a2226"/>
+      <stop offset="1" stop-color="#051416"/>
+    </linearGradient>
+    <radialGradient id="hnGlowA" cx="0.16" cy="0.08" r="0.72">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hnGlowB" cx="0.92" cy="0.96" r="0.7">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hnTitle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="hnPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b282c"/>
+      <stop offset="1" stop-color="#061619"/>
+    </linearGradient>
+    <linearGradient id="hnRod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#134a46"/>
+      <stop offset="0.5" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0f3f3b"/>
+    </linearGradient>
+    <linearGradient id="hnBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e7a72"/>
+      <stop offset="1" stop-color="#0a3330"/>
+    </linearGradient>
+    <linearGradient id="hnD1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5e9ff"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="hnD2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d0b8ff"/>
+      <stop offset="0.55" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#6b21a8"/>
+    </linearGradient>
+    <linearGradient id="hnD3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3b0f8"/>
+      <stop offset="0.55" stop-color="#d946ef"/>
+      <stop offset="1" stop-color="#86198f"/>
+    </linearGradient>
+    <linearGradient id="hnD4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb1bd"/>
+      <stop offset="0.55" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="hnD5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe590"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <pattern id="hnDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#bef2e9" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="hnShadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#010809" flood-opacity="0.65"/>
+    </filter>
+    <filter id="hnDiscShadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#010809" flood-opacity="0.45"/>
+    </filter>
+    <filter id="hnSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 墨玉底色与光晕 -->
+  <rect width="640" height="360" fill="url(#hnBg)"/>
+  <rect width="640" height="360" fill="url(#hnGlowA)"/>
+  <rect width="640" height="360" fill="url(#hnGlowB)"/>
+  <rect width="640" height="360" fill="url(#hnDots)"/>
+
+  <!-- 背景同心环纹 -->
+  <g fill="none" stroke="#5eead4" stroke-opacity="0.08">
+    <circle cx="476" cy="178" r="146" stroke-width="1.4"/>
+    <circle cx="476" cy="178" r="116" stroke-width="1"/>
+    <circle cx="476" cy="178" r="88" stroke-width="1"/>
+  </g>
+
+  <!-- 左侧标题与文案 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="40" y="44" width="182" height="32" rx="16" fill="#082427" fill-opacity="0.88" stroke="#5eead4" stroke-opacity="0.42"/>
+    <text x="58" y="65" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#99f6e4">PUZZLE · CLASSIC</text>
+
+    <text x="37" y="146" font-size="62" font-weight="900" letter-spacing="2" fill="url(#hnTitle)">汉诺塔</text>
+    <text x="42" y="178" font-size="13" font-weight="700" letter-spacing="2.6" fill="#7de3d2" fill-opacity="0.82">HANOI TOWER · 琉璃递归</text>
+    <text x="42" y="208" font-size="13.5" fill="#b8dcd4" fill-opacity="0.9">一次移一盘 · 大盘不压小盘</text>
+    <text x="42" y="228" font-size="12.5" fill="#86b3aa">把整座塔从起点柱搬到终点柱</text>
+
+    <g>
+      <rect x="42" y="250" width="88" height="30" rx="15" fill="#0a2e2f" fill-opacity="0.9" stroke="#34d399" stroke-opacity="0.55"/>
+      <text x="86" y="270" font-size="12" font-weight="700" text-anchor="middle" fill="#a7f3d0">3–8 盘</text>
+      <rect x="138" y="250" width="112" height="30" rx="15" fill="#0a2e2f" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="194" y="270" font-size="12" font-weight="700" text-anchor="middle" fill="#bae6fd">最优 2ⁿ − 1</text>
+      <rect x="258" y="250" width="78" height="30" rx="15" fill="#2a2213" fill-opacity="0.86" stroke="#fbbf24" stroke-opacity="0.55"/>
+      <text x="297" y="270" font-size="12" font-weight="700" text-anchor="middle" fill="#fde68a">提示</text>
+    </g>
+
+    <g transform="translate(42 306)">
+      <circle cx="4" cy="-4" r="3" fill="#fbbf24"/>
+      <text x="16" y="0" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7fa8a0">SELECT · MOVE · SOLVE</text>
+    </g>
+  </g>
+
+  <!-- 右侧棋盘面板 -->
+  <g filter="url(#hnShadow)">
+    <rect x="342" y="32" width="268" height="296" rx="26" fill="url(#hnPanel)" stroke="#7ce6d4" stroke-opacity="0.28"/>
+  </g>
+  <rect x="342" y="32" width="268" height="296" rx="26" fill="none" stroke="#000000" stroke-opacity="0.28"/>
+
+  <!-- 棋盘内顶部标签 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="362" y="46" width="62" height="22" rx="11" fill="#0b3033" stroke="#5eead4" stroke-opacity="0.35"/>
+    <text x="393" y="61" font-size="10.5" font-weight="700" text-anchor="middle" fill="#99f6e4">起点</text>
+    <rect x="445" y="46" width="62" height="22" rx="11" fill="#0b3033" stroke="#5eead4" stroke-opacity="0.2"/>
+    <text x="476" y="61" font-size="10.5" font-weight="700" text-anchor="middle" fill="#8fbfb8">中转</text>
+    <rect x="528" y="46" width="62" height="22" rx="11" fill="#2a2213" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="559" y="61" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fde68a">终点</text>
+  </g>
+
+  <!-- 三根玉柱 -->
+  <g>
+    <rect x="389" y="88" width="7" height="200" rx="3.5" fill="url(#hnRod)" opacity="0.92"/>
+    <rect x="472.5" y="88" width="7" height="200" rx="3.5" fill="url(#hnRod)" opacity="0.92"/>
+    <rect x="556" y="88" width="7" height="200" rx="3.5" fill="url(#hnRod)" opacity="0.92"/>
+  </g>
+
+  <!-- 底座 -->
+  <g>
+    <rect x="360" y="278" width="72" height="14" rx="7" fill="url(#hnBase)"/>
+    <rect x="444" y="278" width="72" height="14" rx="7" fill="url(#hnBase)"/>
+    <rect x="528" y="278" width="72" height="14" rx="7" fill="url(#hnBase)"/>
+  </g>
+
+  <!-- 左侧柱：大盘 5、4、3 -->
+  <g filter="url(#hnDiscShadow)">
+    <g>
+      <rect x="341" y="248" width="104" height="22" rx="11" fill="url(#hnD5)"/>
+      <rect x="351" y="251" width="84" height="6" rx="3" fill="#ffffff" fill-opacity="0.34"/>
+      <text x="393" y="264" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" fill-opacity="0.92">5</text>
+    </g>
+    <g>
+      <rect x="350" y="222" width="86" height="22" rx="11" fill="url(#hnD4)"/>
+      <rect x="359" y="225" width="68" height="6" rx="3" fill="#ffffff" fill-opacity="0.34"/>
+      <text x="393" y="238" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" fill-opacity="0.92">4</text>
+    </g>
+    <g>
+      <rect x="359" y="196" width="68" height="22" rx="11" fill="url(#hnD3)"/>
+      <rect x="367" y="199" width="52" height="6" rx="3" fill="#ffffff" fill-opacity="0.34"/>
+      <text x="393" y="212" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" fill-opacity="0.92">3</text>
+    </g>
+  </g>
+
+  <!-- 中间柱：盘 2 抬起高亮 -->
+  <g filter="url(#hnDiscShadow)">
+    <rect x="448" y="190" width="56" height="22" rx="11" fill="url(#hnD2)"/>
+    <rect x="456" y="193" width="40" height="6" rx="3" fill="#ffffff" fill-opacity="0.36"/>
+    <text x="476" y="206" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" fill-opacity="0.92">2</text>
+    <rect x="446" y="188" width="60" height="26" rx="13" fill="none" stroke="#fde68a" stroke-width="2" stroke-opacity="0.95"/>
+  </g>
+
+  <!-- 右侧柱：最小盘 1 已到达 -->
+  <g filter="url(#hnDiscShadow)">
+    <rect x="538" y="254" width="44" height="22" rx="11" fill="url(#hnD1)"/>
+    <rect x="545" y="257" width="30" height="6" rx="3" fill="#ffffff" fill-opacity="0.36"/>
+    <text x="560" y="270" font-size="12" font-weight="800" text-anchor="middle" fill="#ffffff" fill-opacity="0.94">1</text>
+  </g>
+
+  <!-- 落点提示箭头 -->
+  <g filter="url(#hnSoft)">
+    <path d="M476 166 l9 13 h-18 z" fill="#34d399" fill-opacity="0.9"/>
+    <circle cx="476" cy="162" r="3" fill="#6ee7b7"/>
+  </g>
+
+  <!-- 底部微标 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="514" y="10" width="102" height="24" rx="12" fill="#082427" fill-opacity="0.92" stroke="#fbbf24" stroke-opacity="0.5"/>
+    <text x="565" y="26" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fde68a">最少步数挑战</text>
+  </g>
+</svg>
