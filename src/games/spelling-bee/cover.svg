@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="拼词挑战：七枚蜂巢字母与一只金色小蜜蜂">
+  <defs>
+    <linearGradient id="sbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#100b1a" />
+      <stop offset="0.52" stop-color="#1e1328" />
+      <stop offset="1" stop-color="#0d1520" />
+    </linearGradient>
+    <radialGradient id="sbHoneyGlow" cx="0.5" cy="0.46" r="0.5">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.34" />
+      <stop offset="0.55" stop-color="#f59e0b" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sbTealGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.2" />
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sbOuterFace" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#453050" />
+      <stop offset="1" stop-color="#261a33" />
+    </linearGradient>
+    <linearGradient id="sbOuterEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0.25" />
+    </linearGradient>
+    <linearGradient id="sbGoldFace" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fff3bf" />
+      <stop offset="0.48" stop-color="#fcd34d" />
+      <stop offset="1" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="sbGoldEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbe6" />
+      <stop offset="1" stop-color="#fbbf24" />
+    </linearGradient>
+    <radialGradient id="sbCenterGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sbBeeBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a" />
+      <stop offset="1" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="sbWing" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="1" stop-color="#a5f3fc" stop-opacity="0.25" />
+    </linearGradient>
+    <pattern id="sbComb" width="52" height="60" patternUnits="userSpaceOnUse">
+      <path d="M26 2 48 15v26L26 54 4 41V15z M4 41l-4 2 M48 41l4 2 M26 54v6" fill="none" stroke="#fde68a" stroke-opacity="0.11" stroke-width="1.4" />
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sbBg)" />
+  <rect width="640" height="360" fill="url(#sbComb)" opacity="0.9" />
+  <ellipse cx="330" cy="176" rx="250" ry="190" fill="url(#sbHoneyGlow)" />
+  <ellipse cx="86" cy="318" rx="160" ry="120" fill="url(#sbTealGlow)" />
+
+  <!-- 背景装饰巢房 -->
+  <g fill="none" stroke="#fde68a" stroke-opacity="0.16" stroke-width="1.6">
+    <path d="M64 44l21 12v24L64 92 43 80V56z" />
+    <path d="M106 92l21 12v24l-21 12-21-12V104z" />
+    <path d="M548 30l21 12v24l-21 12-21-12V42z" />
+    <path d="M590 78l21 12v24l-21 12-21-12V90z" />
+    <path d="M532 286l21 12v24l-21 12-21-12v-24z" />
+    <path d="M590 242l21 12v24l-21 12-21-12v-24z" />
+    <path d="M42 250l21 12v24l-21 12-21-12v-24z" />
+  </g>
+
+  <!-- 中心金色光晕 -->
+  <circle cx="320" cy="178" r="104" fill="url(#sbCenterGlow)" />
+
+  <!-- 六边形蜂巢字母：中心 A + 外围 P E L I C N -->
+  <g stroke-linejoin="round">
+    <!-- 左上 P -->
+    <g transform="translate(285.4 118)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">P</text>
+    </g>
+    <!-- 右上 E -->
+    <g transform="translate(354.6 118)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">E</text>
+    </g>
+    <!-- 右 L -->
+    <g transform="translate(389.3 178)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">L</text>
+    </g>
+    <!-- 右下 I -->
+    <g transform="translate(354.6 238)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">I</text>
+    </g>
+    <!-- 左下 C -->
+    <g transform="translate(285.4 238)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">C</text>
+    </g>
+    <!-- 左 N -->
+    <g transform="translate(250.7 178)">
+      <path d="M0-40 34.6-20v40L0 40-34.6 20v-40z" fill="url(#sbOuterEdge)" />
+      <path d="M0-35.5 30.7-17.7v35.4L0 35.5-30.7 17.7v-35.4z" fill="url(#sbOuterFace)" />
+      <text x="0" y="9" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="30" font-weight="800" fill="#fef3c7">N</text>
+    </g>
+    <!-- 中心 A -->
+    <g transform="translate(320 178)">
+      <path d="M0-44 38.1-22v44L0 44-38.1 22v-44z" fill="url(#sbGoldEdge)" />
+      <path d="M0-39 33.8-19.5v39L0 39-33.8 19.5v-39z" fill="url(#sbGoldFace)" />
+      <text x="0" y="12" text-anchor="middle" font-family="system-ui, 'Segoe UI', sans-serif" font-size="38" font-weight="900" fill="#3b2200">A</text>
+    </g>
+  </g>
+
+  <!-- 小蜜蜂与飞行轨迹 -->
+  <path d="M96 168c26-26 54-10 72 6s40 14 52-2" fill="none" stroke="#fcd34d" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 9" />
+  <g transform="translate(236 168) rotate(-14)">
+    <ellipse cx="-11" cy="-13" rx="13" ry="19" transform="rotate(-28 -11 -13)" fill="url(#sbWing)" stroke="#e0f2fe" stroke-opacity="0.6" stroke-width="1.2" />
+    <ellipse cx="13" cy="-13" rx="13" ry="19" transform="rotate(28 13 -13)" fill="url(#sbWing)" stroke="#e0f2fe" stroke-opacity="0.6" stroke-width="1.2" />
+    <ellipse cx="0" cy="6" rx="15" ry="22" fill="url(#sbBeeBody)" />
+    <path d="M-13 0h26M-14 10h28M-9 20h18" stroke="#2a1806" stroke-width="4.2" stroke-linecap="round" />
+    <circle cx="0" cy="-20" r="10" fill="#fde68a" />
+    <path d="M-4 -28l-4-8M4 -28l4-8" stroke="#2a1806" stroke-width="2.6" stroke-linecap="round" />
+    <circle cx="-3.5" cy="-21" r="1.8" fill="#2a1806" />
+    <circle cx="3.5" cy="-21" r="1.8" fill="#2a1806" />
+  </g>
+
+  <!-- 光点 -->
+  <g fill="#fde68a">
+    <circle cx="150" cy="74" r="3" opacity="0.8" />
+    <circle cx="466" cy="64" r="2.4" opacity="0.7" />
+    <circle cx="512" cy="132" r="3.2" opacity="0.65" />
+    <circle cx="456" cy="296" r="2.6" opacity="0.7" />
+    <circle cx="128" cy="272" r="2.4" opacity="0.6" />
+    <path d="M482 190l3.2 8.4L494 202l-8.8 3.2L482 214l-3.2-8.8L470 202l8.8-3.6z" opacity="0.85" />
+    <path d="M158 126l2.4 6.4 6.6 2.4-6.6 2.4-2.4 6.4-2.4-6.4-6.6-2.4 6.6-2.4z" opacity="0.75" />
+  </g>
+
+  <!-- 底部字标 -->
+  <g font-family="system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">
+    <text x="320" y="322" font-size="13" font-weight="800" letter-spacing="7" fill="#fcd34d" fill-opacity="0.9">SPELLING BEE</text>
+    <text x="320" y="342" font-size="11" font-weight="600" letter-spacing="4" fill="#e7d8c0" fill-opacity="0.62">拼词挑战 · 七枚蜂巢字母</text>
+  </g>
+</svg>
