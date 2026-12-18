@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="多米诺接龙">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061419" />
+      <stop offset="0.55" stop-color="#0a2230" />
+      <stop offset="1" stop-color="#0b1226" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.36" />
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e7" />
+      <stop offset="0.55" stop-color="#f3e2bd" />
+      <stop offset="1" stop-color="#d8bd88" />
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e" />
+      <stop offset="1" stop-color="#042f2e" />
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf" />
+      <stop offset="1" stop-color="#fbbf24" />
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+  </defs>
+
+  <rect width="320" height="180" rx="18" fill="url(#bg)" />
+  <circle cx="46" cy="34" r="78" fill="url(#glowA)" />
+  <circle cx="286" cy="150" r="84" fill="url(#glowB)" />
+
+  <g opacity="0.16" stroke="#5eead4" stroke-width="1">
+    <path d="M0 148 H320" />
+    <path d="M0 156 H320" />
+    <path d="M0 32 H320" />
+  </g>
+
+  <g transform="translate(24 18)">
+    <rect width="112" height="26" rx="13" fill="#062a2e" stroke="#2dd4bf" stroke-opacity="0.5" />
+    <circle cx="16" cy="13" r="4" fill="#2dd4bf" />
+    <text x="28" y="17.5" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#ccfbf1" letter-spacing="1">DOMINOES · 双六</text>
+  </g>
+
+  <g transform="translate(228 20)" opacity="0.9">
+    <rect width="68" height="22" rx="11" fill="#2a1c07" stroke="#fbbf24" stroke-opacity="0.55" />
+    <circle cx="13" cy="11" r="3.2" fill="#fbbf24" />
+    <circle cx="24" cy="11" r="3.2" fill="#fbbf24" opacity="0.75" />
+    <circle cx="35" cy="11" r="3.2" fill="#fbbf24" opacity="0.5" />
+    <text x="44" y="15" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#fde68a">×28</text>
+  </g>
+
+  <g filter="url(#soft)" opacity="0.55">
+    <rect x="56" y="96" width="208" height="38" rx="10" fill="#2dd4bf" opacity="0.28" />
+  </g>
+
+  <!-- chain tile 1: 2 | 6 -->
+  <g>
+    <rect x="56" y="94" width="64" height="36" rx="6" fill="url(#ivory)" stroke="#fbbf24" stroke-opacity="0.7" />
+    <line x1="88" y1="98" x2="88" y2="126" stroke="#8a6a3a" stroke-width="1.2" opacity="0.55" />
+    <g fill="#1b2430">
+      <circle cx="64" cy="103" r="2.8" />
+      <circle cx="80" cy="121" r="2.8" />
+      <circle cx="92" cy="103" r="2.8" />
+      <circle cx="108" cy="103" r="2.8" />
+      <circle cx="92" cy="112" r="2.8" />
+      <circle cx="108" cy="112" r="2.8" />
+      <circle cx="92" cy="121" r="2.8" />
+      <circle cx="108" cy="121" r="2.8" />
+    </g>
+  </g>
+
+  <!-- chain tile 2: 6 | 4 -->
+  <g>
+    <rect x="122" y="94" width="64" height="36" rx="6" fill="url(#ivory)" stroke="#5eead4" stroke-opacity="0.65" />
+    <line x1="154" y1="98" x2="154" y2="126" stroke="#8a6a3a" stroke-width="1.2" opacity="0.55" />
+    <g fill="#1b2430">
+      <circle cx="130" cy="103" r="2.8" />
+      <circle cx="146" cy="103" r="2.8" />
+      <circle cx="130" cy="112" r="2.8" />
+      <circle cx="146" cy="112" r="2.8" />
+      <circle cx="130" cy="121" r="2.8" />
+      <circle cx="146" cy="121" r="2.8" />
+      <circle cx="158" cy="103" r="2.8" />
+      <circle cx="158" cy="121" r="2.8" />
+      <circle cx="174" cy="103" r="2.8" />
+      <circle cx="174" cy="121" r="2.8" />
+    </g>
+  </g>
+
+  <!-- chain tile 3: 4 | 5 -->
+  <g>
+    <rect x="188" y="94" width="64" height="36" rx="6" fill="url(#ivory)" stroke="#fbbf24" stroke-opacity="0.7" />
+    <line x1="220" y1="98" x2="220" y2="126" stroke="#8a6a3a" stroke-width="1.2" opacity="0.55" />
+    <g fill="#1b2430">
+      <circle cx="196" cy="103" r="2.8" />
+      <circle cx="196" cy="121" r="2.8" />
+      <circle cx="212" cy="103" r="2.8" />
+      <circle cx="212" cy="121" r="2.8" />
+      <circle cx="224" cy="103" r="2.8" />
+      <circle cx="224" cy="121" r="2.8" />
+      <circle cx="240" cy="112" r="2.8" />
+      <circle cx="232" cy="112" r="2.8" />
+      <circle cx="248" cy="112" r="2.8" />
+    </g>
+  </g>
+
+  <!-- open end markers -->
+  <circle cx="48" cy="112" r="4.5" fill="#2dd4bf" />
+  <circle cx="260" cy="112" r="4.5" fill="#fbbf24" />
+
+  <!-- face-down tiles -->
+  <g transform="translate(54 46) rotate(-8 18 26)">
+    <rect width="36" height="50" rx="6" fill="url(#jade)" stroke="#5eead4" stroke-opacity="0.55" />
+    <rect x="6" y="6" width="24" height="38" rx="3" fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-dasharray="3 3" />
+    <circle cx="18" cy="20" r="2.6" fill="#5eead4" opacity="0.8" />
+    <circle cx="18" cy="30" r="2.6" fill="#5eead4" opacity="0.8" />
+  </g>
+  <g transform="translate(228 44) rotate(9 18 26)">
+    <rect width="36" height="50" rx="6" fill="url(#jade)" stroke="#fbbf24" stroke-opacity="0.55" />
+    <rect x="6" y="6" width="24" height="38" rx="3" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-dasharray="3 3" />
+    <circle cx="18" cy="20" r="2.6" fill="#fbbf24" opacity="0.8" />
+    <circle cx="18" cy="30" r="2.6" fill="#fbbf24" opacity="0.8" />
+  </g>
+
+  <rect x="56" y="150" width="208" height="3" rx="1.5" fill="url(#neon)" opacity="0.75" />
+</svg>
