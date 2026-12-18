@@ -188,8 +188,8 @@ describe('buildAchievementsShareData', () => {
       { unlocked: {}, totalPlays: 0, playedGameIds: [], favoriteCount: 0 },
       { now: NOW },
     );
-    expect(data.totalCount).toBe(25);
-    expect(data.platform).toHaveLength(6);
+    expect(data.totalCount).toBe(41);
+    expect(data.platform).toHaveLength(22);
     expect(data.game).toHaveLength(19);
   });
 });

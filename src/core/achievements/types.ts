@@ -26,7 +26,23 @@ export type AchievementIconKey =
   | 'klondike'
   | 'nonogram'
   | 'tower'
-  | 'runner';
+  | 'runner'
+  | 'compass'
+  | 'medal'
+  | 'gem'
+  | 'trophy'
+  | 'flame'
+  | 'hourglass'
+  | 'star'
+  | 'infinity'
+  | 'bookmark'
+  | 'chest'
+  | 'joystick'
+  | 'puzzle'
+  | 'bolt'
+  | 'flag'
+  | 'dice'
+  | 'laurel';
 
 /** Catalog entry needed to evaluate platform achievements (matches `GameMetadata`). */
 export interface CatalogGame {

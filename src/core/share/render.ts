@@ -491,9 +491,10 @@ function drawPlatformTile(
     item.unlocked ? 1.8 : 1.2,
   );
 
-  const iconRadius = 22;
+  const iconRadius = Math.max(14, Math.min(20, height * 0.26));
+  const iconSize = iconRadius * 1.1;
   const iconCx = x + width / 2;
-  const iconCy = y + 36;
+  const iconCy = y + Math.min(32, height * 0.38);
   if (item.unlocked) {
     drawCircle(
       ctx,
@@ -509,23 +510,37 @@ function drawPlatformTile(
         palette,
       ),
     );
-    drawAchievementIcon(ctx, item.icon, iconCx - 12, iconCy - 12, 24, palette.onAccent);
-    drawCircle(ctx, x + width - 14, y + 14, 9, palette.accent);
-    drawCheck(ctx, x + width - 14, y + 14, palette.onAccent);
+    drawAchievementIcon(
+      ctx,
+      item.icon,
+      iconCx - iconSize / 2,
+      iconCy - iconSize / 2,
+      iconSize,
+      palette.onAccent,
+    );
+    drawCircle(ctx, x + width - 13, y + 13, 8.5, palette.accent);
+    drawCheck(ctx, x + width - 13, y + 13, palette.onAccent);
   } else {
     drawCircle(ctx, iconCx, iconCy, iconRadius, palette.surfaceAlt);
     ctx.save();
     ctx.globalAlpha = 0.5;
-    drawAchievementIcon(ctx, item.icon, iconCx - 12, iconCy - 12, 24, palette.muted);
+    drawAchievementIcon(
+      ctx,
+      item.icon,
+      iconCx - iconSize / 2,
+      iconCy - iconSize / 2,
+      iconSize,
+      palette.muted,
+    );
     ctx.restore();
   }
 
-  drawText(ctx, item.name, iconCx, y + height - 16, {
-    size: 17,
+  drawText(ctx, item.name, iconCx, y + height - 11, {
+    size: height >= 76 ? 15 : 13,
     weight: item.unlocked ? 700 : 500,
     color: item.unlocked ? palette.fg : palette.muted,
     align: 'center',
-    maxWidth: width - 14,
+    maxWidth: width - 12,
   });
 }
 
@@ -550,8 +565,9 @@ function drawMilestoneTile(
     item.unlocked ? 1.8 : 1.2,
   );
 
-  const iconRadius = 19;
-  const iconCx = x + 34;
+  const iconRadius = Math.max(12, Math.min(17, height * 0.26));
+  const iconSize = iconRadius * 1.15;
+  const iconCx = x + Math.max(24, iconRadius + 9);
   const iconCy = y + height / 2;
   if (item.unlocked) {
     drawCircle(
@@ -568,29 +584,43 @@ function drawMilestoneTile(
         palette,
       ),
     );
-    drawAchievementIcon(ctx, item.icon, iconCx - 10, iconCy - 10, 20, palette.onAccent);
-    drawCircle(ctx, x + width - 14, y + 14, 9, palette.accent);
-    drawCheck(ctx, x + width - 14, y + 14, palette.onAccent);
+    drawAchievementIcon(
+      ctx,
+      item.icon,
+      iconCx - iconSize / 2,
+      iconCy - iconSize / 2,
+      iconSize,
+      palette.onAccent,
+    );
+    drawCircle(ctx, x + width - 12, y + 12, 8, palette.accent);
+    drawCheck(ctx, x + width - 12, y + 12, palette.onAccent);
   } else {
     drawCircle(ctx, iconCx, iconCy, iconRadius, palette.surfaceAlt);
     ctx.save();
     ctx.globalAlpha = 0.45;
-    drawAchievementIcon(ctx, item.icon, iconCx - 10, iconCy - 10, 20, palette.muted);
+    drawAchievementIcon(
+      ctx,
+      item.icon,
+      iconCx - iconSize / 2,
+      iconCy - iconSize / 2,
+      iconSize,
+      palette.muted,
+    );
     ctx.restore();
   }
 
-  const textX = x + 62;
-  drawText(ctx, item.name, textX, y + 42, {
-    size: 18,
+  const textX = iconCx + iconRadius + 8;
+  drawText(ctx, item.name, textX, y + height * 0.44, {
+    size: 15,
     weight: item.unlocked ? 700 : 500,
     color: item.unlocked ? palette.fg : palette.muted,
-    maxWidth: width - 74,
+    maxWidth: width - (textX - x) - 16,
   });
-  drawText(ctx, item.gameName ?? '游戏里程碑', textX, y + 68, {
-    size: 13,
+  drawText(ctx, item.gameName ?? '游戏里程碑', textX, y + height * 0.74, {
+    size: 11,
     weight: 500,
     color: palette.muted,
-    maxWidth: width - 74,
+    maxWidth: width - (textX - x) - 10,
   });
 }
 
@@ -633,28 +663,28 @@ function drawAchievementsCard(
   });
 
   // Hero panel: progress ring + stats.
-  const heroY = 304;
-  const heroH = 238;
+  const heroY = 296;
+  const heroH = 200;
   fillRoundRect(ctx, PAGE_PADDING, heroY, CONTENT_WIDTH, heroH, 28, palette.surface);
   strokeRoundRect(ctx, PAGE_PADDING, heroY, CONTENT_WIDTH, heroH, 28, palette.border);
 
-  const ringCx = PAGE_PADDING + 178;
+  const ringCx = PAGE_PADDING + 170;
   const ringCy = heroY + heroH / 2;
-  drawProgressRing(ctx, palette, ringCx, ringCy, 82, 18, data.percent);
+  drawProgressRing(ctx, palette, ringCx, ringCy, 72, 16, data.percent);
 
-  const statsX = PAGE_PADDING + 308;
-  drawText(ctx, '已解锁成就', statsX, heroY + 58, {
-    size: 18,
+  const statsX = PAGE_PADDING + 300;
+  drawText(ctx, '已解锁成就', statsX, heroY + 46, {
+    size: 17,
     weight: 600,
     color: palette.muted,
   });
-  const unlockedWidth = drawText(ctx, `${data.unlockedCount}`, statsX, heroY + 122, {
-    size: 54,
+  const unlockedWidth = drawText(ctx, `${data.unlockedCount}`, statsX, heroY + 110, {
+    size: 52,
     weight: 800,
     color: palette.accent,
   });
-  drawText(ctx, ` / ${data.totalCount}`, statsX + unlockedWidth + 6, heroY + 120, {
-    size: 30,
+  drawText(ctx, ` / ${data.totalCount}`, statsX + unlockedWidth + 6, heroY + 108, {
+    size: 28,
     weight: 600,
     color: palette.muted,
   });
@@ -665,52 +695,64 @@ function drawAchievementsCard(
     ['收藏游戏', `${data.favoriteCount} 款`],
   ];
   stats.forEach(([label, value], index) => {
-    const x = statsX + index * 208;
-    drawText(ctx, label, x, heroY + 170, {
-      size: 16,
+    const x = statsX + index * 190;
+    drawText(ctx, label, x, heroY + 148, {
+      size: 15,
       weight: 500,
       color: palette.muted,
     });
-    drawText(ctx, value, x, heroY + 208, {
-      size: 28,
+    drawText(ctx, value, x, heroY + 184, {
+      size: 26,
       weight: 700,
       color: palette.fg,
     });
   });
 
-  // Platform achievements: one row of six.
+  // Platform achievements: adaptive six-column grid (fits four rows inside the region).
   const platformUnlocked = data.platform.filter((item) => item.unlocked).length;
   drawSectionLabel(
     ctx,
     palette,
     '平台成就',
     `已解锁 ${platformUnlocked} / ${data.platform.length}`,
-    606,
+    540,
   );
-  const platformGap = 12;
-  const platformWidth =
-    (CONTENT_WIDTH - platformGap * Math.max(0, data.platform.length - 1)) /
-    Math.max(1, data.platform.length);
+  const platformColumns = 6;
+  const platformGapX = 10;
+  const platformGapY = 8;
+  const platformStartY = 554;
+  const platformRegionHeight = 352;
+  const platformRows = Math.max(1, Math.ceil(data.platform.length / platformColumns));
+  const platformWidth = (CONTENT_WIDTH - platformGapX * (platformColumns - 1)) / platformColumns;
+  const platformHeight = Math.min(
+    82,
+    (platformRegionHeight - platformGapY * (platformRows - 1)) / platformRows,
+  );
   data.platform.forEach((item, index) => {
+    const column = index % platformColumns;
+    const row = Math.floor(index / platformColumns);
     drawPlatformTile(
       ctx,
       palette,
       item,
-      PAGE_PADDING + index * (platformWidth + platformGap),
-      626,
+      PAGE_PADDING + column * (platformWidth + platformGapX),
+      platformStartY + row * (platformHeight + platformGapY),
       platformWidth,
-      108,
+      platformHeight,
     );
   });
 
-  // Game milestones: five columns, up to four rows.
+  // Game milestones: adaptive five-column grid (fits four rows inside the region).
   const gameUnlocked = data.game.filter((item) => item.unlocked).length;
-  drawSectionLabel(ctx, palette, '游戏里程碑', `已解锁 ${gameUnlocked} / ${data.game.length}`, 790);
+  drawSectionLabel(ctx, palette, '游戏里程碑', `已解锁 ${gameUnlocked} / ${data.game.length}`, 944);
   const columns = 5;
-  const gameGapX = 14;
-  const gameGapY = 12;
+  const gameGapX = 10;
+  const gameGapY = 6;
+  const gameStartY = 958;
+  const gameRegionHeight = 290;
+  const gameRows = Math.max(1, Math.ceil(data.game.length / columns));
   const milestoneWidth = (CONTENT_WIDTH - gameGapX * (columns - 1)) / columns;
-  const milestoneHeight = 96;
+  const milestoneHeight = Math.min(68, (gameRegionHeight - gameGapY * (gameRows - 1)) / gameRows);
   data.game.forEach((item, index) => {
     const column = index % columns;
     const row = Math.floor(index / columns);
@@ -719,13 +761,13 @@ function drawAchievementsCard(
       palette,
       item,
       PAGE_PADDING + column * (milestoneWidth + gameGapX),
-      810 + row * (milestoneHeight + gameGapY),
+      gameStartY + row * (milestoneHeight + gameGapY),
       milestoneWidth,
       milestoneHeight,
     );
   });
 
-  drawFooter(ctx, palette, data.dateLabel, 1272, 1310);
+  drawFooter(ctx, palette, data.dateLabel, 1280, 1314);
 }
 
 function drawCover(

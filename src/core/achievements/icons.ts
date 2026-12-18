@@ -290,4 +290,158 @@ export const ACHIEVEMENT_ICON_SHAPES: Readonly<
     { type: 'path', d: 'M6.8 8.2h-3M6 12.2H3', strokeWidth: 1.3, opacity: 0.6 },
     { type: 'path', d: 'M4.2 5.2v2M3.2 6.2h2', strokeWidth: 1.2 },
   ],
+  compass: [
+    { type: 'circle', cx: 12, cy: 12, r: 8.5 },
+    { type: 'path', d: 'm15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z' },
+    { type: 'circle', cx: 12, cy: 12, r: 1.2, fill: true },
+    {
+      type: 'path',
+      d: 'M12 2.6v1.2M12 20.2v1.2M2.6 12h1.2M20.2 12h1.2',
+      strokeWidth: 1.2,
+      opacity: 0.7,
+    },
+  ],
+  medal: [
+    { type: 'path', d: 'M8.5 3.5 12 9.5l3.5-6M8.5 3.5h2.2M13.3 3.5h2.2', strokeWidth: 1.6 },
+    { type: 'circle', cx: 12, cy: 15, r: 5.2 },
+    {
+      type: 'path',
+      d: 'm12 12.2.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3.9-1.9Z',
+      strokeWidth: 1.1,
+    },
+  ],
+  gem: [
+    { type: 'path', d: 'M7 4.5h10l3.5 5L12 20.5 3.5 9.5 7 4.5Z' },
+    {
+      type: 'path',
+      d: 'M3.5 9.5h17M9.3 4.5 8 9.5l4 11 4-11-1.3-5M8 9.5l4-5 4 5',
+      strokeWidth: 1.1,
+      opacity: 0.75,
+    },
+  ],
+  trophy: [
+    { type: 'path', d: 'M7 4h10v5.5a5 5 0 0 1-10 0V4Z' },
+    { type: 'path', d: 'M7 5.8H4.2v1.7a3 3 0 0 0 3 3M17 5.8h2.8v1.7a3 3 0 0 1-3 3' },
+    { type: 'path', d: 'M12 14.5V17M9.5 20.5h5M9.8 17.5h4.4l.8 3H9l.8-3Z', strokeWidth: 1.5 },
+  ],
+  flame: [
+    {
+      type: 'path',
+      d: 'M12 3c1.2 2.6 4.5 4.4 4.5 8.6a4.5 4.5 0 0 1-9 0c0-1.8.8-3.1 1.8-4.2.2 1.3.8 2.2 1.6 2.6C10.6 7.9 11.2 5.4 12 3Z',
+    },
+    {
+      type: 'path',
+      d: 'M12 12.4c1.2 1.1 1.9 2 1.9 3.2a1.9 1.9 0 0 1-3.8 0c0-1.2.7-2.1 1.9-3.2Z',
+      fill: true,
+      fillOpacity: 0.45,
+    },
+  ],
+  hourglass: [
+    { type: 'path', d: 'M6 3.5h12M6 20.5h12' },
+    {
+      type: 'path',
+      d: 'M7 3.5c0 3.6 2 5.2 5 8.5-3 3.3-5 4.9-5 8.5M17 3.5c0 3.6-2 5.2-5 8.5 3 3.3 5 4.9 5 8.5',
+    },
+    {
+      type: 'path',
+      d: 'M9.3 17.8h5.4c-.6-1.7-1.8-2.7-2.7-3.3-.9.6-2.1 1.6-2.7 3.3Z',
+      fill: true,
+      fillOpacity: 0.6,
+    },
+    { type: 'path', d: 'M9 6.2h6', strokeWidth: 1.3, opacity: 0.7 },
+  ],
+  star: [
+    {
+      type: 'path',
+      d: 'M12 3.2 14.6 8.8l6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.5l6.1-.7L12 3.2Z',
+      fill: true,
+      fillOpacity: 0.25,
+    },
+    {
+      type: 'path',
+      d: 'M12 3.2 14.6 8.8l6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.5l6.1-.7L12 3.2Z',
+    },
+  ],
+  infinity: [
+    {
+      type: 'path',
+      d: 'M12 12c-1.5-2.3-2.4-3.4-4-3.4a3.4 3.4 0 0 0 0 6.8c1.6 0 2.5-1.1 4-3.4Zm0 0c1.5 2.3 2.4 3.4 4 3.4a3.4 3.4 0 0 0 0-6.8c-1.6 0-2.5 1.1-4 3.4Z',
+    },
+  ],
+  bookmark: [
+    { type: 'path', d: 'M7 3.5h10a1 1 0 0 1 1 1v16l-6-3.8-6 3.8v-16a1 1 0 0 1 1-1Z' },
+    {
+      type: 'path',
+      d: 'm12 8.1.8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.6.9.3-1.9-1.4-1.3 1.9-.3.8-1.7Z',
+      strokeWidth: 1.1,
+      fill: true,
+      fillOpacity: 0.35,
+    },
+  ],
+  chest: [
+    { type: 'rect', x: 4, y: 10.2, width: 16, height: 9.6, rx: 1.8 },
+    { type: 'path', d: 'M4 10.2c0-3.3 2.3-5.7 8-5.7s8 2.4 8 5.7', strokeWidth: 1.8 },
+    { type: 'path', d: 'M4 13.6h16', strokeWidth: 1.3, opacity: 0.75 },
+    {
+      type: 'rect',
+      x: 10.2,
+      y: 12.4,
+      width: 3.6,
+      height: 4.4,
+      rx: 1,
+      fill: true,
+      fillOpacity: 0.8,
+    },
+  ],
+  joystick: [
+    { type: 'rect', x: 5, y: 16.6, width: 14, height: 3.6, rx: 1.7 },
+    { type: 'path', d: 'M12 16.6V11', strokeWidth: 1.8 },
+    { type: 'circle', cx: 12, cy: 7.9, r: 3.5 },
+    { type: 'circle', cx: 8.4, cy: 18.4, r: 0.8, fill: true, opacity: 0.65 },
+    { type: 'circle', cx: 15.6, cy: 18.4, r: 0.8, fill: true, opacity: 0.65 },
+  ],
+  puzzle: [
+    {
+      type: 'path',
+      d: 'M5 5h5.2v1.5a2.1 2.1 0 1 0 4.2 0V5H19v5h-1.7a2.1 2.1 0 1 0 0 4.2H19V19h-4.8v-1.7a2.1 2.1 0 1 0-4.2 0V19H5v-4.8h1.7a2.1 2.1 0 1 0 0-4.2H5V5Z',
+    },
+  ],
+  bolt: [
+    {
+      type: 'path',
+      d: 'M13.2 3 5.8 13.2h5.1L10.8 21l7.4-10.2h-5.1L13.2 3Z',
+      fill: true,
+      fillOpacity: 0.25,
+    },
+    { type: 'path', d: 'M13.2 3 5.8 13.2h5.1L10.8 21l7.4-10.2h-5.1L13.2 3Z' },
+  ],
+  flag: [
+    { type: 'path', d: 'M6 21V3.8', strokeWidth: 2 },
+    { type: 'path', d: 'M6 5.2c3-1.8 6 1.8 9 0v7.4c-3 1.8-6-1.8-9 0V5.2Z' },
+    { type: 'path', d: 'M4 21h5', strokeWidth: 1.5 },
+  ],
+  dice: [
+    { type: 'rect', x: 4, y: 4, width: 16, height: 16, rx: 3.5 },
+    { type: 'circle', cx: 8.5, cy: 8.5, r: 1.2, fill: true },
+    { type: 'circle', cx: 15.5, cy: 8.5, r: 1.2, fill: true },
+    { type: 'circle', cx: 12, cy: 12, r: 1.2, fill: true },
+    { type: 'circle', cx: 8.5, cy: 15.5, r: 1.2, fill: true },
+    { type: 'circle', cx: 15.5, cy: 15.5, r: 1.2, fill: true },
+  ],
+  laurel: [
+    { type: 'path', d: 'M12 20.5c-4.4 0-7.5-3-7.5-7.2 0-3.3 2.2-5.8 5.2-7.2' },
+    { type: 'path', d: 'M12 20.5c4.4 0 7.5-3 7.5-7.2 0-3.3-2.2-5.8-5.2-7.2' },
+    {
+      type: 'path',
+      d: 'M5.4 15.2c-1.2-.7-1.9-1.8-2.1-3.1M7 11c-1.1-.5-1.9-1.4-2.3-2.6M9.8 8.1c-.9-.6-1.4-1.5-1.6-2.6M18.6 15.2c1.2-.7 1.9-1.8 2.1-3.1M17 11c1.1-.5 1.9-1.4 2.3-2.6M14.2 8.1c.9-.6 1.4-1.5 1.6-2.6',
+      strokeWidth: 1.3,
+      opacity: 0.8,
+    },
+    {
+      type: 'path',
+      d: 'm12 5.4.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2.7-1.5Z',
+      fill: true,
+      fillOpacity: 0.45,
+    },
+  ],
 };

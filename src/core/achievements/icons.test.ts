@@ -11,8 +11,8 @@ describe('achievement icon geometry', () => {
     }
   });
 
-  it('defines all 25 original icon keys', () => {
-    expect(Object.keys(ACHIEVEMENT_ICON_SHAPES)).toHaveLength(25);
+  it('defines all 41 original icon keys', () => {
+    expect(Object.keys(ACHIEVEMENT_ICON_SHAPES)).toHaveLength(41);
   });
 
   it('contains valid geometry for each shape', () => {

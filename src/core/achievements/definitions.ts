@@ -32,6 +32,19 @@ function coveredCategories(context: AchievementProgressContext): number {
   return covered.size;
 }
 
+function categoryCollectionProgress(
+  context: AchievementProgressContext,
+  categoryId: string,
+): AchievementProgress {
+  const known = new Set(context.gameIds);
+  const categoryGames = [...known].filter((gameId) =>
+    (context.gameCategories[gameId] ?? []).includes(categoryId),
+  );
+  const played = new Set(playedKnownGames(context));
+  const current = categoryGames.filter((gameId) => played.has(gameId)).length;
+  return clampProgress(current, Math.max(1, categoryGames.length));
+}
+
 const PLATFORM_ACHIEVEMENTS: readonly AchievementDefinition[] = [
   {
     id: 'platform-first-launch',
@@ -86,6 +99,144 @@ const PLATFORM_ACHIEVEMENTS: readonly AchievementDefinition[] = [
     icon: 'calendar',
     target: 20,
     measure: (context) => clampProgress(context.totalPlays, 20),
+  },
+  {
+    id: 'platform-favorites-10',
+    name: '收藏达人',
+    description: '收藏 10 款不同的游戏。',
+    group: 'platform',
+    icon: 'bookmark',
+    target: 10,
+    measure: (context) => clampProgress(favoriteKnownGames(context).length, 10),
+  },
+  {
+    id: 'platform-favorites-25',
+    name: '珍藏满架',
+    description: '收藏 25 款不同的游戏。',
+    group: 'platform',
+    icon: 'chest',
+    target: 25,
+    measure: (context) => clampProgress(favoriteKnownGames(context).length, 25),
+  },
+  {
+    id: 'platform-games-25',
+    name: '渐入佳境',
+    description: '玩过 25 款不同的游戏。',
+    group: 'platform',
+    icon: 'compass',
+    target: 25,
+    measure: (context) => clampProgress(playedKnownGames(context).length, 25),
+  },
+  {
+    id: 'platform-games-50',
+    name: '资深玩家',
+    description: '玩过 50 款不同的游戏。',
+    group: 'platform',
+    icon: 'medal',
+    target: 50,
+    measure: (context) => clampProgress(playedKnownGames(context).length, 50),
+  },
+  {
+    id: 'platform-games-75',
+    name: '游戏行家',
+    description: '玩过 75 款不同的游戏。',
+    group: 'platform',
+    icon: 'gem',
+    target: 75,
+    measure: (context) => clampProgress(playedKnownGames(context).length, 75),
+  },
+  {
+    id: 'platform-games-100',
+    name: '百游宗师',
+    description: '玩过 100 款不同的游戏。',
+    group: 'platform',
+    icon: 'trophy',
+    target: 100,
+    measure: (context) => clampProgress(playedKnownGames(context).length, 100),
+  },
+  {
+    id: 'platform-plays-50',
+    name: '熟门熟路',
+    description: '累计游玩 50 次（每次进入游戏运行计 1 次）。',
+    group: 'platform',
+    icon: 'flame',
+    target: 50,
+    measure: (context) => clampProgress(context.totalPlays, 50),
+  },
+  {
+    id: 'platform-plays-100',
+    name: '百战老将',
+    description: '累计游玩 100 次（每次进入游戏运行计 1 次）。',
+    group: 'platform',
+    icon: 'hourglass',
+    target: 100,
+    measure: (context) => clampProgress(context.totalPlays, 100),
+  },
+  {
+    id: 'platform-plays-250',
+    name: '坚持不懈',
+    description: '累计游玩 250 次（每次进入游戏运行计 1 次）。',
+    group: 'platform',
+    icon: 'star',
+    target: 250,
+    measure: (context) => clampProgress(context.totalPlays, 250),
+  },
+  {
+    id: 'platform-plays-500',
+    name: '游戏人生',
+    description: '累计游玩 500 次（每次进入游戏运行计 1 次）。',
+    group: 'platform',
+    icon: 'infinity',
+    target: 500,
+    measure: (context) => clampProgress(context.totalPlays, 500),
+  },
+  {
+    id: 'platform-category-arcade',
+    name: '街机厅常客',
+    description: '玩遍全部街机（Arcade）分类游戏。',
+    group: 'platform',
+    icon: 'joystick',
+    measure: (context) => categoryCollectionProgress(context, 'arcade'),
+  },
+  {
+    id: 'platform-category-puzzle',
+    name: '解谜大师',
+    description: '玩遍全部益智（Puzzle）分类游戏。',
+    group: 'platform',
+    icon: 'puzzle',
+    measure: (context) => categoryCollectionProgress(context, 'puzzle'),
+  },
+  {
+    id: 'platform-category-action',
+    name: '动作达人',
+    description: '玩遍全部动作（Action）分类游戏。',
+    group: 'platform',
+    icon: 'bolt',
+    measure: (context) => categoryCollectionProgress(context, 'action'),
+  },
+  {
+    id: 'platform-category-strategy',
+    name: '策略军师',
+    description: '玩遍全部策略（Strategy）分类游戏。',
+    group: 'platform',
+    icon: 'flag',
+    measure: (context) => categoryCollectionProgress(context, 'strategy'),
+  },
+  {
+    id: 'platform-category-casual',
+    name: '休闲时光',
+    description: '玩遍全部休闲（Casual）分类游戏。',
+    group: 'platform',
+    icon: 'dice',
+    measure: (context) => categoryCollectionProgress(context, 'casual'),
+  },
+  {
+    id: 'platform-category-classic',
+    name: '经典藏家',
+    description: '玩遍全部经典（Classic）分类游戏。',
+    group: 'platform',
+    icon: 'laurel',
+    measure: (context) => categoryCollectionProgress(context, 'classic'),
   },
 ];
 
@@ -244,7 +395,15 @@ const GAME_ACHIEVEMENTS: readonly AchievementDefinition[] = [
   },
 ];
 
-/** All 25 achievements: 6 platform + 19 game milestones. */
+/**
+ * All 41 achievements: 22 platform achievements (launch/favorites/plays/game-count
+ * tiers and six category collections) + 19 game milestones.
+ *
+ * Coverage: the 19 classic games have dedicated milestones. Every registered game
+ * belongs to at least one of the six categories, so the category-collection
+ * achievements (plus the distinct-games tiers and all-games achievement) give every
+ * one of the 100 games an achievement path without per-game event wiring.
+ */
 export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   ...PLATFORM_ACHIEVEMENTS,
   ...GAME_ACHIEVEMENTS,

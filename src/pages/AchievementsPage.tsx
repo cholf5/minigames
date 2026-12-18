@@ -85,7 +85,7 @@ export function AchievementsPage() {
           <div className="min-w-0">
             <h1 className="text-2xl font-extrabold tracking-tight text-fg sm:text-3xl">成就</h1>
             <p className="mt-1 text-sm text-muted">
-              游玩、收藏与挑战游戏里程碑，收集属于你的荣誉徽章。
+              游玩、收藏、集齐分类并挑战游戏里程碑，收集属于你的荣誉徽章。
             </p>
           </div>
         </div>

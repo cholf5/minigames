@@ -49,11 +49,11 @@ function makeWorld(options: { catalog?: readonly CatalogGame[]; categories?: str
 }
 
 describe('Achievements', () => {
-  it('starts empty with all 25 achievements locked', () => {
+  it('starts empty with all 41 achievements locked', () => {
     const { achievements } = makeWorld();
     const snapshot = achievements.getSnapshot();
     expect(snapshot.unlockedCount).toBe(0);
-    expect(snapshot.totalCount).toBe(25);
+    expect(snapshot.totalCount).toBe(41);
     expect(snapshot.totalPlays).toBe(0);
     expect(snapshot.playedGameIds).toEqual([]);
     expect(snapshot.favoriteCount).toBe(0);
@@ -236,6 +236,116 @@ describe('Achievements', () => {
     const unlocked = achievements.recordPlay('game-a').map((item) => item.id);
     expect(unlocked).toEqual(['platform-plays-20']);
     expect(achievements.getSnapshot().unlocked['platform-plays-20']).toBe(9000);
+  });
+
+  it('unlocks the tiered game-count and play-count achievements at their thresholds', () => {
+    const catalog: CatalogGame[] = Array.from({ length: 100 }, (_, index) => ({
+      id: `game-${String(index + 1).padStart(3, '0')}`,
+      category: [index % 2 === 0 ? 'cat-1' : 'cat-2'],
+    }));
+    const { achievements, clock } = makeWorld({
+      catalog,
+      categories: ['cat-1', 'cat-2'],
+    });
+
+    for (let index = 0; index < 24; index += 1) achievements.recordPlay(catalog[index].id);
+    expect(achievements.getSnapshot().unlocked['platform-games-25']).toBeUndefined();
+    expect(achievements.getSnapshot().progress['platform-games-25']).toEqual({
+      current: 24,
+      target: 25,
+    });
+    clock.now = 10_000;
+    const unlocked25 = achievements.recordPlay(catalog[24].id).map((item) => item.id);
+    expect(unlocked25).toContain('platform-games-25');
+    expect(unlocked25).not.toContain('platform-games-50');
+    expect(achievements.getSnapshot().unlocked['platform-games-25']).toBe(10_000);
+
+    for (let index = 25; index < 50; index += 1) achievements.recordPlay(catalog[index].id);
+    expect(achievements.getSnapshot().unlocked['platform-games-50']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-games-75']).toBeUndefined();
+    expect(achievements.getSnapshot().progress['platform-all-games']).toEqual({
+      current: 50,
+      target: 100,
+    });
+
+    for (let index = 50; index < 100; index += 1) achievements.recordPlay(catalog[index].id);
+    expect(achievements.getSnapshot().unlocked['platform-games-75']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-games-100']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-all-games']).toBeDefined();
+    expect(achievements.getSnapshot().totalPlays).toBe(100);
+
+    const plays = achievements.getSnapshot().progress;
+    expect(plays['platform-plays-50']).toEqual({ current: 50, target: 50 });
+    expect(plays['platform-plays-100']).toEqual({ current: 100, target: 100 });
+    expect(plays['platform-plays-250']).toEqual({ current: 100, target: 250 });
+    expect(plays['platform-plays-500']).toEqual({ current: 100, target: 500 });
+    expect(achievements.getSnapshot().unlocked['platform-plays-50']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-plays-100']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-plays-250']).toBeUndefined();
+
+    for (let i = 0; i < 150; i += 1) achievements.recordPlay(catalog[0].id);
+    expect(achievements.getSnapshot().unlocked['platform-plays-250']).toBeDefined();
+    expect(achievements.getSnapshot().unlocked['platform-plays-500']).toBeUndefined();
+    for (let i = 0; i < 250; i += 1) achievements.recordPlay(catalog[0].id);
+    expect(achievements.getSnapshot().unlocked['platform-plays-500']).toBeDefined();
+  });
+
+  it('unlocks category collections when every game in the category has been played', () => {
+    const world = makeWorld({
+      catalog: [
+        { id: 'a', category: ['arcade'] },
+        { id: 'b', category: ['arcade', 'puzzle'] },
+        { id: 'c', category: ['puzzle'] },
+      ],
+      categories: ['arcade', 'puzzle', 'action', 'strategy', 'casual', 'classic'],
+    });
+
+    world.achievements.recordPlay('a');
+    expect(world.achievements.getSnapshot().progress['platform-category-arcade']).toEqual({
+      current: 1,
+      target: 2,
+    });
+    expect(world.achievements.getSnapshot().unlocked['platform-category-arcade']).toBeUndefined();
+    expect(world.achievements.getSnapshot().progress['platform-category-puzzle']).toEqual({
+      current: 0,
+      target: 2,
+    });
+
+    world.clock.now = 4242;
+    const unlocked = world.achievements.recordPlay('b').map((item) => item.id);
+    expect(unlocked).toContain('platform-category-arcade');
+    expect(unlocked).not.toContain('platform-category-puzzle');
+    expect(world.achievements.getSnapshot().progress['platform-category-puzzle']).toEqual({
+      current: 1,
+      target: 2,
+    });
+
+    world.achievements.recordPlay('c');
+    expect(world.achievements.getSnapshot().unlocked['platform-category-puzzle']).toBe(4242);
+  });
+
+  it('unlocks favorites tiers at 10 and 25 registered games', () => {
+    const catalog: CatalogGame[] = Array.from({ length: 30 }, (_, index) => ({
+      id: `game-${index + 1}`,
+      category: ['cat-1'],
+    }));
+    const { favorites, achievements, clock } = makeWorld({
+      catalog,
+      categories: ['cat-1', 'arcade', 'puzzle', 'action', 'strategy', 'casual', 'classic'],
+    });
+    clock.now = 777;
+    favorites.set(catalog.slice(0, 9).map((game) => game.id));
+    expect(achievements.getSnapshot().unlocked['platform-favorites-10']).toBeUndefined();
+    expect(achievements.getSnapshot().progress['platform-favorites-10']).toEqual({
+      current: 9,
+      target: 10,
+    });
+    favorites.set(catalog.slice(0, 10).map((game) => game.id));
+    expect(achievements.getSnapshot().unlocked['platform-favorites-10']).toBe(777);
+    expect(achievements.getSnapshot().unlocked['platform-favorites-25']).toBeUndefined();
+
+    favorites.set(catalog.slice(0, 25).map((game) => game.id));
+    expect(achievements.getSnapshot().unlocked['platform-favorites-25']).toBe(777);
   });
 
   it('unlocks each game milestone only at its threshold and for the right parameters', () => {
