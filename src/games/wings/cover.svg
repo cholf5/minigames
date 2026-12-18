@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="振翅飞行">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#226f93"/>
+      <stop offset="0.32" stop-color="#57aebb"/>
+      <stop offset="0.58" stop-color="#a9d9cc"/>
+      <stop offset="0.8" stop-color="#ffe1b2"/>
+      <stop offset="1" stop-color="#ffd09b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffe2a2" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffe2a2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunDisc" cx="0.4" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="0.6" stop-color="#ffe7ad"/>
+      <stop offset="1" stop-color="#ffc97e"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#fffdf2"/>
+      <stop offset="0.55" stop-color="#ffe8b8"/>
+      <stop offset="1" stop-color="#ffc27d"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a87754"/>
+      <stop offset="0.18" stop-color="#d3a175"/>
+      <stop offset="0.5" stop-color="#ebc197"/>
+      <stop offset="0.82" stop-color="#c58f65"/>
+      <stop offset="1" stop-color="#946445"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9ad84"/>
+      <stop offset="0.32" stop-color="#f8dbb4"/>
+      <stop offset="0.64" stop-color="#eec79c"/>
+      <stop offset="1" stop-color="#bf8d63"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d6a4a"/>
+      <stop offset="1" stop-color="#4f392c"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84cc80"/>
+      <stop offset="0.5" stop-color="#5da868"/>
+      <stop offset="1" stop-color="#3b7d52"/>
+    </linearGradient>
+    <linearGradient id="kiteBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9270"/>
+      <stop offset="0.55" stop-color="#ef6a55"/>
+      <stop offset="1" stop-color="#c94643"/>
+    </linearGradient>
+    <linearGradient id="wingNear" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6e2"/>
+      <stop offset="0.62" stop-color="#ffe9c8"/>
+      <stop offset="1" stop-color="#f47a5f"/>
+    </linearGradient>
+    <linearGradient id="wingFar" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0d7b0"/>
+      <stop offset="1" stop-color="#cf6354"/>
+    </linearGradient>
+    <filter id="titleShadow" x="-20%" y="-30%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0c3340" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#123c44" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="556" cy="62" r="120" fill="url(#sunGlow)"/>
+  <circle cx="556" cy="62" r="32" fill="url(#sunDisc)"/>
+
+  <!-- 云朵 -->
+  <g fill="#fff8ea">
+    <g opacity="0.55">
+      <ellipse cx="128" cy="58" rx="42" ry="13"/>
+      <ellipse cx="150" cy="48" rx="24" ry="16"/>
+      <ellipse cx="108" cy="50" rx="20" ry="12"/>
+    </g>
+    <g opacity="0.7">
+      <ellipse cx="448" cy="96" rx="46" ry="14"/>
+      <ellipse cx="472" cy="84" rx="26" ry="17"/>
+      <ellipse cx="426" cy="88" rx="20" ry="12"/>
+    </g>
+    <g opacity="0.5">
+      <ellipse cx="596" cy="150" rx="38" ry="11"/>
+      <ellipse cx="614" cy="140" rx="20" ry="13"/>
+    </g>
+  </g>
+
+  <!-- 远山与中景山丘 -->
+  <path d="M0 286 C 60 246 108 262 164 228 C 218 196 262 248 318 236 C 372 224 410 190 468 216 C 520 240 566 212 640 230 L640 360 L0 360 Z" fill="#8dc0bb" opacity="0.78"/>
+  <path d="M0 306 C 56 282 118 300 176 276 C 236 252 286 292 344 280 C 402 268 452 252 512 276 C 566 298 606 282 640 286 L640 360 L0 360 Z" fill="#5da29a" opacity="0.92"/>
+  <path d="M0 326 C 70 306 136 320 204 306 C 270 292 324 318 392 310 C 460 302 520 316 580 306 C 606 302 626 306 640 308 L640 360 L0 360 Z" fill="#357a70"/>
+
+  <!-- 松树剪影 -->
+  <g fill="#2a655d">
+    <path d="M64 296 L76 322 L52 322 Z"/>
+    <path d="M84 302 L94 324 L74 324 Z" fill="#234f4b"/>
+    <path d="M176 280 L190 310 L162 310 Z"/>
+    <path d="M198 286 L210 312 L186 312 Z" fill="#234f4b"/>
+    <path d="M482 282 L496 312 L468 312 Z"/>
+    <path d="M504 288 L514 314 L494 314 Z" fill="#234f4b"/>
+    <path d="M560 304 L572 326 L548 326 Z"/>
+  </g>
+
+  <!-- 灯串 -->
+  <g>
+    <path d="M20 262 Q 110 288 200 268 Q 300 244 392 270" fill="none" stroke="#2e4f48" stroke-width="1.6" opacity="0.55"/>
+    <g>
+      <circle cx="78" cy="279" r="7" fill="#ffcf7d" opacity="0.22"/>
+      <circle cx="78" cy="279" r="3" fill="#ffd98a"/>
+      <circle cx="138" cy="281" r="7" fill="#ffb27d" opacity="0.22"/>
+      <circle cx="138" cy="281" r="3" fill="#ffb27d"/>
+      <circle cx="248" cy="263" r="7" fill="#fff0c2" opacity="0.24"/>
+      <circle cx="248" cy="263" r="3" fill="#fff0c2"/>
+      <circle cx="316" cy="258" r="7" fill="#ffcf7d" opacity="0.22"/>
+      <circle cx="316" cy="258" r="3" fill="#ffd98a"/>
+    </g>
+  </g>
+
+  <!-- 草坡地面 -->
+  <rect x="0" y="322" width="640" height="38" fill="url(#soil)"/>
+  <rect x="0" y="318" width="640" height="12" fill="url(#grass)"/>
+  <rect x="0" y="328" width="640" height="2.5" fill="#234a36" opacity="0.55"/>
+  <g fill="none" stroke="#8bd086" stroke-width="2.2" stroke-linecap="round">
+    <path d="M40 326 C 38 322 36 320 32 318 M 45 326 C 46 322 48 320 52 317"/>
+    <path d="M214 326 C 212 322 210 320 206 318 M 219 326 C 221 322 223 320 227 317"/>
+    <path d="M540 326 C 538 322 536 320 532 318 M 545 326 C 547 322 549 320 553 317"/>
+  </g>
+  <circle cx="70" cy="325" r="3" fill="#ff8d7c"/>
+  <circle cx="70" cy="325" r="1.3" fill="#ffd76a"/>
+  <circle cx="590" cy="325" r="3" fill="#fff2d0"/>
+  <circle cx="590" cy="325" r="1.3" fill="#ffd76a"/>
+
+  <!-- 后方石柱（小） -->
+  <g filter="url(#softShadow)" opacity="0.94">
+    <rect x="574" y="0" width="46" height="132" fill="url(#stone)"/>
+    <rect x="572" y="130" width="50" height="11" rx="5" fill="url(#cap)"/>
+    <rect x="576" y="138" width="42" height="4" rx="2" fill="#64b56e"/>
+    <rect x="574" y="216" width="46" height="106" fill="url(#stone)"/>
+    <rect x="572" y="204" width="50" height="12" rx="5" fill="url(#cap)"/>
+    <rect x="576" y="204" width="42" height="4" rx="2" fill="#64b56e"/>
+    <circle cx="588" cy="206" r="2" fill="#fff3d8"/>
+    <circle cx="608" cy="206" r="2" fill="#ffd76a"/>
+    <g transform="translate(597 108)">
+      <g fill="#46b3a3">
+        <path d="M0 0 Q 5 -16 18 -14 Q 16 -3 0 0 Z"/>
+        <path d="M0 0 Q 16 -5 14 8 Q 3 6 0 0 Z"/>
+      </g>
+      <g fill="#ffedd2">
+        <path d="M0 0 Q -5 16 -18 14 Q -16 3 0 0 Z"/>
+        <path d="M0 0 Q -16 5 -14 -8 Q -3 -6 0 0 Z"/>
+      </g>
+      <circle r="3.6" fill="#f8d47a" stroke="#9b7426" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- 主石柱：上柱 -->
+  <g filter="url(#softShadow)">
+    <rect x="360" y="0" width="66" height="114" fill="url(#stone)"/>
+    <rect x="364" y="16" width="4" height="94" fill="#fff0d6" opacity="0.2"/>
+    <rect x="418" y="10" width="5" height="100" fill="#482c1e" opacity="0.18"/>
+    <rect x="372" y="36" width="30" height="5" rx="2.5" fill="#fff0d6" opacity="0.18"/>
+    <rect x="382" y="70" width="32" height="4" rx="2" fill="#603c28" opacity="0.16"/>
+    <rect x="358" y="112" width="70" height="15" rx="7" fill="url(#cap)" stroke="#603a26" stroke-opacity="0.4" stroke-width="1.4"/>
+    <rect x="364" y="122" width="58" height="5" rx="2.5" fill="#64b56e"/>
+    <circle cx="380" cy="125" r="4" fill="#79c67e"/>
+    <circle cx="402" cy="126" r="3.4" fill="#79c67e"/>
+    <path d="M378 126 Q 381 130 378 132" fill="none" stroke="#4f9c62" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M410 125 Q 408 129 410 131" fill="none" stroke="#4f9c62" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 上柱风车 -->
+    <g transform="translate(393 82)">
+      <circle r="24" fill="#123c44" opacity="0.12"/>
+      <g transform="rotate(18)">
+        <g fill="#ef6f5b" stroke="#5c3422" stroke-opacity="0.32" stroke-width="1.2">
+          <path d="M0 0 Q 6 -20 22 -12 Q 20 3 0 0 Z"/>
+          <path d="M0 0 Q -6 20 -22 12 Q -20 -3 0 0 Z"/>
+        </g>
+        <g fill="#fff0d4" stroke="#5c3422" stroke-opacity="0.32" stroke-width="1.2">
+          <path d="M0 0 Q 20 -6 12 -22 Q -3 -20 0 0 Z"/>
+          <path d="M0 0 Q -20 6 -12 22 Q 3 20 0 0 Z"/>
+        </g>
+      </g>
+      <circle r="5" fill="#f8d47a" stroke="#9b7426" stroke-width="1.8"/>
+      <circle r="1.6" fill="#c99a3f"/>
+    </g>
+  </g>
+
+  <!-- 主石柱：下柱 -->
+  <g filter="url(#softShadow)">
+    <rect x="360" y="244" width="66" height="80" fill="url(#stone)"/>
+    <rect x="364" y="258" width="4" height="58" fill="#fff0d6" opacity="0.2"/>
+    <rect x="418" y="252" width="5" height="64" fill="#482c1e" opacity="0.18"/>
+    <rect x="374" y="276" width="30" height="5" rx="2.5" fill="#fff0d6" opacity="0.18"/>
+    <rect x="384" y="298" width="28" height="4" rx="2" fill="#603c28" opacity="0.16"/>
+    <rect x="358" y="232" width="70" height="15" rx="7" fill="url(#cap)" stroke="#603a26" stroke-opacity="0.4" stroke-width="1.4"/>
+    <rect x="364" y="233" width="58" height="5" rx="2.5" fill="#64b56e"/>
+    <circle cx="378" cy="235" r="4" fill="#79c67e"/>
+    <circle cx="398" cy="234" r="3.4" fill="#79c67e"/>
+    <circle cx="372" cy="239" r="2.6" fill="#fff3d8"/>
+    <circle cx="412" cy="238" r="2.6" fill="#ffd76a"/>
+  </g>
+
+  <!-- 主角：发条纸鸢 -->
+  <g transform="translate(322 186) rotate(-14)" filter="url(#softShadow)">
+    <!-- 飘带 -->
+    <path d="M-40 6 C -56 2 -66 12 -82 8 C -92 5 -100 10 -108 8" fill="none" stroke="#f47a5f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-38 14 C -54 14 -64 22 -80 20 C -90 19 -98 24 -104 22" fill="none" stroke="#ffe3bd" stroke-width="4" stroke-linecap="round"/>
+    <!-- 远侧翅膀 -->
+    <path d="M-4 -4 Q -16 -40 -58 -46 Q -62 -24 -46 -12 Q -24 -2 -4 -4 Z" fill="url(#wingFar)" stroke="#82402e" stroke-opacity="0.45" stroke-width="2.6" transform="rotate(16 -4 -4)"/>
+    <!-- 发条钥匙 -->
+    <g transform="translate(-14 -26) rotate(24)">
+      <circle cx="-9" cy="-22" r="8.5" fill="none" stroke="#a97c2c" stroke-width="8"/>
+      <circle cx="9" cy="-22" r="8.5" fill="none" stroke="#a97c2c" stroke-width="8"/>
+      <circle cx="-9" cy="-22" r="8.5" fill="none" stroke="#f6cf68" stroke-width="4.4"/>
+      <circle cx="9" cy="-22" r="8.5" fill="none" stroke="#f6cf68" stroke-width="4.4"/>
+      <path d="M0 8 L0 -16" stroke="#a97c2c" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0 8 L0 -16" stroke="#f6cf68" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="0" cy="-14" r="4.6" fill="#f8d67a" stroke="#a97c2c" stroke-width="1.8"/>
+    </g>
+    <!-- 身体 -->
+    <path d="M-40 3 Q -20 -23 -3 -28 Q 20 -23 40 0 Q 23 20 0 27 Q -23 20 -40 3 Z" fill="url(#kiteBody)" stroke="#7a2c26" stroke-opacity="0.6" stroke-width="2.8"/>
+    <ellipse cx="3" cy="10" rx="21" ry="11" fill="#ffe8c8" transform="rotate(-6 3 10)"/>
+    <path d="M-34 3 Q 0 -3 36 0" fill="none" stroke="#963a2c" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- 冠羽 -->
+    <path d="M-11 -25 L -17 -42 L -3 -29 Z" fill="#ffd98a"/>
+    <path d="M-4 -27 L 0 -44 L 8 -24 Z" fill="#f47a5f"/>
+    <!-- 喙 -->
+    <path d="M31 -4 L 52 3 L 31 11 Z" fill="#f7a53b" stroke="#783c14" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- 眼睛 -->
+    <circle cx="17" cy="-8" r="9" fill="#fffaf0"/>
+    <circle cx="20" cy="-8" r="4.6" fill="#33211d"/>
+    <circle cx="22" cy="-10" r="1.6" fill="#ffffff"/>
+    <ellipse cx="11" cy="6" rx="5.6" ry="3.4" fill="#ffb199" opacity="0.45"/>
+    <!-- 近侧翅膀 -->
+    <path d="M-4 -2 Q -14 -42 -56 -50 Q -58 -26 -44 -12 Q -22 -2 -4 -2 Z" fill="url(#wingNear)" stroke="#82402e" stroke-opacity="0.5" stroke-width="2.8" transform="rotate(-24 -4 -2)"/>
+    <path d="M-8 -10 Q -28 -30 -48 -38 M -10 -6 Q -28 -20 -44 -25" fill="none" stroke="#aa4a38" stroke-opacity="0.35" stroke-width="2" transform="rotate(-24 -4 -2)"/>
+  </g>
+
+  <!-- 飞行轨迹与星点 -->
+  <g fill="none" stroke="#fff6e2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 13" opacity="0.8">
+    <path d="M206 216 C 232 210 250 198 272 192"/>
+  </g>
+  <g fill="#ffe6a1">
+    <path d="M196 168 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z"/>
+    <path d="M242 142 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4 Z" fill="#fff6e2"/>
+  </g>
+
+  <!-- 标题与文案 -->
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif">
+    <text x="36" y="108" font-size="58" font-weight="900" letter-spacing="3" fill="url(#titleGrad)" filter="url(#titleShadow)">振翅飞行</text>
+    <text x="40" y="136" font-size="11" font-weight="700" letter-spacing="3.2" fill="#0d3b47" opacity="0.85">WINGS · CLOCKWORK KITE</text>
+    <text x="40" y="168" font-size="14" font-weight="800" fill="#0a303c">山谷、风车与一格向上的勇气</text>
+  </g>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="11" font-weight="700">
+    <rect x="40" y="192" width="112" height="28" rx="14" fill="#0b3542" fill-opacity="0.86"/>
+    <circle cx="58" cy="206" r="4" fill="#ffd27a"/>
+    <text x="68" y="210" fill="#fff4e2">三档难度</text>
+
+    <rect x="162" y="192" width="122" height="28" rx="14" fill="#0b3542" fill-opacity="0.86"/>
+    <circle cx="180" cy="206" r="4" fill="#ef6f5b"/>
+    <text x="190" y="210" fill="#fff4e2">风车石柱</text>
+
+    <rect x="40" y="230" width="128" height="28" rx="14" fill="#0b3542" fill-opacity="0.86"/>
+    <circle cx="58" cy="244" r="4" fill="#7fd6c2"/>
+    <text x="68" y="248" fill="#fff4e2">单键穿障飞行</text>
+  </g>
+</svg>
